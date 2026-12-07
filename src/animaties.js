@@ -6,9 +6,10 @@ const BASE = `
 .ta{margin:2rem 0}
 .ta-frame{background:#ffffff;border:1px solid #cbd5e1;border-top:4px solid #1e40af;border-radius:10px;overflow:hidden;box-shadow:0 1px 2px rgba(15,23,42,.04),0 12px 32px rgba(15,23,42,.06)}
 .ta svg{display:block;width:100%;height:auto}
-.ta text{font-family:Inter,-apple-system,'Segoe UI',Roboto,Arial,sans-serif;fill:#0f172a}
+.ta text{font-family:Inter,-apple-system,'Segoe UI',Roboto,Arial,sans-serif}
+.ta text:not([fill]){fill:#0f172a}
 .ta .m{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace}
-.ta .mu{fill:#64748b}
+.ta .mu:not([fill]){fill:#64748b}
 .ta figcaption{font-size:14px;color:#6b7280;margin-top:.6rem;line-height:1.5}
 @media (prefers-reduced-motion:reduce){.ta *{animation:none!important}}
 `;
@@ -349,6 +350,112 @@ A.scanner = {
 <g class="bar"><rect x="322" y="72" width="416" height="6" fill="#1e40af" opacity=".85"/><rect x="322" y="78" width="416" height="22" fill="rgba(30,64,175,.08)"/></g>
 <g class="d1"><text x="530" y="376" text-anchor="middle" font-size="15" style="fill:#c2410c" font-weight="600">Ronde 1 · discovery: alleen rapporteren</text></g>
 <g class="d2"><text x="530" y="376" text-anchor="middle" font-size="15" style="fill:#1e40af" font-weight="600">Ronde 2 · enforce aan: label toepassen</text></g>
+</svg>`
+};
+
+/* 42 · Authentication context: het label op de site vraagt om een Conditional Access-policy */
+A.authcontext = {
+  caption: 'Op de site met het label Algemeen vraagt SharePoint niets extra. Op de site met Strikt vertrouwelijk vraagt het label om authentication context c1, en Conditional Access beslist. Vanaf een niet-compliant privé-laptop komt dezelfde gebruiker er niet in.',
+  css: `
+.acx .da{animation:acda 16s linear infinite}.acx .db{animation:acdb 16s linear infinite}.acx .dc{animation:acdc 16s linear infinite}
+.acx .gt{animation:acgt 16s infinite}
+.acx .ok1{animation:acok1 16s infinite}.acx .ok2{animation:acok2 16s infinite}.acx .no{animation:acno 16s infinite}
+.acx .k1{animation:ack1 16s infinite}.acx .k2{animation:ack2 16s infinite}.acx .kx{animation:ackx 16s infinite}
+.acx .v1{animation:acv1 16s infinite}.acx .v2{animation:acv2 16s infinite}
+.acx .t1{animation:act1 16s infinite}.acx .t2{animation:act2 16s infinite}.acx .t3{animation:act3 16s infinite}
+@keyframes acda{0%{transform:translate(170px,200px);opacity:0}1%{opacity:1}5%{transform:translate(230px,200px)}7%{transform:translate(260px,110px)}18%{transform:translate(590px,110px);opacity:1}19%,100%{transform:translate(590px,110px);opacity:0}}
+@keyframes acdb{0%,22%{transform:translate(170px,200px);opacity:0}23%{transform:translate(170px,200px);opacity:1}27%{transform:translate(230px,200px)}29%{transform:translate(260px,290px)}34%,48%{transform:translate(345px,290px);opacity:1}55%{transform:translate(590px,290px);opacity:1}56%,100%{transform:translate(590px,290px);opacity:0}}
+@keyframes acdc{0%,61%{transform:translate(170px,200px);opacity:0}62%{transform:translate(170px,200px);opacity:1}65%{transform:translate(230px,200px)}67%{transform:translate(260px,290px)}71%,80%{transform:translate(345px,290px);opacity:1}84%,100%{transform:translate(345px,290px);opacity:0}}
+@keyframes acgt{0%,34%{stroke:#1e40af}36%,52%{stroke:#f97316}55%,70%{stroke:#1e40af}72%,94%{stroke:#dc2626}98%,100%{stroke:#1e40af}}
+@keyframes acok1{0%,17%{opacity:0}19%,57%{opacity:1}60%,100%{opacity:0}}
+@keyframes acok2{0%,53%{opacity:0}55%,57%{opacity:1}60%,100%{opacity:0}}
+@keyframes acno{0%,72%{opacity:0}74%,94%{opacity:1}98%,100%{opacity:0}}
+@keyframes ack1{0%,38%{opacity:0}40%,54%{opacity:1}57%,71%{opacity:0}73%,94%{opacity:1}98%,100%{opacity:0}}
+@keyframes ack2{0%,43%{opacity:0}45%,54%{opacity:1}57%,100%{opacity:0}}
+@keyframes ackx{0%,75%{opacity:0}77%,94%{opacity:1}98%,100%{opacity:0}}
+@keyframes acv1{0%,58%{opacity:1}60%,97%{opacity:0}100%{opacity:1}}
+@keyframes acv2{0%,58%{opacity:0}60%,96%{opacity:1}99%,100%{opacity:0}}
+@keyframes act1{0%,20%{opacity:1}22%,97%{opacity:0}100%{opacity:1}}
+@keyframes act2{0%,21%{opacity:0}23%,57%{opacity:1}59%,100%{opacity:0}}
+@keyframes act3{0%,59%{opacity:0}61%,95%{opacity:1}98%,100%{opacity:0}}`,
+  svg: `<svg class="acx" viewBox="0 0 800 400" role="img" aria-label="Een gebruiker opent eerst een site met het label Algemeen zonder extra eisen. Daarna een site met het label Strikt vertrouwelijk, waar Conditional Access via authentication context c1 MFA en een compliant device controleert. Vanaf een privé-laptop wordt de toegang geweigerd">
+<text class="t1" x="400" y="40" text-anchor="middle" font-size="16" fill="#1e40af" font-weight="600">Label Algemeen: SharePoint vraagt niets extra</text>
+<text class="t2" x="400" y="40" text-anchor="middle" font-size="16" fill="#ea580c" font-weight="600">Strikt vertrouwelijk: het label vraagt authentication context c1</text>
+<text class="t3" x="400" y="40" text-anchor="middle" font-size="16" fill="#dc2626" font-weight="600">Privé-laptop: Conditional Access weigert de toegang</text>
+<path d="M170 200 H230 L260 110 H600" fill="none" stroke="#cbd5e1" stroke-width="3"/>
+<path d="M230 200 L260 290 H600" fill="none" stroke="#cbd5e1" stroke-width="3"/>
+<rect x="40" y="160" width="130" height="80" rx="10" fill="#f8fafc" stroke="#cbd5e1" stroke-width="2"/>
+<rect x="86" y="172" width="38" height="25" rx="3" fill="#ffffff" stroke="#0f172a" stroke-width="2"/><path d="M78 201 H132 L128 206 H82 Z" fill="#0f172a"/>
+<text class="v1" x="105" y="226" text-anchor="middle" font-size="13">beheerde laptop</text>
+<text class="v2" x="105" y="226" text-anchor="middle" font-size="13" fill="#ea580c">privé-laptop</text>
+<rect x="600" y="70" width="170" height="80" rx="10" fill="#f8fafc" stroke="#cbd5e1" stroke-width="2"/>
+<text x="685" y="100" text-anchor="middle" font-size="15">Projecten</text>
+<rect x="630" y="114" width="110" height="22" rx="11" fill="#1e3a8a"/><text x="685" y="129" text-anchor="middle" font-size="12" font-weight="600" style="fill:#ffffff">Algemeen</text>
+<rect x="600" y="250" width="170" height="80" rx="10" fill="#f8fafc" stroke="#cbd5e1" stroke-width="2"/>
+<text x="685" y="280" text-anchor="middle" font-size="15">Fusie en overname</text>
+<rect x="615" y="294" width="140" height="22" rx="11" fill="#dc2626"/><text x="685" y="309" text-anchor="middle" font-size="12" font-weight="600" style="fill:#ffffff">Strikt vertrouwelijk</text>
+<circle class="da" r="9" fill="#1e40af"/><circle class="db" r="9" fill="#1e40af"/><circle class="dc" r="9" fill="#f97316"/>
+<rect class="gt" x="360" y="255" width="130" height="70" rx="8" fill="#ffffff" stroke="#1e40af" stroke-width="3"/>
+<text x="425" y="283" text-anchor="middle" font-size="13">Conditional Access</text>
+<text x="425" y="304" text-anchor="middle" class="m mu" font-size="12">context c1</text>
+<text class="k1" x="425" y="350" text-anchor="middle" font-size="13" fill="#1e40af">phishing-resistant MFA ✓</text>
+<text class="k2" x="425" y="372" text-anchor="middle" font-size="13" fill="#1e40af">compliant device ✓</text>
+<text class="kx" x="425" y="372" text-anchor="middle" font-size="13" fill="#dc2626">compliant device ✗</text>
+<g class="ok1"><circle cx="770" cy="70" r="13" fill="#1e40af"/><path d="M764 70 l5 5 l8 -9" fill="none" stroke="#ffffff" stroke-width="3"/></g>
+<g class="ok2"><circle cx="770" cy="250" r="13" fill="#1e40af"/><path d="M764 250 l5 5 l8 -9" fill="none" stroke="#ffffff" stroke-width="3"/></g>
+<g class="no"><circle cx="345" cy="250" r="13" fill="#dc2626"/><path d="M339 244 l12 12 M351 244 l-12 12" stroke="#ffffff" stroke-width="3"/></g>
+</svg>`
+};
+
+/* 42 · De keten achter een label met authentication context, en waar hij breekt */
+const lkBox = (x, cls) => `<rect class="${cls}" x="${x}" y="100" width="165" height="120" rx="10" fill="#f8fafc" stroke="#1e40af" stroke-width="2"/>`;
+const lkArrow = (x, cls) => `<path class="${cls}" d="M${x} 160 H${x + 22}" fill="none" stroke="#1e40af" stroke-width="3"/><path class="${cls}h" d="M${x + 16} 154 L${x + 24} 160 L${x + 16} 166" fill="none" stroke="#1e40af" stroke-width="3"/>`;
+A.labelketen = {
+  caption: 'Een label met authentication context werkt alleen als de hele keten klopt: de context in Entra, een policy die erop gericht is, het label in Purview en de site die het label draagt. De schakel die het makkelijkst breekt, is de laatste, want de site-eigenaar kan het label zelf wijzigen.',
+  css: `
+.lkt .b1{animation:lkb1 14s infinite}.lkt .b2{animation:lkb2 14s infinite}.lkt .b3{animation:lkb3 14s infinite}.lkt .b4{animation:lkb4 14s infinite}
+.lkt .c1,.lkt .c1h{animation:lkc1 14s infinite}.lkt .c2,.lkt .c2h{animation:lkc2 14s infinite}
+.lkt .c3,.lkt .c3h{animation:lkc3 14s infinite}
+.lkt .red{animation:lkred 14s infinite}.lkt .blue{animation:lkblue 14s infinite}
+.lkt .on{animation:lkon 14s infinite}.lkt .off{animation:lkoff 14s infinite}.lkt .own{animation:lkown 14s infinite}
+.lkt .q1{animation:lkq1 14s infinite}.lkt .q2{animation:lkq2 14s infinite}
+@keyframes lkb1{0%,2%{opacity:0}7%,95%{opacity:1}99%,100%{opacity:0}}
+@keyframes lkb2{0%,13%{opacity:0}18%,95%{opacity:1}99%,100%{opacity:0}}
+@keyframes lkb3{0%,24%{opacity:0}29%,95%{opacity:1}99%,100%{opacity:0}}
+@keyframes lkb4{0%,35%{opacity:0}40%,95%{opacity:1}99%,100%{opacity:0}}
+@keyframes lkc1{0%,8%{opacity:0}12%,95%{opacity:1}99%,100%{opacity:0}}
+@keyframes lkc2{0%,19%{opacity:0}23%,95%{opacity:1}99%,100%{opacity:0}}
+@keyframes lkc3{0%,30%{opacity:0;stroke:#1e40af;stroke-dasharray:none}34%,64%{opacity:1;stroke:#1e40af;stroke-dasharray:none}67%,95%{opacity:1;stroke:#dc2626;stroke-dasharray:4 4}99%,100%{opacity:0}}
+@keyframes lkred{0%,35%{opacity:0}40%,64%{opacity:1}67%,100%{opacity:0}}
+@keyframes lkblue{0%,64%{opacity:0}67%,95%{opacity:1}99%,100%{opacity:0}}
+@keyframes lkon{0%,43%{opacity:0}47%,64%{opacity:1}67%,100%{opacity:0}}
+@keyframes lkoff{0%,67%{opacity:0}70%,95%{opacity:1}99%,100%{opacity:0}}
+@keyframes lkown{0%,58%{opacity:0}62%,95%{opacity:1}99%,100%{opacity:0}}
+@keyframes lkq1{0%,2%{opacity:0}6%,56%{opacity:1}60%,100%{opacity:0}}
+@keyframes lkq2{0%,61%{opacity:0}65%,95%{opacity:1}99%,100%{opacity:0}}`,
+  svg: `<svg class="lkt" viewBox="0 0 800 400" role="img" aria-label="Vier blokken worden aan elkaar gekoppeld: authentication context in Entra, een Conditional Access-policy, een label in Purview en een SharePoint-site. Daarna wijzigt de site-eigenaar het label en breekt de laatste koppeling">
+<text class="q1" x="400" y="52" text-anchor="middle" font-size="16" fill="#1e40af" font-weight="600">Vier schakels, één keten</text>
+<text class="q2" x="400" y="52" text-anchor="middle" font-size="16" fill="#dc2626" font-weight="600">De site-eigenaar kiest een ander label en de keten is weg</text>
+<g class="b1">${lkBox(20, '')}<text x="102" y="128" text-anchor="middle" font-size="12" class="mu">Microsoft Entra</text>
+<text x="102" y="158" text-anchor="middle" font-size="15">Authentication</text><text x="102" y="178" text-anchor="middle" font-size="15">context <tspan class="m">c1</tspan></text>
+<text x="102" y="204" text-anchor="middle" font-size="11" class="mu">gepubliceerd naar apps</text></g>
+${lkArrow(188, 'c1')}
+<g class="b2">${lkBox(215, '')}<text x="297" y="128" text-anchor="middle" font-size="12" class="mu">Conditional Access</text>
+<text x="297" y="156" text-anchor="middle" font-size="15">Doel: <tspan class="m">c1</tspan></text>
+<text x="297" y="180" text-anchor="middle" font-size="12">authentication strength</text><text x="297" y="198" text-anchor="middle" font-size="12">compliant device</text></g>
+${lkArrow(383, 'c2')}
+<g class="b3">${lkBox(410, '')}<text x="492" y="128" text-anchor="middle" font-size="12" class="mu">Microsoft Purview</text>
+<text x="492" y="156" text-anchor="middle" font-size="15">Sensitivity label</text>
+<rect x="427" y="168" width="130" height="22" rx="11" fill="#dc2626"/><text x="492" y="183" text-anchor="middle" font-size="11" font-weight="600" style="fill:#ffffff">Strikt vertrouwelijk</text>
+<text x="492" y="208" text-anchor="middle" font-size="11" class="mu">scope: groups &amp; sites</text></g>
+${lkArrow(578, 'c3')}
+<g class="b4">${lkBox(605, '')}<text x="687" y="128" text-anchor="middle" font-size="12" class="mu">SharePoint</text>
+<text x="687" y="156" text-anchor="middle" font-size="15">Fusie en overname</text>
+<g class="red"><rect x="622" y="168" width="130" height="22" rx="11" fill="#dc2626"/><text x="687" y="183" text-anchor="middle" font-size="11" font-weight="600" style="fill:#ffffff">Strikt vertrouwelijk</text></g>
+<g class="blue"><rect x="622" y="168" width="130" height="22" rx="11" fill="#1e3a8a"/><text x="687" y="183" text-anchor="middle" font-size="11" font-weight="600" style="fill:#ffffff">Algemeen</text></g></g>
+<g class="on"><rect x="617" y="240" width="140" height="30" rx="15" fill="#dbeafe"/><text x="687" y="260" text-anchor="middle" font-size="13" fill="#1e40af" font-weight="600">c1 wordt gevraagd</text></g>
+<g class="off"><rect x="617" y="240" width="140" height="30" rx="15" fill="#fee2e2"/><text x="687" y="260" text-anchor="middle" font-size="13" fill="#dc2626" font-weight="600">c1 vervalt</text></g>
+<g class="own"><circle cx="687" cy="306" r="11" fill="#cbd5e1"/><path d="M669 340 q18 -26 36 0z" fill="#cbd5e1"/><text x="687" y="364" text-anchor="middle" font-size="13" class="mu">site-eigenaar</text></g>
 </svg>`
 };
 
