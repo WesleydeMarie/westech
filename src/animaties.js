@@ -459,6 +459,102 @@ ${lkArrow(578, 'c3')}
 </svg>`
 };
 
+/* 43 · Session control: per bestand beslissen tijdens een sessie vanaf een onbeheerd apparaat */
+const scDoc = (cls, c) => `<g class="${cls}"><path d="M-13 -17 h18 l8 8 v26 h-26z" fill="#ffffff" stroke="${c}" stroke-width="2.5"/><path d="M5 -17 v8 h8" fill="none" stroke="${c}" stroke-width="2"/></g>`;
+const scLock = (cls) => `<g class="${cls}"><path d="M-13 -17 h18 l8 8 v26 h-26z" fill="#ffffff" stroke="#f97316" stroke-width="2.5"/><rect x="-6" y="0" width="12" height="9" rx="2" fill="#f97316"/><path d="M-3.5 0 v-4 a3.5 3.5 0 0 1 7 0 v4" fill="none" stroke="#f97316" stroke-width="2"/></g>`;
+const scTxt = (cls) => `<g class="${cls}"><path d="M-13 -17 h18 l8 8 v26 h-26z" fill="#f1f5f9" stroke="#94a3b8" stroke-width="2.5"/><text x="0" y="8" text-anchor="middle" font-size="9" fill="#64748b" class="m">txt</text></g>`;
+const scRow = (y, name, tag, c) => `<rect x="40" y="${y - 30}" width="200" height="60" rx="8" fill="#ffffff" stroke="#e2e8f0"/><text x="56" y="${y - 6}" font-size="14">${name}</text><text x="56" y="${y + 16}" font-size="12" fill="${c}" font-weight="600">${tag}</text>`;
+A.sessioncontrol = {
+  caption: 'Dezelfde sessie, drie bestanden, drie uitkomsten. Een gewoon bestand gaat door, een ongelabeld bestand met gevoelige inhoud krijgt bij de download een label met encryptie, en een bestand met het hoogste label wordt vervangen door een tekstbestand.',
+  css: `
+.ssc .m1{animation:scm1 14s linear infinite}.ssc .m2{animation:scm2 14s linear infinite}.ssc .m2b{animation:scm2b 14s linear infinite}
+.ssc .m3{animation:scm3 14s linear infinite}.ssc .m3b{animation:scm3b 14s linear infinite}
+.ssc .a1{animation:sca1 14s infinite}.ssc .a2{animation:sca2 14s infinite}.ssc .a3{animation:sca3 14s infinite}
+.ssc .r1{animation:scr1 14s infinite}.ssc .r2{animation:scr2 14s infinite}.ssc .r3{animation:scr3 14s infinite}
+.ssc .gt{animation:scgt 14s infinite}
+@keyframes scm1{0%,2%{transform:translate(255px,120px);opacity:0}3%{opacity:1}18%{transform:translate(600px,120px);opacity:1}19%,100%{transform:translate(600px,120px);opacity:0}}
+@keyframes scm2{0%,29%{transform:translate(255px,205px);opacity:0}30%{transform:translate(255px,205px);opacity:1}37%,43%{transform:translate(400px,205px);opacity:1}44%,100%{transform:translate(400px,205px);opacity:0}}
+@keyframes scm2b{0%,43%{transform:translate(400px,205px);opacity:0}44%{transform:translate(400px,205px);opacity:1}51%{transform:translate(600px,205px);opacity:1}52%,100%{transform:translate(600px,205px);opacity:0}}
+@keyframes scm3{0%,57%{transform:translate(255px,290px);opacity:0}58%{transform:translate(255px,290px);opacity:1}65%,71%{transform:translate(400px,290px);opacity:1}72%,100%{transform:translate(400px,290px);opacity:0}}
+@keyframes scm3b{0%,71%{transform:translate(400px,290px);opacity:0}72%{transform:translate(400px,290px);opacity:1}79%{transform:translate(600px,290px);opacity:1}80%,100%{transform:translate(600px,290px);opacity:0}}
+@keyframes sca1{0%,6%{opacity:0}8%,24%{opacity:1}27%,100%{opacity:0}}
+@keyframes sca2{0%,35%{opacity:0}37%,52%{opacity:1}55%,100%{opacity:0}}
+@keyframes sca3{0%,63%{opacity:0}65%,80%{opacity:1}83%,100%{opacity:0}}
+@keyframes scr1{0%,17%{opacity:0}19%,94%{opacity:1}98%,100%{opacity:0}}
+@keyframes scr2{0%,50%{opacity:0}52%,94%{opacity:1}98%,100%{opacity:0}}
+@keyframes scr3{0%,78%{opacity:0}80%,94%{opacity:1}98%,100%{opacity:0}}
+@keyframes scgt{0%,6%{stroke:#1e40af}8%,24%{stroke:#1e40af}36%,52%{stroke:#f97316}64%,80%{stroke:#dc2626}84%,100%{stroke:#1e40af}}`,
+  svg: `<svg class="ssc" viewBox="0 0 800 400" role="img" aria-label="Drie bestanden gaan vanuit SharePoint door een session policy naar een privé-laptop. Het eerste gaat door, het tweede krijgt een label met encryptie, het derde wordt vervangen door een tekstbestand">
+<text x="140" y="60" text-anchor="middle" font-size="15" class="mu">SharePoint</text>
+${scRow(120, 'Projectplan.docx', 'Algemeen', '#1e3a8a')}${scRow(205, 'Klantlijst.xlsx', 'geen label, bevat BSN', '#64748b')}${scRow(290, 'Fusie.docx', 'Strikt vertrouwelijk', '#dc2626')}
+<path d="M240 120 H560 M240 205 H560 M240 290 H560" stroke="#e2e8f0" stroke-width="3" stroke-dasharray="6 6"/>
+<rect class="gt" x="335" y="78" width="130" height="250" rx="10" fill="#f8fafc" stroke="#1e40af" stroke-width="3"/>
+<text x="400" y="104" text-anchor="middle" font-size="13" font-weight="600">Defender for</text><text x="400" y="122" text-anchor="middle" font-size="13" font-weight="600">Cloud Apps</text>
+<text x="400" y="312" text-anchor="middle" font-size="11" class="m mu">session policy</text>
+<text x="670" y="60" text-anchor="middle" font-size="15" fill="#ea580c">privé-laptop, niet compliant</text>
+<rect x="560" y="78" width="220" height="250" rx="10" fill="#ffffff" stroke="#cbd5e1" stroke-width="2"/>
+<g class="r1"><g transform="translate(600 120)">${scDoc('', '#1e3a8a')}</g><text x="625" y="125" font-size="13">Projectplan.docx</text></g>
+<g class="r2"><g transform="translate(600 205)">${scLock('')}</g><text x="625" y="200" font-size="13">Klantlijst.xlsx</text><text x="625" y="218" font-size="11" fill="#ea580c" font-weight="600">Vertrouwelijk, versleuteld</text></g>
+<g class="r3"><g transform="translate(600 290)">${scTxt('')}</g><text x="625" y="285" font-size="13">Fusie.docx.txt</text><text x="625" y="303" font-size="11" fill="#dc2626" font-weight="600">download restricted</text></g>
+<g class="m1">${scDoc('', '#1e3a8a')}</g><g class="m2">${scDoc('', '#64748b')}</g><g class="m2b">${scLock('')}</g><g class="m3">${scDoc('', '#dc2626')}</g><g class="m3b">${scTxt('')}</g>
+<text class="a1" x="400" y="370" text-anchor="middle" font-size="16" fill="#1e40af" font-weight="600">Audit: de download gaat door</text>
+<text class="a2" x="400" y="370" text-anchor="middle" font-size="16" fill="#ea580c" font-weight="600">Protect: label en encryptie bij de download</text>
+<text class="a3" x="400" y="370" text-anchor="middle" font-size="16" fill="#dc2626" font-weight="600">Block: de gebruiker krijgt een tekstbestand</text>
+</svg>`
+};
+
+/* 43 · Versleutelde bestanden die de session policy niet kan lezen */
+const ngPill = (cls, c, name, lock) => `<g class="${cls}"><rect x="-64" y="-17" width="128" height="34" rx="17" fill="${c}"/><text x="${lock ? -8 : 0}" y="5" text-anchor="middle" font-size="13" font-weight="600" style="fill:#ffffff">${name}</text>${lock ? '<rect x="36" y="-2" width="12" height="9" rx="2" fill="#ffffff"/><path d="M38.5 -2 v-4 a3.5 3.5 0 0 1 7 0 v4" fill="none" stroke="#ffffff" stroke-width="2"/>' : ''}</g>`;
+const ngOk = (cls, y) => `<g class="${cls}"><circle cx="770" cy="${y}" r="12" fill="#1e40af"/><path d="M764 ${y} l4 4 l8 -9" fill="none" stroke="#ffffff" stroke-width="3"/></g>`;
+const ngWarn = (cls, y) => `<g class="${cls}"><path d="M770 ${y - 13} L783 ${y + 10} H757 Z" fill="#f97316"/><rect x="768.5" y="${y - 5}" width="3" height="8" fill="#ffffff"/><rect x="768.5" y="${y + 5}" width="3" height="3" fill="#ffffff"/></g>`;
+const ngNo = (cls, y) => `<g class="${cls}"><circle cx="318" cy="${y}" r="12" fill="#dc2626"/><path d="M313 ${y - 5} l10 10 M323 ${y - 5} l-10 10" stroke="#ffffff" stroke-width="3"/></g>`;
+A.nietgescand = {
+  caption: 'De policy moet alleen Strikt vertrouwelijk tegenhouden, maar het label van een versleuteld bestand is niet te lezen. Dan beslist één vinkje: uit laat elk versleuteld bestand door, aan blokkeert ze allemaal.',
+  css: `
+.ngs .pa{animation:ngpa 14s linear infinite}.ngs .pb{animation:ngpb 14s linear infinite}.ngs .pc{animation:ngpc 14s linear infinite}
+.ngs .qa{animation:ngqa 14s linear infinite}.ngs .qb{animation:ngqb 14s linear infinite}.ngs .qc{animation:ngqc 14s linear infinite}
+.ngs .o1{animation:ngo1 14s infinite}.ngs .o2{animation:ngo2 14s infinite}.ngs .w1{animation:ngw1 14s infinite}
+.ngs .o3{animation:ngo3 14s infinite}.ngs .x1{animation:ngx1 14s infinite}.ngs .x2{animation:ngx2 14s infinite}
+.ngs .knob{animation:ngknob 14s infinite}.ngs .trk{animation:ngtrk 14s infinite}
+.ngs .k1{animation:ngk1 14s infinite}.ngs .k2{animation:ngk2 14s infinite}.ngs .u1{animation:ngu1 14s infinite}.ngs .u2{animation:ngu2 14s infinite}
+@keyframes ngpa{0%,2%{transform:translate(110px,130px);opacity:0}3%{opacity:1}13%,44%{transform:translate(680px,130px);opacity:1}46%,100%{transform:translate(680px,130px);opacity:0}}
+@keyframes ngpb{0%,12%{transform:translate(110px,205px);opacity:0}13%{transform:translate(110px,205px);opacity:1}23%,44%{transform:translate(680px,205px);opacity:1}46%,100%{transform:translate(680px,205px);opacity:0}}
+@keyframes ngpc{0%,22%{transform:translate(110px,280px);opacity:0}23%{transform:translate(110px,280px);opacity:1}33%,44%{transform:translate(680px,280px);opacity:1}46%,100%{transform:translate(680px,280px);opacity:0}}
+@keyframes ngqa{0%,51%{transform:translate(110px,130px);opacity:0}52%{transform:translate(110px,130px);opacity:1}62%,94%{transform:translate(680px,130px);opacity:1}97%,100%{transform:translate(680px,130px);opacity:0}}
+@keyframes ngqb{0%,61%{transform:translate(110px,205px);opacity:0}62%{transform:translate(110px,205px);opacity:1}67%,94%{transform:translate(236px,205px);opacity:1}97%,100%{transform:translate(236px,205px);opacity:0}}
+@keyframes ngqc{0%,69%{transform:translate(110px,280px);opacity:0}70%{transform:translate(110px,280px);opacity:1}75%,94%{transform:translate(236px,280px);opacity:1}97%,100%{transform:translate(236px,280px);opacity:0}}
+@keyframes ngo1{0%,12%{opacity:0}14%,44%{opacity:1}46%,100%{opacity:0}}
+@keyframes ngo2{0%,22%{opacity:0}24%,44%{opacity:1}46%,100%{opacity:0}}
+@keyframes ngw1{0%,32%{opacity:0}34%,44%{opacity:1}46%,100%{opacity:0}}
+@keyframes ngo3{0%,61%{opacity:0}63%,94%{opacity:1}97%,100%{opacity:0}}
+@keyframes ngx1{0%,66%{opacity:0}68%,94%{opacity:1}97%,100%{opacity:0}}
+@keyframes ngx2{0%,74%{opacity:0}76%,94%{opacity:1}97%,100%{opacity:0}}
+@keyframes ngknob{0%,47%{transform:translateX(0)}50%,96%{transform:translateX(22px)}99%,100%{transform:translateX(0)}}
+@keyframes ngtrk{0%,47%{fill:#cbd5e1}50%,96%{fill:#1e40af}99%,100%{fill:#cbd5e1}}
+@keyframes ngk1{0%,47%{opacity:1}49%,97%{opacity:0}100%{opacity:1}}
+@keyframes ngk2{0%,48%{opacity:0}50%,96%{opacity:1}98%,100%{opacity:0}}
+@keyframes ngu1{0%,33%{opacity:0}35%,45%{opacity:1}47%,100%{opacity:0}}
+@keyframes ngu2{0%,75%{opacity:0}77%,94%{opacity:1}97%,100%{opacity:0}}`,
+  svg: `<svg class="ngs" viewBox="0 0 800 400" role="img" aria-label="Een session policy die alleen Strikt vertrouwelijk moet blokkeren kan het label van versleutelde bestanden niet lezen. Met de instelling uit gaan alle versleutelde bestanden door, met de instelling aan worden ze allemaal geblokkeerd">
+<text x="330" y="40" text-anchor="end" font-size="13" class="mu">Always apply the selected action</text><text x="330" y="58" text-anchor="end" font-size="13" class="mu">even if the data cannot be scanned</text>
+<rect class="trk" x="346" y="34" width="48" height="26" rx="13" fill="#cbd5e1"/><circle class="knob" cx="359" cy="47" r="10" fill="#ffffff"/>
+<text class="k1" x="404" y="52" font-size="14" font-weight="600" fill="#64748b">uit</text><text class="k2" x="404" y="52" font-size="14" font-weight="600" fill="#1e40af">aan</text>
+${ngPill('pa', '#1e3a8a', 'Projectplan', 0)}${ngPill('pb', '#f97316', 'Offerte', 1)}${ngPill('pc', '#dc2626', 'Fusie', 1)}
+${ngPill('qa', '#1e3a8a', 'Projectplan', 0)}${ngPill('qb', '#f97316', 'Offerte', 1)}${ngPill('qc', '#dc2626', 'Fusie', 1)}
+<rect x="340" y="92" width="120" height="226" rx="10" fill="#f8fafc" stroke="#1e40af" stroke-width="3"/>
+<text x="400" y="186" text-anchor="middle" font-size="12" class="mu">session policy</text>
+<text x="400" y="206" text-anchor="middle" font-size="13" font-weight="600">Block bij</text><text x="400" y="224" text-anchor="middle" font-size="13" font-weight="600" fill="#dc2626">Strikt</text><text x="400" y="240" text-anchor="middle" font-size="13" font-weight="600" fill="#dc2626">vertrouwelijk</text>
+<text x="110" y="86" text-anchor="middle" font-size="14" class="mu">SharePoint</text><text x="680" y="86" text-anchor="middle" font-size="14" class="mu">privé-laptop</text>
+${ngOk('o1', 130)}${ngOk('o2', 205)}${ngWarn('w1', 280)}${ngOk('o3', 130)}${ngNo('x1', 205)}${ngNo('x2', 280)}
+<text class="u1" x="400" y="362" text-anchor="middle" font-size="15" fill="#ea580c" font-weight="600">Uit: versleutelde bestanden gaan ongelezen door, ook Strikt vertrouwelijk</text>
+<text class="u2" x="400" y="362" text-anchor="middle" font-size="15" fill="#dc2626" font-weight="600">Aan: elk versleuteld bestand wordt geblokkeerd, ook Vertrouwelijk</text>
+<rect x="60" y="380" width="10" height="10" rx="2" fill="#1e3a8a"/><text x="76" y="389" font-size="11" class="mu">Algemeen</text>
+<rect x="150" y="380" width="10" height="10" rx="2" fill="#f97316"/><text x="166" y="389" font-size="11" class="mu">Vertrouwelijk</text>
+<rect x="260" y="380" width="10" height="10" rx="2" fill="#dc2626"/><text x="276" y="389" font-size="11" class="mu">Strikt vertrouwelijk</text>
+<text x="420" y="389" font-size="11" class="mu">slotje: versleuteld, co-authoring aan</text>
+</svg>`
+};
+
 export function PostAnimation({ name }) {
   const a = A[name];
   if (!a) return null;
