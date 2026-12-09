@@ -728,6 +728,90 @@ ${[[620, 160], [680, 210], [620, 260]].map(([x, y], i) => a3Agent(x, y, 'ag')).j
 </svg>`
 };
 
+/* 46 · Maker-provided credentials tegenover end-user credentials */
+const mcUser = (x, y, n) => `<g transform="translate(${x} ${y})"><circle cx="0" cy="-12" r="10" fill="#94a3b8"/><path d="M-16 16 q16 -24 32 0z" fill="#94a3b8"/><text x="0" y="36" text-anchor="middle" font-size="13">${n}</text></g>`;
+A.makercreds = {
+  caption: 'Met maker-provided credentials gebruikt de agent bij elke gebruiker de rechten van de maker, ook bij een gebruiker die zelf geen toegang heeft. Met end-user credentials meldt elke gebruiker zich met zijn eigen account aan en krijgt hij alleen wat hij zelf mag zien.',
+  css: `
+.mcr .ph1{animation:mcp1 14s infinite}.mcr .ph2{animation:mcp2 14s infinite}
+.mcr .a1{animation:mca1 14s linear infinite}.mcr .a2{animation:mca2 14s linear infinite}
+.mcr .b1{animation:mcb1 14s linear infinite}.mcr .b2{animation:mcb2 14s linear infinite}
+.mcr .ok1{animation:mco1 14s infinite}.mcr .bad1{animation:mcx1 14s infinite}.mcr .ok2{animation:mco2 14s infinite}.mcr .no2{animation:mcn2 14s infinite}
+@keyframes mcp1{0%,46%{opacity:1}49%,98%{opacity:0}100%{opacity:1}}
+@keyframes mcp2{0%,48%{opacity:0}51%,95%{opacity:1}99%,100%{opacity:0}}
+@keyframes mca1{0%,4%{transform:translate(150px,140px);opacity:0}6%{opacity:1}20%{transform:translate(610px,200px);opacity:1}22%,100%{transform:translate(610px,200px);opacity:0}}
+@keyframes mca2{0%,14%{transform:translate(150px,270px);opacity:0}16%{opacity:1}30%{transform:translate(610px,200px);opacity:1}32%,100%{transform:translate(610px,200px);opacity:0}}
+@keyframes mcb1{0%,54%{transform:translate(150px,140px);opacity:0}56%{opacity:1}70%{transform:translate(610px,200px);opacity:1}72%,100%{transform:translate(610px,200px);opacity:0}}
+@keyframes mcb2{0%,64%{transform:translate(150px,270px);opacity:0}66%{opacity:1}76%,80%{transform:translate(470px,250px);opacity:1}84%,100%{transform:translate(470px,250px);opacity:0}}
+@keyframes mco1{0%,20%{opacity:0}22%,46%{opacity:1}49%,100%{opacity:0}}
+@keyframes mcx1{0%,30%{opacity:0}32%,46%{opacity:1}49%,100%{opacity:0}}
+@keyframes mco2{0%,70%{opacity:0}72%,95%{opacity:1}99%,100%{opacity:0}}
+@keyframes mcn2{0%,79%{opacity:0}81%,95%{opacity:1}99%,100%{opacity:0}}`,
+  svg: `<svg class="mcr" viewBox="0 0 800 400" role="img" aria-label="Twee gebruikers vragen een agent om HR-gegevens. Met maker-provided credentials krijgen ze allebei toegang via de rechten van de maker. Met end-user credentials krijgt alleen de gebruiker met eigen rechten toegang">
+<text class="ph1" x="400" y="42" text-anchor="middle" font-size="16" fill="#dc2626" font-weight="600">Maker-provided credentials: iedereen werkt met de rechten van de maker</text>
+<text class="ph2" x="400" y="42" text-anchor="middle" font-size="16" fill="#1e40af" font-weight="600">End-user credentials: iedereen werkt met zijn eigen rechten</text>
+${mcUser(100, 140, 'HR-adviseur')}${mcUser(100, 270, 'stagiair')}
+<rect x="300" y="160" width="140" height="80" rx="14" fill="#f8fafc" stroke="#1e40af" stroke-width="2"/><text x="370" y="196" text-anchor="middle" font-size="15">Agent</text><text x="370" y="218" text-anchor="middle" font-size="12" class="mu">Copilot Studio</text>
+<g class="ph1"><rect x="304" y="252" width="132" height="26" rx="13" fill="#dc2626"/><text x="370" y="270" text-anchor="middle" font-size="12" font-weight="600" style="fill:#ffffff">sleutel van maker</text></g>
+<rect x="610" y="150" width="150" height="100" rx="10" fill="#f8fafc" stroke="#cbd5e1" stroke-width="2"/><text x="685" y="192" text-anchor="middle" font-size="15">HR-systeem</text><text x="685" y="214" text-anchor="middle" font-size="12" class="mu">via connector</text>
+<path d="M150 140 L300 190 M150 270 L300 210 M440 200 H610" stroke="#e2e8f0" stroke-width="3" stroke-dasharray="6 6"/>
+<circle class="a1" r="8" fill="#dc2626"/><circle class="a2" r="8" fill="#dc2626"/><circle class="b1" r="8" fill="#1e40af"/><circle class="b2" r="8" fill="#1e40af"/>
+<g class="ok1"><text x="685" y="290" text-anchor="middle" font-size="13" fill="#dc2626" font-weight="600">HR-adviseur: toegang</text></g>
+<g class="bad1"><text x="685" y="312" text-anchor="middle" font-size="13" fill="#dc2626" font-weight="600">stagiair: ook toegang</text></g>
+<g class="ok2"><text x="685" y="290" text-anchor="middle" font-size="13" fill="#1e40af" font-weight="600">HR-adviseur: toegang</text></g>
+<g class="no2"><circle cx="490" cy="250" r="13" fill="#dc2626"/><path d="M484 244 l12 12 M496 244 l-12 12" stroke="#ffffff" stroke-width="3"/><text x="685" y="312" text-anchor="middle" font-size="13" fill="#64748b" font-weight="600">stagiair: geen eigen rechten</text></g>
+</svg>`
+};
+
+/* 46 · Drie keuzes van de maker: de scan waarschuwt, de admin zet vast */
+const dsRow = (y, t, i) => `<rect x="40" y="${y - 24}" width="240" height="48" rx="8" fill="#ffffff" stroke="#e2e8f0" stroke-width="2"/><text x="56" y="${y + 5}" font-size="13">${t}</text>
+<g class="w${i}"><rect x="320" y="${y - 16}" width="180" height="32" rx="16" fill="#fef3c7" stroke="#f59e0b" stroke-width="2"/><text x="410" y="${y + 5}" text-anchor="middle" font-size="12" fill="#b45309" font-weight="600">scan: waarschuwing</text></g>
+<g class="l${i}"><rect x="540" y="${y - 16}" width="220" height="32" rx="16" fill="#1e40af"/><rect x="556" y="${y - 3}" width="12" height="9" rx="2" fill="#ffffff"/><path d="M558.5 ${y - 3} v-4 a3.5 3.5 0 0 1 7 0 v4" fill="none" stroke="#ffffff" stroke-width="2"/><text x="660" y="${y + 5}" text-anchor="middle" font-size="12" font-weight="600" style="fill:#ffffff">vastgezet door de admin</text></g>`;
+const DS = ['No authentication', 'Maker-provided credentials', 'Delen met iedereen'];
+A.driekeuzes = {
+  caption: 'De security scan van Copilot Studio waarschuwt de maker bij drie riskante keuzes, maar het publiceren gaat gewoon door. Pas met de instellingen in het Power Platform admin center wordt een keuze echt geblokkeerd.',
+  css: `
+${DS.map((_, i) => `.dsk .w${i}{animation:dsw${i} 14s infinite}.dsk .l${i}{animation:dsl${i} 14s infinite}
+@keyframes dsw${i}{0%,${4 + i * 6}%{opacity:0}${8 + i * 6}%,95%{opacity:1}99%,100%{opacity:0}}
+@keyframes dsl${i}{0%,${54 + i * 8}%{opacity:0;transform:translateX(20px)}${59 + i * 8}%,95%{opacity:1;transform:translateX(0)}99%,100%{opacity:0}}`).join('\n')}
+.dsk .p1{animation:dsp1 14s infinite}.dsk .p2{animation:dsp2 14s infinite}
+@keyframes dsp1{0%,26%{opacity:0}30%,50%{opacity:1}53%,100%{opacity:0}}
+@keyframes dsp2{0%,78%{opacity:0}82%,95%{opacity:1}99%,100%{opacity:0}}`,
+  svg: `<svg class="dsk" viewBox="0 0 800 400" role="img" aria-label="Drie keuzes van een maker leveren een waarschuwing van de security scan op, maar het publiceren gaat door. Daarna zet de admin alle drie vast en is publiceren geblokkeerd">
+<text x="160" y="56" text-anchor="middle" font-size="14" class="mu">keuze van de maker</text><text x="410" y="56" text-anchor="middle" font-size="14" class="mu">Copilot Studio</text><text x="650" y="56" text-anchor="middle" font-size="14" class="mu">Power Platform admin center</text>
+${DS.map((t, i) => dsRow(110 + i * 72, t, i)).join('')}
+<g class="p1"><rect x="230" y="326" width="340" height="40" rx="20" fill="#fff7ed" stroke="#f97316" stroke-width="2"/><text x="400" y="351" text-anchor="middle" font-size="15" fill="#ea580c" font-weight="600">Publiceren: gaat door</text></g>
+<g class="p2"><rect x="230" y="326" width="340" height="40" rx="20" fill="#eff6ff" stroke="#1e40af" stroke-width="2"/><text x="400" y="351" text-anchor="middle" font-size="15" fill="#1e40af" font-weight="600">Publiceren: geblokkeerd tot het klopt</text></g>
+</svg>`
+};
+
+/* 46 · Sharing limits gelden alleen voor agents met authenticatie */
+const dgP = (x, y, c, cls) => `<g class="${cls || ''}" transform="translate(${x} ${y})"><circle cx="0" cy="-7" r="6" fill="${c}"/><path d="M-10 10 q10 -15 20 0z" fill="${c}"/></g>`;
+const dgGrid = (x0, n, cls, c) => { let s = ''; for (let i = 0; i < n; i++) s += dgP(x0 + (i % 6) * 34, 150 + Math.floor(i / 6) * 40, c, cls + ' g' + Math.floor(i / 6)); return s; };
+A.deelgrens = {
+  caption: 'Een sharing limit in een managed environment begrenst hoeveel mensen een agent mogen gebruiken. Volgens Microsoft gelden die limits alleen voor agents met authenticatie. Een agent zonder authenticatie is bereikbaar voor iedereen met de link.',
+  css: `
+.dgr .g0{animation:dgg0 12s infinite}.dgr .g1{animation:dgg1 12s infinite}.dgr .g2{animation:dgg2 12s infinite}.dgr .g3{animation:dgg3 12s infinite}.dgr .g4{animation:dgg4 12s infinite}
+@keyframes dgg0{0%,4%{opacity:0}8%,95%{opacity:1}99%,100%{opacity:0}}
+@keyframes dgg1{0%,12%{opacity:0}16%,95%{opacity:1}99%,100%{opacity:0}}
+@keyframes dgg2{0%,20%{opacity:0}24%,95%{opacity:1}99%,100%{opacity:0}}
+@keyframes dgg3{0%,28%{opacity:0}32%,95%{opacity:1}99%,100%{opacity:0}}
+@keyframes dgg4{0%,36%{opacity:0}40%,95%{opacity:1}99%,100%{opacity:0}}
+.dgr .stop{animation:dgst 12s infinite}.dgr .tx{animation:dgtx 12s infinite}
+@keyframes dgst{0%,24%{opacity:0}28%,95%{opacity:1}99%,100%{opacity:0}}
+@keyframes dgtx{0%,40%{opacity:0}44%,95%{opacity:1}99%,100%{opacity:0}}`,
+  svg: `<svg class="dgr" viewBox="0 0 800 400" role="img" aria-label="Een agent met authenticatie stopt bij de ingestelde limiet van gebruikers. Een agent zonder authenticatie heeft geen limiet en is voor iedereen met de link bereikbaar">
+<rect x="40" y="60" width="340" height="280" rx="12" fill="#eff6ff" stroke="#1e40af" stroke-width="2"/>
+<text x="60" y="92" font-size="15" fill="#1e40af" font-weight="600">Authenticate with Microsoft</text><text x="60" y="114" font-size="12" class="mu">sharing limit: 12 viewers</text>
+${dgGrid(80, 12, 'a', '#1e40af')}
+<g class="stop"><line x1="60" y1="238" x2="360" y2="238" stroke="#dc2626" stroke-width="3" stroke-dasharray="7 5"/><text x="210" y="266" text-anchor="middle" font-size="13" fill="#dc2626" font-weight="600">limiet bereikt, verder delen kan niet</text></g>
+<rect x="420" y="60" width="340" height="280" rx="12" fill="#fff7ed" stroke="#f97316" stroke-width="2"/>
+<text x="440" y="92" font-size="15" fill="#ea580c" font-weight="600">No authentication</text><text x="440" y="114" font-size="12" class="mu">sharing limit geldt niet</text>
+${dgGrid(460, 30, 'b', '#f97316')}
+<text class="tx" x="590" y="366" text-anchor="middle" font-size="13" fill="#ea580c" font-weight="600">iedereen met de link</text>
+</svg>`
+};
+
 export function PostAnimation({ name }) {
   const a = A[name];
   if (!a) return null;
