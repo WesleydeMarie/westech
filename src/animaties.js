@@ -555,6 +555,95 @@ ${ngOk('o1', 130)}${ngOk('o2', 205)}${ngWarn('w1', 280)}${ngOk('o3', 130)}${ngNo
 </svg>`
 };
 
+/* 44 · Default label van de bibliotheek: nieuwe bestanden direct, bestaande via de auto-labeling policy */
+const bdTile = (x, y, cls, badgeCls) => `<g transform="translate(${x} ${y})"><g class="${cls}"><path d="M-16 -22 h22 l10 10 v34 h-32z" fill="#ffffff" stroke="#cbd5e1" stroke-width="2"/><path d="M6 -22 v10 h10" fill="none" stroke="#cbd5e1" stroke-width="2"/></g><rect class="${badgeCls}" x="-20" y="16" width="40" height="10" rx="5" fill="#f97316"/></g>`;
+const bdCols = [0, 1, 2, 3, 4, 5];
+A.bibliotheekdefault = {
+  caption: 'Het default label van de bibliotheek raakt alleen nieuwe en bewerkte bestanden. De oude bestanden bleven ongelabeld, tot de auto-labeling policy er als aparte ronde doorheen loopt.',
+  css: `
+.bdf .nw{animation:bdnw 14s infinite}.bdf .nb{animation:bdnb 14s infinite}
+.bdf .sw{animation:bdsw 14s linear infinite}
+${bdCols.map(c => `.bdf .e${c}{animation:bde${c} 14s infinite}
+@keyframes bde${c}{0%,${(40 + (c + 0.5) * 6.5).toFixed(1)}%{opacity:0}${(42 + (c + 0.5) * 6.5).toFixed(1)}%,94%{opacity:1}98%,100%{opacity:0}}`).join('\n')}
+.bdf .s1{animation:bds1 14s infinite}.bdf .s2{animation:bds2 14s infinite}
+@keyframes bdnw{0%,6%{opacity:0;transform:translateY(-30px)}12%,94%{opacity:1;transform:translateY(0)}98%,100%{opacity:0}}
+@keyframes bdnb{0%,16%{opacity:0}20%,94%{opacity:1}98%,100%{opacity:0}}
+@keyframes bdsw{0%,38%{transform:translateX(0);opacity:0}40%{opacity:1}82%{transform:translateX(430px);opacity:1}84%,100%{transform:translateX(430px);opacity:0}}
+@keyframes bds1{0%,34%{opacity:1}37%,97%{opacity:0}100%{opacity:1}}
+@keyframes bds2{0%,35%{opacity:0}38%,95%{opacity:1}98%,100%{opacity:0}}`,
+  svg: `<svg class="bdf" viewBox="0 0 800 400" role="img" aria-label="Een documentbibliotheek met default label Vertrouwelijk. Nieuwe bestanden krijgen het label direct, de bestaande bestanden pas als de auto-labeling policy erdoorheen loopt">
+<rect x="40" y="56" width="480" height="300" rx="10" fill="#f8fafc" stroke="#e2e8f0"/>
+<text x="60" y="84" font-size="15">Documentbibliotheek HR</text>
+<text x="500" y="84" text-anchor="end" font-size="12" class="mu">default label</text>
+<rect x="430" y="92" width="74" height="18" rx="9" fill="#f97316"/><text x="467" y="105" text-anchor="middle" font-size="10" font-weight="600" style="fill:#ffffff">Vertrouwelijk</text>
+<text x="60" y="126" font-size="12" class="mu">bestaande bestanden</text>
+${[160, 228].map(y => bdCols.map(c => bdTile(95 + c * 70, y, '', 'e' + c)).join('')).join('')}
+<line x1="60" y1="270" x2="500" y2="270" stroke="#e2e8f0" stroke-width="2"/>
+<text x="60" y="292" font-size="12" class="mu">nieuw en bewerkt</text>
+${[0, 1, 2].map(c => bdTile(95 + c * 70, 322, 'nw', 'nb')).join('')}
+<rect class="sw" x="60" y="132" width="6" height="128" rx="3" fill="#1e40af"/>
+<g class="s1"><text x="560" y="170" font-size="17" fill="#ea580c" font-weight="600">Default label</text><text x="560" y="196" font-size="14">nieuwe en bewerkte</text><text x="560" y="216" font-size="14">bestanden krijgen het label</text><text x="560" y="250" font-size="14" class="mu">de oude bestanden</text><text x="560" y="270" font-size="14" class="mu">blijven ongelabeld</text></g>
+<g class="s2"><text x="560" y="170" font-size="17" fill="#1e40af" font-weight="600">Auto-labeling policy</text><text x="560" y="196" font-size="14">past hetzelfde label toe</text><text x="560" y="216" font-size="14">op bestaande bestanden</text><text x="560" y="250" font-size="14" class="mu">zonder naar de inhoud</text><text x="560" y="270" font-size="14" class="mu">te kijken</text></g>
+</svg>`
+};
+
+/* 44 · Welke bestaande labels blijven staan */
+const lvTag = (x, y, c, t, cls) => `<g class="${cls || ''}"><rect x="${x}" y="${y}" width="150" height="24" rx="12" fill="${c}"/><text x="${x + 75}" y="${y + 16}" text-anchor="middle" font-size="12" font-weight="600" style="fill:#ffffff">${t}</text></g>`;
+const LV = [
+  [100, 'Notulen.docx', 'geen label', null, 'krijgt het label', '#1e40af', 'swap'],
+  [175, 'Rooster.xlsx', 'automatisch', ['#1e3a8a', 'Algemeen'], 'lager en automatisch: vervangen', '#1e40af', 'swap'],
+  [250, 'Memo.docx', 'handmatig', ['#1e3a8a', 'Algemeen'], 'handmatig: blijft staan', '#64748b', 'keep'],
+  [325, 'Fusie.docx', 'automatisch', ['#dc2626', 'Strikt vertrouwelijk'], 'hoger: blijft staan', '#64748b', 'keep'],
+];
+A.labelvoorrang = {
+  caption: 'De policy legt het label van de bibliotheek over de bestaande bestanden, met de gewone voorrangsregels. Een ongelabeld bestand en een lager automatisch label krijgen het nieuwe label. Een handmatig label en een hoger label blijven staan.',
+  css: `
+.lvr .scan{animation:lvsc 12s linear infinite}
+${LV.map((r, i) => { const t = 14 + i * 16; return `.lvr .o${i}{animation:lvo${i} 12s infinite}.lvr .n${i}{animation:lvn${i} 12s infinite}.lvr .r${i}{animation:lvr${i} 12s infinite}
+@keyframes lvo${i}{0%,${t}%{opacity:1}${t + 3}%,95%{opacity:${r[6] === 'swap' ? 0 : 1}}100%{opacity:1}}
+@keyframes lvn${i}{0%,${t}%{opacity:0}${t + 3}%,95%{opacity:1}99%,100%{opacity:0}}
+@keyframes lvr${i}{0%,${t + 1}%{opacity:0}${t + 4}%,95%{opacity:1}99%,100%{opacity:0}}`; }).join('\n')}
+@keyframes lvsc{0%{transform:translateY(0);opacity:0}4%{opacity:1}76%{transform:translateY(300px);opacity:1}80%,100%{transform:translateY(300px);opacity:0}}`,
+  svg: `<svg class="lvr" viewBox="0 0 800 400" role="img" aria-label="Vier bestaande bestanden in een bibliotheek met default label Vertrouwelijk. Een ongelabeld bestand en een bestand met een lager automatisch label krijgen Vertrouwelijk, een handmatig label en een hoger label blijven staan">
+<text x="40" y="44" font-size="15">Bibliotheek met default label</text>
+<rect x="262" y="30" width="96" height="20" rx="10" fill="#f97316"/><text x="310" y="44" text-anchor="middle" font-size="11" font-weight="600" style="fill:#ffffff">Vertrouwelijk</text>
+${LV.map(([y, name, how, old, res, rc], i) => `<rect x="40" y="${y - 28}" width="460" height="56" rx="8" fill="#f8fafc" stroke="#e2e8f0"/>
+<text x="60" y="${y - 3}" font-size="14">${name}</text><text x="60" y="${y + 17}" font-size="12" class="mu">${how}</text>
+${old ? lvTag(320, y - 12, old[0], old[1], 'o' + i) : `<g class="o${i}"><rect x="320" y="${y - 12}" width="150" height="24" rx="12" fill="none" stroke="#cbd5e1" stroke-dasharray="4 4"/><text x="395" y="${y + 4}" text-anchor="middle" font-size="12" class="mu">geen label</text></g>`}
+${LV[i][6] === 'swap' ? lvTag(320, y - 12, '#f97316', 'Vertrouwelijk', 'n' + i) : ''}
+<text class="r${i}" x="520" y="${y + 5}" font-size="14" fill="${rc}" font-weight="600">${res}</text>`).join('\n')}
+<g class="scan"><rect x="36" y="60" width="468" height="4" rx="2" fill="#f97316"/></g>
+</svg>`
+};
+
+/* 44 · Eén policy, tien sites per batch */
+const sbRow = (r) => { let s = ''; for (let c = 0; c < 10; c++) { s += `<rect x="${360 + c * 38}" y="${118 + r * 80}" width="30" height="30" rx="5" fill="#e2e8f0"/>`; } return s; };
+const sbFill = (r) => { let s = ''; for (let c = 0; c < 10; c++) { s += `<rect x="${360 + c * 38}" y="${118 + r * 80}" width="30" height="30" rx="5" fill="#1e40af"/>`; } return `<g class="f${r}">${s}</g>`; };
+A.sitebatches = {
+  caption: 'Op het moment van schrijven mag er één policy van dit type in de tenant staan, met maximaal tien sites. Meer sites betekent werken in batches: tien sites labelen, het resultaat bekijken en dan de selectie vervangen door de volgende tien.',
+  css: `
+.stb .rd{transform-box:fill-box;transform-origin:center;animation:sbrd 16s infinite}
+${[0, 1, 2].map(r => { const a = 14 + r * 28; return `.stb .fr${r}{animation:sbfr${r} 16s infinite}.stb .f${r}{animation:sbf${r} 16s linear infinite}.stb .b${r}{animation:sbb${r} 16s infinite}
+@keyframes sbfr${r}{0%,${a - 2}%{opacity:0}${a}%,${a + 24}%{opacity:1}${a + 26}%,100%{opacity:0}}
+@keyframes sbf${r}{0%,${a + 2}%{clip-path:inset(0 100% 0 0)}${a + 20}%,95%{clip-path:inset(0 0 0 0)}99%,100%{clip-path:inset(0 100% 0 0)}}
+@keyframes sbb${r}{0%,${a - 2}%{opacity:0}${a}%,${a + 25}%{opacity:1}${a + 27}%,100%{opacity:0}}`; }).join('\n')}
+@keyframes sbrd{0%,4%{opacity:0;transform:scale(.2)}9%,95%{opacity:1;transform:scale(1)}99%,100%{opacity:0}}`,
+  svg: `<svg class="stb" viewBox="0 0 800 400" role="img" aria-label="Een auto-labeling policy met de optie default label van de bibliotheek. Dertig sites worden in drie batches van tien gelabeld">
+<rect x="40" y="60" width="270" height="280" rx="10" fill="#ffffff" stroke="#cbd5e1" stroke-width="2"/>
+<rect x="40" y="60" width="270" height="44" rx="10" fill="#f8fafc"/><text x="60" y="88" font-size="14" font-weight="600">Nieuwe auto-labeling policy</text>
+<text x="60" y="134" font-size="12" class="mu">Hoe bepaalt de policy het label?</text>
+<circle cx="70" cy="162" r="8" fill="none" stroke="#94a3b8" stroke-width="2"/><text x="88" y="167" font-size="13">op basis van inhoud</text>
+<circle cx="70" cy="194" r="8" fill="none" stroke="#1e40af" stroke-width="2"/><circle class="rd" cx="70" cy="194" r="4" fill="#1e40af"/><text x="88" y="199" font-size="13">default label van de</text><text x="88" y="215" font-size="13">bibliotheek</text>
+<text x="60" y="256" font-size="12" class="mu">Locaties</text>
+<text x="60" y="278" font-size="13">SharePoint-sites</text><text x="290" y="278" text-anchor="end" font-size="13" fill="#1e40af" font-weight="600">max. 10</text>
+<text x="60" y="300" font-size="13" class="mu">OneDrive</text><text x="290" y="300" text-anchor="end" font-size="13" class="mu">niet beschikbaar</text>
+<text x="60" y="322" font-size="13" class="mu">admin units</text><text x="290" y="322" text-anchor="end" font-size="13" class="mu">niet beschikbaar</text>
+${[0, 1, 2].map(r => `<text x="360" y="${108 + r * 80}" font-size="12" class="mu">sites ${r * 10 + 1} tot en met ${r * 10 + 10}</text>${sbRow(r)}<rect class="fr${r}" x="350" y="${110 + r * 80}" width="390" height="46" rx="8" fill="none" stroke="#f97316" stroke-width="2.5"/>${sbFill(r)}`).join('\n')}
+${[0, 1, 2].map(r => `<text class="b${r}" x="740" y="${108 + r * 80}" text-anchor="end" font-size="12" fill="#ea580c" font-weight="600">batch ${r + 1} van 3 in de policy</text>`).join('')}
+<text x="545" y="372" text-anchor="middle" font-size="13" class="mu">na elke batch: resultaat bekijken, selectie vervangen</text>
+</svg>`
+};
+
 export function PostAnimation({ name }) {
   const a = A[name];
   if (!a) return null;
