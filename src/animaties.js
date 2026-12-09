@@ -644,6 +644,90 @@ ${[0, 1, 2].map(r => `<text class="b${r}" x="740" y="${108 + r * 80}" text-ancho
 </svg>`
 };
 
+/* 45 · Agent 365: wat in de basis zit en wat de licentie toevoegt */
+const a3Tile = (x, y, w, t, cls, c, bg) => `<g class="${cls}"><rect x="${x}" y="${y}" width="${w}" height="40" rx="8" fill="${bg}" stroke="${c}" stroke-width="2"/><text x="${x + w / 2}" y="${y + 25}" text-anchor="middle" font-size="${w < 150 ? 12 : 13}" fill="${c}" font-weight="600">${t}</text></g>`;
+const A3B = ['Agent ID', 'Registry', 'Tools registry', 'Blokkeren', 'Audit en eDiscovery'];
+const A3P = ['Conditional Access', 'Access packages', 'Policy templates', 'DLP en labels', 'Insider Risk', 'Defender-detectie'];
+A.agent365lagen = {
+  caption: 'De basis van Agent 365 zit in je Microsoft-abonnement: zien welke agents er zijn en ze met de hand blokkeren of een eigenaar geven. Wat automatisch afdwingt, zoals Conditional Access, DLP en detectie in Defender, zit in de laag die de licentie vraagt.',
+  css: `
+${A3B.map((_, i) => `.a3l .b${i}{animation:a3b${i} 14s infinite}
+@keyframes a3b${i}{0%,${2 + i * 3}%{opacity:0;transform:translateY(12px)}${6 + i * 3}%,95%{opacity:1;transform:translateY(0)}99%,100%{opacity:0}}`).join('\n')}
+${A3P.map((_, i) => `.a3l .p${i}{animation:a3p${i} 14s infinite}
+@keyframes a3p${i}{0%,${40 + i * 4}%{opacity:0;transform:translateY(-14px)}${45 + i * 4}%,95%{opacity:1;transform:translateY(0)}99%,100%{opacity:0}}`).join('\n')}
+.a3l .tb{animation:a3tb 14s infinite}.a3l .tp{animation:a3tp 14s infinite}.a3l .fl{animation:a3fl 14s infinite}
+@keyframes a3tb{0%,1%{opacity:0}4%,95%{opacity:1}99%,100%{opacity:0}}
+@keyframes a3tp{0%,36%{opacity:0}40%,95%{opacity:1}99%,100%{opacity:0}}
+@keyframes a3fl{0%,36%{opacity:0}40%,95%{opacity:1}99%,100%{opacity:0}}`,
+  svg: `<svg class="a3l" viewBox="0 0 800 400" role="img" aria-label="Twee lagen van Agent 365. De basislaag met Agent ID, registry, tools registry, blokkeren en audit zit bij het abonnement. De bovenste laag met Conditional Access, access packages, policy templates, DLP, Insider Risk en Defender-detectie vraagt de licentie">
+<g class="fl"><rect x="40" y="70" width="720" height="150" rx="12" fill="#fff7ed" stroke="#f97316" stroke-width="2" stroke-dasharray="6 5"/></g>
+<g class="tp"><text x="60" y="98" font-size="15" fill="#ea580c" font-weight="600">Afdwingen</text><text x="740" y="98" text-anchor="end" font-size="13" fill="#ea580c">vraagt de Agent 365-licentie of E7</text></g>
+${A3P.map((t, i) => a3Tile(60 + (i % 3) * 230, 112 + Math.floor(i / 3) * 52, 216, t, 'p' + i, '#ea580c', '#ffffff')).join('')}
+<rect x="40" y="240" width="720" height="128" rx="12" fill="#eff6ff" stroke="#1e40af" stroke-width="2"/>
+<g class="tb"><text x="60" y="268" font-size="15" fill="#1e40af" font-weight="600">Zien en met de hand ingrijpen</text><text x="740" y="268" text-anchor="end" font-size="13" fill="#1e40af">zit bij je Microsoft-abonnement</text></g>
+${A3B.map((t, i) => a3Tile(58 + i * 137, 296, 131, t, 'b' + i, '#1e40af', '#ffffff')).join('')}
+</svg>`
+};
+
+/* 45 · De registry: alle bronnen op één lijst, en wat je met een rij doet */
+const a3Src = (y, t, cls) => `<g class="${cls}"><rect x="40" y="${y - 20}" width="190" height="40" rx="8" fill="#f8fafc" stroke="#cbd5e1" stroke-width="2"/><text x="135" y="${y + 5}" text-anchor="middle" font-size="13">${t}</text></g>`;
+const A3S = [[90, 'Copilot Studio'], [150, 'Foundry'], [210, 'partneragent'], [270, 'ander cloudplatform'], [330, 'Windows-endpoint']];
+const a3Row = (y, name, cls) => `<g class="${cls}"><rect x="420" y="${y - 18}" width="340" height="36" rx="6" fill="#ffffff" stroke="#e2e8f0" stroke-width="2"/><text x="436" y="${y + 5}" font-size="13">${name}</text></g>`;
+A.agentregistry = {
+  caption: 'De registry zet agents uit verschillende bronnen op één lijst, ook agents van andere platforms en agents die Defender op endpoints vindt. Per rij zie je eigenaar en risico, en kun je een nieuwe eigenaar toewijzen of de agent blokkeren.',
+  css: `
+${A3S.map((_, i) => `.a3r .s${i}{animation:a3s${i} 14s infinite}.a3r .d${i}{animation:a3d${i} 14s linear infinite}.a3r .r${i}{animation:a3r${i} 14s infinite}
+@keyframes a3s${i}{0%,${1 + i * 5}%{opacity:0}${4 + i * 5}%,95%{opacity:1}99%,100%{opacity:0}}
+@keyframes a3d${i}{0%,${4 + i * 5}%{transform:translate(230px,${A3S[i][0]}px);opacity:0}${5 + i * 5}%{opacity:1}${12 + i * 5}%{transform:translate(420px,${88 + i * 52}px);opacity:1}${13 + i * 5}%,100%{transform:translate(420px,${88 + i * 52}px);opacity:0}}
+@keyframes a3r${i}{0%,${11 + i * 5}%{opacity:0}${13 + i * 5}%,95%{opacity:1}99%,100%{opacity:0}}`).join('\n')}
+.a3r .ow{animation:a3ow 14s infinite}.a3r .ow2{animation:a3ow2 14s infinite}.a3r .bl{animation:a3bl 14s infinite}.a3r .bk{animation:a3bk 14s infinite}
+.a3r .rw4{animation:a3rw4 14s infinite}
+@keyframes a3ow{0%,44%{opacity:0}47%,64%{opacity:1}67%,100%{opacity:0}}
+@keyframes a3ow2{0%,64%{opacity:0}67%,95%{opacity:1}99%,100%{opacity:0}}
+@keyframes a3bl{0%,52%{opacity:0}55%,72%{opacity:1}75%,100%{opacity:0}}
+@keyframes a3bk{0%,72%{opacity:0}75%,95%{opacity:1}99%,100%{opacity:0}}
+@keyframes a3rw4{0%,72%{opacity:1}75%,95%{opacity:.45}100%{opacity:1}}`,
+  svg: `<svg class="a3r" viewBox="0 0 800 400" role="img" aria-label="Agents uit Copilot Studio, Foundry, een partner, een ander cloudplatform en een Windows-endpoint komen samen in de registry. Een agent zonder eigenaar krijgt een nieuwe eigenaar, een risicovolle agent wordt geblokkeerd">
+<text x="135" y="50" text-anchor="middle" font-size="14" class="mu">bronnen</text>
+<text x="590" y="50" text-anchor="middle" font-size="14" class="mu">agent registry in het Microsoft 365 admin center</text>
+${A3S.map(([y, t], i) => a3Src(y, t, 's' + i)).join('')}
+<text x="135" y="372" text-anchor="middle" font-size="11" class="mu">gevonden door Defender</text>
+${['Offerte-assistent', 'Contractcheck', 'Planner van partner', 'Agent op andere cloud', 'Lokale agent op laptop'].map((n, i) => a3Row(88 + i * 52, n, 'r' + i + (i === 4 ? ' rw4' : ''))).join('')}
+${A3S.map((_, i) => `<circle class="d${i}" r="7" fill="#1e40af"/>`).join('')}
+<g class="ow"><rect x="640" y="128" width="110" height="22" rx="11" fill="#f97316"/><text x="695" y="143" text-anchor="middle" font-size="11" font-weight="600" style="fill:#ffffff">geen eigenaar</text></g>
+<g class="ow2"><rect x="640" y="128" width="110" height="22" rx="11" fill="#1e40af"/><text x="695" y="143" text-anchor="middle" font-size="11" font-weight="600" style="fill:#ffffff">nieuwe eigenaar</text></g>
+<g class="bl"><rect x="640" y="284" width="110" height="22" rx="11" fill="#dc2626"/><text x="695" y="299" text-anchor="middle" font-size="11" font-weight="600" style="fill:#ffffff">risico</text></g>
+<g class="bk"><rect x="640" y="284" width="110" height="22" rx="11" fill="#0f172a"/><text x="695" y="299" text-anchor="middle" font-size="11" font-weight="600" style="fill:#ffffff">geblokkeerd</text></g>
+</svg>`
+};
+
+/* 45 · Conditional Access op alle gebruikers dekt de user accounts van agents niet */
+const a3Person = (x, y) => `<g transform="translate(${x} ${y})"><circle cx="0" cy="-9" r="8" fill="#94a3b8"/><path d="M-13 14 q13 -20 26 0z" fill="#94a3b8"/></g>`;
+const a3Agent = (x, y, cls) => `<g class="${cls}" transform="translate(${x} ${y})"><polygon points="0,-17 15,-8 15,8 0,17 -15,8 -15,-8" fill="#fff7ed" stroke="#f97316" stroke-width="2.5"/><circle cx="-5" cy="-1" r="2.2" fill="#f97316"/><circle cx="5" cy="-1" r="2.2" fill="#f97316"/></g>`;
+A.agentscope = {
+  caption: 'Een Conditional Access-policy op alle gebruikers geldt niet voor de user accounts van agents. Die neem je apart op, met de optie voor agent users. Op het moment van schrijven is die optie preview.',
+  css: `
+.a3s .ring{animation:a3ring 12s infinite}.a3s .g1{animation:a3g1 12s infinite}.a3s .ring2{animation:a3ring2 12s infinite}
+.a3s .ag{animation:a3ag 12s infinite}.a3s .q1{animation:a3q1 12s infinite}.a3s .q2{animation:a3q2 12s infinite}
+@keyframes a3ring{0%,4%{opacity:0;transform:scale(.8)}12%,95%{opacity:1;transform:scale(1)}99%,100%{opacity:0}}
+@keyframes a3g1{0%,24%{opacity:0}30%,95%{opacity:1}99%,100%{opacity:0}}
+@keyframes a3ring2{0%,56%{opacity:0}64%,95%{opacity:1}99%,100%{opacity:0}}
+@keyframes a3ag{0%,16%{opacity:0}22%,95%{opacity:1}99%,100%{opacity:0}}
+@keyframes a3q1{0%,10%{opacity:0}14%,52%{opacity:1}56%,100%{opacity:0}}
+@keyframes a3q2{0%,56%{opacity:0}60%,95%{opacity:1}99%,100%{opacity:0}}`,
+  svg: `<svg class="a3s" viewBox="0 0 800 400" role="img" aria-label="Een Conditional Access-policy op alle gebruikers omvat de mensen, maar de user accounts van agents vallen erbuiten tot je ze apart opneemt">
+<style>.a3s .ring,.a3s .ring2{transform-box:fill-box;transform-origin:center}</style>
+<g class="ring"><ellipse cx="300" cy="210" rx="210" ry="130" fill="#eff6ff" stroke="#1e40af" stroke-width="3"/><text x="300" y="104" text-anchor="middle" font-size="14" fill="#1e40af" font-weight="600">Policy: All users</text></g>
+${[[200, 170], [260, 170], [320, 170], [380, 170], [230, 230], [290, 230], [350, 230], [410, 230], [260, 290], [320, 290]].map(([x, y]) => a3Person(x, y)).join('')}
+${[[620, 160], [680, 210], [620, 260]].map(([x, y], i) => a3Agent(x, y, 'ag')).join('')}
+<text class="ag" x="650" y="320" text-anchor="middle" font-size="12" fill="#ea580c" font-weight="600">user accounts van agents</text>
+<g class="g1"><text x="650" y="108" text-anchor="middle" font-size="13" fill="#dc2626" font-weight="600">vallen erbuiten</text></g>
+<g class="ring2"><ellipse cx="650" cy="210" rx="92" ry="86" fill="none" stroke="#f97316" stroke-width="3" stroke-dasharray="7 5"/><text x="650" y="350" text-anchor="middle" font-size="13" fill="#ea580c" font-weight="600">Policy: All agent users (preview)</text></g>
+<text class="q1" x="400" y="384" text-anchor="middle" font-size="15" fill="#dc2626" font-weight="600">De policy voor alle gebruikers raakt alleen de mensen</text>
+<text class="q2" x="400" y="384" text-anchor="middle" font-size="15" fill="#ea580c" font-weight="600">Agent users neem je in een aparte policy op</text>
+</svg>`
+};
+
 export function PostAnimation({ name }) {
   const a = A[name];
   if (!a) return null;
