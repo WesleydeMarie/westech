@@ -4,6 +4,7 @@ import { LEVELS, UPCOMING } from './game/content';
 import { isReleased, isVisible } from './game/AdminGame';
 import BlogSlider from './BlogSlider';
 import Carousel from './Carousel';
+import { inCategory } from './categorie';
 
 const PRESENTATIONS = [
   { href: '/presentaties/levensloop-van-een-document.html', title: 'De levensloop van een document', text: 'Sensitivity labels, encryptie en DLP, aan de hand van één document dat de organisatie verlaat.', tag: 'Purview · labels en DLP' },
@@ -107,7 +108,7 @@ export default function Home({ colors, fonts, navigate, posts, featured, postPat
         <h2 style={h2}>Onderwerpen</h2>
         <div style={grid}>
           {TOPICS.map((tp) => {
-            const n = posts.filter((p) => p.category === tp.cat).length;
+            const n = posts.filter((p) => inCategory(p, tp.cat)).length;
             return (
               <button key={tp.cat} type="button" onClick={() => onCategory(tp.cat)} style={{ ...card, textAlign: 'left', cursor: 'pointer', font: 'inherit', color: 'inherit' }}>
                 <div style={{ fontSize: 28, marginBottom: '.5rem' }} aria-hidden="true">{tp.icon}</div>

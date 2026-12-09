@@ -6,9 +6,10 @@ const BASE = `
 .ta{margin:2rem 0}
 .ta-frame{background:#ffffff;border:1px solid #cbd5e1;border-top:4px solid #1e40af;border-radius:10px;overflow:hidden;box-shadow:0 1px 2px rgba(15,23,42,.04),0 12px 32px rgba(15,23,42,.06)}
 .ta svg{display:block;width:100%;height:auto}
-.ta text{font-family:Inter,-apple-system,'Segoe UI',Roboto,Arial,sans-serif;fill:#0f172a}
+.ta text{font-family:Inter,-apple-system,'Segoe UI',Roboto,Arial,sans-serif}
+.ta text:not([fill]){fill:#0f172a}
 .ta .m{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace}
-.ta .mu{fill:#64748b}
+.ta .mu:not([fill]){fill:#64748b}
 .ta figcaption{font-size:14px;color:#6b7280;margin-top:.6rem;line-height:1.5}
 @media (prefers-reduced-motion:reduce){.ta *{animation:none!important}}
 `;
@@ -349,6 +350,465 @@ A.scanner = {
 <g class="bar"><rect x="322" y="72" width="416" height="6" fill="#1e40af" opacity=".85"/><rect x="322" y="78" width="416" height="22" fill="rgba(30,64,175,.08)"/></g>
 <g class="d1"><text x="530" y="376" text-anchor="middle" font-size="15" style="fill:#c2410c" font-weight="600">Ronde 1 · discovery: alleen rapporteren</text></g>
 <g class="d2"><text x="530" y="376" text-anchor="middle" font-size="15" style="fill:#1e40af" font-weight="600">Ronde 2 · enforce aan: label toepassen</text></g>
+</svg>`
+};
+
+/* 42 · Authentication context: het label op de site vraagt om een Conditional Access-policy */
+A.authcontext = {
+  caption: 'Op de site met het label Algemeen vraagt SharePoint niets extra. Op de site met Strikt vertrouwelijk vraagt het label om authentication context c1, en Conditional Access beslist. Vanaf een niet-compliant privé-laptop komt dezelfde gebruiker er niet in.',
+  css: `
+.acx .da{animation:acda 16s linear infinite}.acx .db{animation:acdb 16s linear infinite}.acx .dc{animation:acdc 16s linear infinite}
+.acx .gt{animation:acgt 16s infinite}
+.acx .ok1{animation:acok1 16s infinite}.acx .ok2{animation:acok2 16s infinite}.acx .no{animation:acno 16s infinite}
+.acx .k1{animation:ack1 16s infinite}.acx .k2{animation:ack2 16s infinite}.acx .kx{animation:ackx 16s infinite}
+.acx .v1{animation:acv1 16s infinite}.acx .v2{animation:acv2 16s infinite}
+.acx .t1{animation:act1 16s infinite}.acx .t2{animation:act2 16s infinite}.acx .t3{animation:act3 16s infinite}
+@keyframes acda{0%{transform:translate(170px,200px);opacity:0}1%{opacity:1}5%{transform:translate(230px,200px)}7%{transform:translate(260px,110px)}18%{transform:translate(590px,110px);opacity:1}19%,100%{transform:translate(590px,110px);opacity:0}}
+@keyframes acdb{0%,22%{transform:translate(170px,200px);opacity:0}23%{transform:translate(170px,200px);opacity:1}27%{transform:translate(230px,200px)}29%{transform:translate(260px,290px)}34%,48%{transform:translate(345px,290px);opacity:1}55%{transform:translate(590px,290px);opacity:1}56%,100%{transform:translate(590px,290px);opacity:0}}
+@keyframes acdc{0%,61%{transform:translate(170px,200px);opacity:0}62%{transform:translate(170px,200px);opacity:1}65%{transform:translate(230px,200px)}67%{transform:translate(260px,290px)}71%,80%{transform:translate(345px,290px);opacity:1}84%,100%{transform:translate(345px,290px);opacity:0}}
+@keyframes acgt{0%,34%{stroke:#1e40af}36%,52%{stroke:#f97316}55%,70%{stroke:#1e40af}72%,94%{stroke:#dc2626}98%,100%{stroke:#1e40af}}
+@keyframes acok1{0%,17%{opacity:0}19%,57%{opacity:1}60%,100%{opacity:0}}
+@keyframes acok2{0%,53%{opacity:0}55%,57%{opacity:1}60%,100%{opacity:0}}
+@keyframes acno{0%,72%{opacity:0}74%,94%{opacity:1}98%,100%{opacity:0}}
+@keyframes ack1{0%,38%{opacity:0}40%,54%{opacity:1}57%,71%{opacity:0}73%,94%{opacity:1}98%,100%{opacity:0}}
+@keyframes ack2{0%,43%{opacity:0}45%,54%{opacity:1}57%,100%{opacity:0}}
+@keyframes ackx{0%,75%{opacity:0}77%,94%{opacity:1}98%,100%{opacity:0}}
+@keyframes acv1{0%,58%{opacity:1}60%,97%{opacity:0}100%{opacity:1}}
+@keyframes acv2{0%,58%{opacity:0}60%,96%{opacity:1}99%,100%{opacity:0}}
+@keyframes act1{0%,20%{opacity:1}22%,97%{opacity:0}100%{opacity:1}}
+@keyframes act2{0%,21%{opacity:0}23%,57%{opacity:1}59%,100%{opacity:0}}
+@keyframes act3{0%,59%{opacity:0}61%,95%{opacity:1}98%,100%{opacity:0}}`,
+  svg: `<svg class="acx" viewBox="0 0 800 400" role="img" aria-label="Een gebruiker opent eerst een site met het label Algemeen zonder extra eisen. Daarna een site met het label Strikt vertrouwelijk, waar Conditional Access via authentication context c1 MFA en een compliant device controleert. Vanaf een privé-laptop wordt de toegang geweigerd">
+<text class="t1" x="400" y="40" text-anchor="middle" font-size="16" fill="#1e40af" font-weight="600">Label Algemeen: SharePoint vraagt niets extra</text>
+<text class="t2" x="400" y="40" text-anchor="middle" font-size="16" fill="#ea580c" font-weight="600">Strikt vertrouwelijk: het label vraagt authentication context c1</text>
+<text class="t3" x="400" y="40" text-anchor="middle" font-size="16" fill="#dc2626" font-weight="600">Privé-laptop: Conditional Access weigert de toegang</text>
+<path d="M170 200 H230 L260 110 H600" fill="none" stroke="#cbd5e1" stroke-width="3"/>
+<path d="M230 200 L260 290 H600" fill="none" stroke="#cbd5e1" stroke-width="3"/>
+<rect x="40" y="160" width="130" height="80" rx="10" fill="#f8fafc" stroke="#cbd5e1" stroke-width="2"/>
+<rect x="86" y="172" width="38" height="25" rx="3" fill="#ffffff" stroke="#0f172a" stroke-width="2"/><path d="M78 201 H132 L128 206 H82 Z" fill="#0f172a"/>
+<text class="v1" x="105" y="226" text-anchor="middle" font-size="13">beheerde laptop</text>
+<text class="v2" x="105" y="226" text-anchor="middle" font-size="13" fill="#ea580c">privé-laptop</text>
+<rect x="600" y="70" width="170" height="80" rx="10" fill="#f8fafc" stroke="#cbd5e1" stroke-width="2"/>
+<text x="685" y="100" text-anchor="middle" font-size="15">Projecten</text>
+<rect x="630" y="114" width="110" height="22" rx="11" fill="#1e3a8a"/><text x="685" y="129" text-anchor="middle" font-size="12" font-weight="600" style="fill:#ffffff">Algemeen</text>
+<rect x="600" y="250" width="170" height="80" rx="10" fill="#f8fafc" stroke="#cbd5e1" stroke-width="2"/>
+<text x="685" y="280" text-anchor="middle" font-size="15">Fusie en overname</text>
+<rect x="615" y="294" width="140" height="22" rx="11" fill="#dc2626"/><text x="685" y="309" text-anchor="middle" font-size="12" font-weight="600" style="fill:#ffffff">Strikt vertrouwelijk</text>
+<circle class="da" r="9" fill="#1e40af"/><circle class="db" r="9" fill="#1e40af"/><circle class="dc" r="9" fill="#f97316"/>
+<rect class="gt" x="360" y="255" width="130" height="70" rx="8" fill="#ffffff" stroke="#1e40af" stroke-width="3"/>
+<text x="425" y="283" text-anchor="middle" font-size="13">Conditional Access</text>
+<text x="425" y="304" text-anchor="middle" class="m mu" font-size="12">context c1</text>
+<text class="k1" x="425" y="350" text-anchor="middle" font-size="13" fill="#1e40af">phishing-resistant MFA ✓</text>
+<text class="k2" x="425" y="372" text-anchor="middle" font-size="13" fill="#1e40af">compliant device ✓</text>
+<text class="kx" x="425" y="372" text-anchor="middle" font-size="13" fill="#dc2626">compliant device ✗</text>
+<g class="ok1"><circle cx="770" cy="70" r="13" fill="#1e40af"/><path d="M764 70 l5 5 l8 -9" fill="none" stroke="#ffffff" stroke-width="3"/></g>
+<g class="ok2"><circle cx="770" cy="250" r="13" fill="#1e40af"/><path d="M764 250 l5 5 l8 -9" fill="none" stroke="#ffffff" stroke-width="3"/></g>
+<g class="no"><circle cx="345" cy="250" r="13" fill="#dc2626"/><path d="M339 244 l12 12 M351 244 l-12 12" stroke="#ffffff" stroke-width="3"/></g>
+</svg>`
+};
+
+/* 42 · De keten achter een label met authentication context, en waar hij breekt */
+const lkBox = (x, cls) => `<rect class="${cls}" x="${x}" y="100" width="165" height="120" rx="10" fill="#f8fafc" stroke="#1e40af" stroke-width="2"/>`;
+const lkArrow = (x, cls) => `<path class="${cls}" d="M${x} 160 H${x + 22}" fill="none" stroke="#1e40af" stroke-width="3"/><path class="${cls}h" d="M${x + 16} 154 L${x + 24} 160 L${x + 16} 166" fill="none" stroke="#1e40af" stroke-width="3"/>`;
+A.labelketen = {
+  caption: 'Een label met authentication context werkt alleen als de hele keten klopt: de context in Entra, een policy die erop gericht is, het label in Purview en de site die het label draagt. De schakel die het makkelijkst breekt, is de laatste, want de site-eigenaar kan het label zelf wijzigen.',
+  css: `
+.lkt .b1{animation:lkb1 14s infinite}.lkt .b2{animation:lkb2 14s infinite}.lkt .b3{animation:lkb3 14s infinite}.lkt .b4{animation:lkb4 14s infinite}
+.lkt .c1,.lkt .c1h{animation:lkc1 14s infinite}.lkt .c2,.lkt .c2h{animation:lkc2 14s infinite}
+.lkt .c3,.lkt .c3h{animation:lkc3 14s infinite}
+.lkt .red{animation:lkred 14s infinite}.lkt .blue{animation:lkblue 14s infinite}
+.lkt .on{animation:lkon 14s infinite}.lkt .off{animation:lkoff 14s infinite}.lkt .own{animation:lkown 14s infinite}
+.lkt .q1{animation:lkq1 14s infinite}.lkt .q2{animation:lkq2 14s infinite}
+@keyframes lkb1{0%,2%{opacity:0}7%,95%{opacity:1}99%,100%{opacity:0}}
+@keyframes lkb2{0%,13%{opacity:0}18%,95%{opacity:1}99%,100%{opacity:0}}
+@keyframes lkb3{0%,24%{opacity:0}29%,95%{opacity:1}99%,100%{opacity:0}}
+@keyframes lkb4{0%,35%{opacity:0}40%,95%{opacity:1}99%,100%{opacity:0}}
+@keyframes lkc1{0%,8%{opacity:0}12%,95%{opacity:1}99%,100%{opacity:0}}
+@keyframes lkc2{0%,19%{opacity:0}23%,95%{opacity:1}99%,100%{opacity:0}}
+@keyframes lkc3{0%,30%{opacity:0;stroke:#1e40af;stroke-dasharray:none}34%,64%{opacity:1;stroke:#1e40af;stroke-dasharray:none}67%,95%{opacity:1;stroke:#dc2626;stroke-dasharray:4 4}99%,100%{opacity:0}}
+@keyframes lkred{0%,35%{opacity:0}40%,64%{opacity:1}67%,100%{opacity:0}}
+@keyframes lkblue{0%,64%{opacity:0}67%,95%{opacity:1}99%,100%{opacity:0}}
+@keyframes lkon{0%,43%{opacity:0}47%,64%{opacity:1}67%,100%{opacity:0}}
+@keyframes lkoff{0%,67%{opacity:0}70%,95%{opacity:1}99%,100%{opacity:0}}
+@keyframes lkown{0%,58%{opacity:0}62%,95%{opacity:1}99%,100%{opacity:0}}
+@keyframes lkq1{0%,2%{opacity:0}6%,56%{opacity:1}60%,100%{opacity:0}}
+@keyframes lkq2{0%,61%{opacity:0}65%,95%{opacity:1}99%,100%{opacity:0}}`,
+  svg: `<svg class="lkt" viewBox="0 0 800 400" role="img" aria-label="Vier blokken worden aan elkaar gekoppeld: authentication context in Entra, een Conditional Access-policy, een label in Purview en een SharePoint-site. Daarna wijzigt de site-eigenaar het label en breekt de laatste koppeling">
+<text class="q1" x="400" y="52" text-anchor="middle" font-size="16" fill="#1e40af" font-weight="600">Vier schakels, één keten</text>
+<text class="q2" x="400" y="52" text-anchor="middle" font-size="16" fill="#dc2626" font-weight="600">De site-eigenaar kiest een ander label en de keten is weg</text>
+<g class="b1">${lkBox(20, '')}<text x="102" y="128" text-anchor="middle" font-size="12" class="mu">Microsoft Entra</text>
+<text x="102" y="158" text-anchor="middle" font-size="15">Authentication</text><text x="102" y="178" text-anchor="middle" font-size="15">context <tspan class="m">c1</tspan></text>
+<text x="102" y="204" text-anchor="middle" font-size="11" class="mu">gepubliceerd naar apps</text></g>
+${lkArrow(188, 'c1')}
+<g class="b2">${lkBox(215, '')}<text x="297" y="128" text-anchor="middle" font-size="12" class="mu">Conditional Access</text>
+<text x="297" y="156" text-anchor="middle" font-size="15">Doel: <tspan class="m">c1</tspan></text>
+<text x="297" y="180" text-anchor="middle" font-size="12">authentication strength</text><text x="297" y="198" text-anchor="middle" font-size="12">compliant device</text></g>
+${lkArrow(383, 'c2')}
+<g class="b3">${lkBox(410, '')}<text x="492" y="128" text-anchor="middle" font-size="12" class="mu">Microsoft Purview</text>
+<text x="492" y="156" text-anchor="middle" font-size="15">Sensitivity label</text>
+<rect x="427" y="168" width="130" height="22" rx="11" fill="#dc2626"/><text x="492" y="183" text-anchor="middle" font-size="11" font-weight="600" style="fill:#ffffff">Strikt vertrouwelijk</text>
+<text x="492" y="208" text-anchor="middle" font-size="11" class="mu">scope: groups &amp; sites</text></g>
+${lkArrow(578, 'c3')}
+<g class="b4">${lkBox(605, '')}<text x="687" y="128" text-anchor="middle" font-size="12" class="mu">SharePoint</text>
+<text x="687" y="156" text-anchor="middle" font-size="15">Fusie en overname</text>
+<g class="red"><rect x="622" y="168" width="130" height="22" rx="11" fill="#dc2626"/><text x="687" y="183" text-anchor="middle" font-size="11" font-weight="600" style="fill:#ffffff">Strikt vertrouwelijk</text></g>
+<g class="blue"><rect x="622" y="168" width="130" height="22" rx="11" fill="#1e3a8a"/><text x="687" y="183" text-anchor="middle" font-size="11" font-weight="600" style="fill:#ffffff">Algemeen</text></g></g>
+<g class="on"><rect x="617" y="240" width="140" height="30" rx="15" fill="#dbeafe"/><text x="687" y="260" text-anchor="middle" font-size="13" fill="#1e40af" font-weight="600">c1 wordt gevraagd</text></g>
+<g class="off"><rect x="617" y="240" width="140" height="30" rx="15" fill="#fee2e2"/><text x="687" y="260" text-anchor="middle" font-size="13" fill="#dc2626" font-weight="600">c1 vervalt</text></g>
+<g class="own"><circle cx="687" cy="306" r="11" fill="#cbd5e1"/><path d="M669 340 q18 -26 36 0z" fill="#cbd5e1"/><text x="687" y="364" text-anchor="middle" font-size="13" class="mu">site-eigenaar</text></g>
+</svg>`
+};
+
+/* 43 · Session control: per bestand beslissen tijdens een sessie vanaf een onbeheerd apparaat */
+const scDoc = (cls, c) => `<g class="${cls}"><path d="M-13 -17 h18 l8 8 v26 h-26z" fill="#ffffff" stroke="${c}" stroke-width="2.5"/><path d="M5 -17 v8 h8" fill="none" stroke="${c}" stroke-width="2"/></g>`;
+const scLock = (cls) => `<g class="${cls}"><path d="M-13 -17 h18 l8 8 v26 h-26z" fill="#ffffff" stroke="#f97316" stroke-width="2.5"/><rect x="-6" y="0" width="12" height="9" rx="2" fill="#f97316"/><path d="M-3.5 0 v-4 a3.5 3.5 0 0 1 7 0 v4" fill="none" stroke="#f97316" stroke-width="2"/></g>`;
+const scTxt = (cls) => `<g class="${cls}"><path d="M-13 -17 h18 l8 8 v26 h-26z" fill="#f1f5f9" stroke="#94a3b8" stroke-width="2.5"/><text x="0" y="8" text-anchor="middle" font-size="9" fill="#64748b" class="m">txt</text></g>`;
+const scRow = (y, name, tag, c) => `<rect x="40" y="${y - 30}" width="200" height="60" rx="8" fill="#ffffff" stroke="#e2e8f0"/><text x="56" y="${y - 6}" font-size="14">${name}</text><text x="56" y="${y + 16}" font-size="12" fill="${c}" font-weight="600">${tag}</text>`;
+A.sessioncontrol = {
+  caption: 'Dezelfde sessie, drie bestanden, drie uitkomsten. Een gewoon bestand gaat door, een ongelabeld bestand met gevoelige inhoud krijgt bij de download een label met encryptie, en een bestand met het hoogste label wordt vervangen door een tekstbestand.',
+  css: `
+.ssc .m1{animation:scm1 14s linear infinite}.ssc .m2{animation:scm2 14s linear infinite}.ssc .m2b{animation:scm2b 14s linear infinite}
+.ssc .m3{animation:scm3 14s linear infinite}.ssc .m3b{animation:scm3b 14s linear infinite}
+.ssc .a1{animation:sca1 14s infinite}.ssc .a2{animation:sca2 14s infinite}.ssc .a3{animation:sca3 14s infinite}
+.ssc .r1{animation:scr1 14s infinite}.ssc .r2{animation:scr2 14s infinite}.ssc .r3{animation:scr3 14s infinite}
+.ssc .gt{animation:scgt 14s infinite}
+@keyframes scm1{0%,2%{transform:translate(255px,120px);opacity:0}3%{opacity:1}18%{transform:translate(600px,120px);opacity:1}19%,100%{transform:translate(600px,120px);opacity:0}}
+@keyframes scm2{0%,29%{transform:translate(255px,205px);opacity:0}30%{transform:translate(255px,205px);opacity:1}37%,43%{transform:translate(400px,205px);opacity:1}44%,100%{transform:translate(400px,205px);opacity:0}}
+@keyframes scm2b{0%,43%{transform:translate(400px,205px);opacity:0}44%{transform:translate(400px,205px);opacity:1}51%{transform:translate(600px,205px);opacity:1}52%,100%{transform:translate(600px,205px);opacity:0}}
+@keyframes scm3{0%,57%{transform:translate(255px,290px);opacity:0}58%{transform:translate(255px,290px);opacity:1}65%,71%{transform:translate(400px,290px);opacity:1}72%,100%{transform:translate(400px,290px);opacity:0}}
+@keyframes scm3b{0%,71%{transform:translate(400px,290px);opacity:0}72%{transform:translate(400px,290px);opacity:1}79%{transform:translate(600px,290px);opacity:1}80%,100%{transform:translate(600px,290px);opacity:0}}
+@keyframes sca1{0%,6%{opacity:0}8%,24%{opacity:1}27%,100%{opacity:0}}
+@keyframes sca2{0%,35%{opacity:0}37%,52%{opacity:1}55%,100%{opacity:0}}
+@keyframes sca3{0%,63%{opacity:0}65%,80%{opacity:1}83%,100%{opacity:0}}
+@keyframes scr1{0%,17%{opacity:0}19%,94%{opacity:1}98%,100%{opacity:0}}
+@keyframes scr2{0%,50%{opacity:0}52%,94%{opacity:1}98%,100%{opacity:0}}
+@keyframes scr3{0%,78%{opacity:0}80%,94%{opacity:1}98%,100%{opacity:0}}
+@keyframes scgt{0%,6%{stroke:#1e40af}8%,24%{stroke:#1e40af}36%,52%{stroke:#f97316}64%,80%{stroke:#dc2626}84%,100%{stroke:#1e40af}}`,
+  svg: `<svg class="ssc" viewBox="0 0 800 400" role="img" aria-label="Drie bestanden gaan vanuit SharePoint door een session policy naar een privé-laptop. Het eerste gaat door, het tweede krijgt een label met encryptie, het derde wordt vervangen door een tekstbestand">
+<text x="140" y="60" text-anchor="middle" font-size="15" class="mu">SharePoint</text>
+${scRow(120, 'Projectplan.docx', 'Algemeen', '#1e3a8a')}${scRow(205, 'Klantlijst.xlsx', 'geen label, bevat BSN', '#64748b')}${scRow(290, 'Fusie.docx', 'Strikt vertrouwelijk', '#dc2626')}
+<path d="M240 120 H560 M240 205 H560 M240 290 H560" stroke="#e2e8f0" stroke-width="3" stroke-dasharray="6 6"/>
+<rect class="gt" x="335" y="78" width="130" height="250" rx="10" fill="#f8fafc" stroke="#1e40af" stroke-width="3"/>
+<text x="400" y="104" text-anchor="middle" font-size="13" font-weight="600">Defender for</text><text x="400" y="122" text-anchor="middle" font-size="13" font-weight="600">Cloud Apps</text>
+<text x="400" y="312" text-anchor="middle" font-size="11" class="m mu">session policy</text>
+<text x="670" y="60" text-anchor="middle" font-size="15" fill="#ea580c">privé-laptop, niet compliant</text>
+<rect x="560" y="78" width="220" height="250" rx="10" fill="#ffffff" stroke="#cbd5e1" stroke-width="2"/>
+<g class="r1"><g transform="translate(600 120)">${scDoc('', '#1e3a8a')}</g><text x="625" y="125" font-size="13">Projectplan.docx</text></g>
+<g class="r2"><g transform="translate(600 205)">${scLock('')}</g><text x="625" y="200" font-size="13">Klantlijst.xlsx</text><text x="625" y="218" font-size="11" fill="#ea580c" font-weight="600">Vertrouwelijk, versleuteld</text></g>
+<g class="r3"><g transform="translate(600 290)">${scTxt('')}</g><text x="625" y="285" font-size="13">Fusie.docx.txt</text><text x="625" y="303" font-size="11" fill="#dc2626" font-weight="600">download restricted</text></g>
+<g class="m1">${scDoc('', '#1e3a8a')}</g><g class="m2">${scDoc('', '#64748b')}</g><g class="m2b">${scLock('')}</g><g class="m3">${scDoc('', '#dc2626')}</g><g class="m3b">${scTxt('')}</g>
+<text class="a1" x="400" y="370" text-anchor="middle" font-size="16" fill="#1e40af" font-weight="600">Audit: de download gaat door</text>
+<text class="a2" x="400" y="370" text-anchor="middle" font-size="16" fill="#ea580c" font-weight="600">Protect: label en encryptie bij de download</text>
+<text class="a3" x="400" y="370" text-anchor="middle" font-size="16" fill="#dc2626" font-weight="600">Block: de gebruiker krijgt een tekstbestand</text>
+</svg>`
+};
+
+/* 43 · Versleutelde bestanden die de session policy niet kan lezen */
+const ngPill = (cls, c, name, lock) => `<g class="${cls}"><rect x="-64" y="-17" width="128" height="34" rx="17" fill="${c}"/><text x="${lock ? -8 : 0}" y="5" text-anchor="middle" font-size="13" font-weight="600" style="fill:#ffffff">${name}</text>${lock ? '<rect x="36" y="-2" width="12" height="9" rx="2" fill="#ffffff"/><path d="M38.5 -2 v-4 a3.5 3.5 0 0 1 7 0 v4" fill="none" stroke="#ffffff" stroke-width="2"/>' : ''}</g>`;
+const ngOk = (cls, y) => `<g class="${cls}"><circle cx="770" cy="${y}" r="12" fill="#1e40af"/><path d="M764 ${y} l4 4 l8 -9" fill="none" stroke="#ffffff" stroke-width="3"/></g>`;
+const ngWarn = (cls, y) => `<g class="${cls}"><path d="M770 ${y - 13} L783 ${y + 10} H757 Z" fill="#f97316"/><rect x="768.5" y="${y - 5}" width="3" height="8" fill="#ffffff"/><rect x="768.5" y="${y + 5}" width="3" height="3" fill="#ffffff"/></g>`;
+const ngNo = (cls, y) => `<g class="${cls}"><circle cx="318" cy="${y}" r="12" fill="#dc2626"/><path d="M313 ${y - 5} l10 10 M323 ${y - 5} l-10 10" stroke="#ffffff" stroke-width="3"/></g>`;
+A.nietgescand = {
+  caption: 'De policy moet alleen Strikt vertrouwelijk tegenhouden, maar het label van een versleuteld bestand is niet te lezen. Dan beslist één vinkje: uit laat elk versleuteld bestand door, aan blokkeert ze allemaal.',
+  css: `
+.ngs .pa{animation:ngpa 14s linear infinite}.ngs .pb{animation:ngpb 14s linear infinite}.ngs .pc{animation:ngpc 14s linear infinite}
+.ngs .qa{animation:ngqa 14s linear infinite}.ngs .qb{animation:ngqb 14s linear infinite}.ngs .qc{animation:ngqc 14s linear infinite}
+.ngs .o1{animation:ngo1 14s infinite}.ngs .o2{animation:ngo2 14s infinite}.ngs .w1{animation:ngw1 14s infinite}
+.ngs .o3{animation:ngo3 14s infinite}.ngs .x1{animation:ngx1 14s infinite}.ngs .x2{animation:ngx2 14s infinite}
+.ngs .knob{animation:ngknob 14s infinite}.ngs .trk{animation:ngtrk 14s infinite}
+.ngs .k1{animation:ngk1 14s infinite}.ngs .k2{animation:ngk2 14s infinite}.ngs .u1{animation:ngu1 14s infinite}.ngs .u2{animation:ngu2 14s infinite}
+@keyframes ngpa{0%,2%{transform:translate(110px,130px);opacity:0}3%{opacity:1}13%,44%{transform:translate(680px,130px);opacity:1}46%,100%{transform:translate(680px,130px);opacity:0}}
+@keyframes ngpb{0%,12%{transform:translate(110px,205px);opacity:0}13%{transform:translate(110px,205px);opacity:1}23%,44%{transform:translate(680px,205px);opacity:1}46%,100%{transform:translate(680px,205px);opacity:0}}
+@keyframes ngpc{0%,22%{transform:translate(110px,280px);opacity:0}23%{transform:translate(110px,280px);opacity:1}33%,44%{transform:translate(680px,280px);opacity:1}46%,100%{transform:translate(680px,280px);opacity:0}}
+@keyframes ngqa{0%,51%{transform:translate(110px,130px);opacity:0}52%{transform:translate(110px,130px);opacity:1}62%,94%{transform:translate(680px,130px);opacity:1}97%,100%{transform:translate(680px,130px);opacity:0}}
+@keyframes ngqb{0%,61%{transform:translate(110px,205px);opacity:0}62%{transform:translate(110px,205px);opacity:1}67%,94%{transform:translate(236px,205px);opacity:1}97%,100%{transform:translate(236px,205px);opacity:0}}
+@keyframes ngqc{0%,69%{transform:translate(110px,280px);opacity:0}70%{transform:translate(110px,280px);opacity:1}75%,94%{transform:translate(236px,280px);opacity:1}97%,100%{transform:translate(236px,280px);opacity:0}}
+@keyframes ngo1{0%,12%{opacity:0}14%,44%{opacity:1}46%,100%{opacity:0}}
+@keyframes ngo2{0%,22%{opacity:0}24%,44%{opacity:1}46%,100%{opacity:0}}
+@keyframes ngw1{0%,32%{opacity:0}34%,44%{opacity:1}46%,100%{opacity:0}}
+@keyframes ngo3{0%,61%{opacity:0}63%,94%{opacity:1}97%,100%{opacity:0}}
+@keyframes ngx1{0%,66%{opacity:0}68%,94%{opacity:1}97%,100%{opacity:0}}
+@keyframes ngx2{0%,74%{opacity:0}76%,94%{opacity:1}97%,100%{opacity:0}}
+@keyframes ngknob{0%,47%{transform:translateX(0)}50%,96%{transform:translateX(22px)}99%,100%{transform:translateX(0)}}
+@keyframes ngtrk{0%,47%{fill:#cbd5e1}50%,96%{fill:#1e40af}99%,100%{fill:#cbd5e1}}
+@keyframes ngk1{0%,47%{opacity:1}49%,97%{opacity:0}100%{opacity:1}}
+@keyframes ngk2{0%,48%{opacity:0}50%,96%{opacity:1}98%,100%{opacity:0}}
+@keyframes ngu1{0%,33%{opacity:0}35%,45%{opacity:1}47%,100%{opacity:0}}
+@keyframes ngu2{0%,75%{opacity:0}77%,94%{opacity:1}97%,100%{opacity:0}}`,
+  svg: `<svg class="ngs" viewBox="0 0 800 400" role="img" aria-label="Een session policy die alleen Strikt vertrouwelijk moet blokkeren kan het label van versleutelde bestanden niet lezen. Met de instelling uit gaan alle versleutelde bestanden door, met de instelling aan worden ze allemaal geblokkeerd">
+<text x="330" y="40" text-anchor="end" font-size="13" class="mu">Always apply the selected action</text><text x="330" y="58" text-anchor="end" font-size="13" class="mu">even if the data cannot be scanned</text>
+<rect class="trk" x="346" y="34" width="48" height="26" rx="13" fill="#cbd5e1"/><circle class="knob" cx="359" cy="47" r="10" fill="#ffffff"/>
+<text class="k1" x="404" y="52" font-size="14" font-weight="600" fill="#64748b">uit</text><text class="k2" x="404" y="52" font-size="14" font-weight="600" fill="#1e40af">aan</text>
+${ngPill('pa', '#1e3a8a', 'Projectplan', 0)}${ngPill('pb', '#f97316', 'Offerte', 1)}${ngPill('pc', '#dc2626', 'Fusie', 1)}
+${ngPill('qa', '#1e3a8a', 'Projectplan', 0)}${ngPill('qb', '#f97316', 'Offerte', 1)}${ngPill('qc', '#dc2626', 'Fusie', 1)}
+<rect x="340" y="92" width="120" height="226" rx="10" fill="#f8fafc" stroke="#1e40af" stroke-width="3"/>
+<text x="400" y="186" text-anchor="middle" font-size="12" class="mu">session policy</text>
+<text x="400" y="206" text-anchor="middle" font-size="13" font-weight="600">Block bij</text><text x="400" y="224" text-anchor="middle" font-size="13" font-weight="600" fill="#dc2626">Strikt</text><text x="400" y="240" text-anchor="middle" font-size="13" font-weight="600" fill="#dc2626">vertrouwelijk</text>
+<text x="110" y="86" text-anchor="middle" font-size="14" class="mu">SharePoint</text><text x="680" y="86" text-anchor="middle" font-size="14" class="mu">privé-laptop</text>
+${ngOk('o1', 130)}${ngOk('o2', 205)}${ngWarn('w1', 280)}${ngOk('o3', 130)}${ngNo('x1', 205)}${ngNo('x2', 280)}
+<text class="u1" x="400" y="362" text-anchor="middle" font-size="15" fill="#ea580c" font-weight="600">Uit: versleutelde bestanden gaan ongelezen door, ook Strikt vertrouwelijk</text>
+<text class="u2" x="400" y="362" text-anchor="middle" font-size="15" fill="#dc2626" font-weight="600">Aan: elk versleuteld bestand wordt geblokkeerd, ook Vertrouwelijk</text>
+<rect x="60" y="380" width="10" height="10" rx="2" fill="#1e3a8a"/><text x="76" y="389" font-size="11" class="mu">Algemeen</text>
+<rect x="150" y="380" width="10" height="10" rx="2" fill="#f97316"/><text x="166" y="389" font-size="11" class="mu">Vertrouwelijk</text>
+<rect x="260" y="380" width="10" height="10" rx="2" fill="#dc2626"/><text x="276" y="389" font-size="11" class="mu">Strikt vertrouwelijk</text>
+<text x="420" y="389" font-size="11" class="mu">slotje: versleuteld, co-authoring aan</text>
+</svg>`
+};
+
+/* 44 · Default label van de bibliotheek: nieuwe bestanden direct, bestaande via de auto-labeling policy */
+const bdTile = (x, y, cls, badgeCls) => `<g transform="translate(${x} ${y})"><g class="${cls}"><path d="M-16 -22 h22 l10 10 v34 h-32z" fill="#ffffff" stroke="#cbd5e1" stroke-width="2"/><path d="M6 -22 v10 h10" fill="none" stroke="#cbd5e1" stroke-width="2"/></g><rect class="${badgeCls}" x="-20" y="16" width="40" height="10" rx="5" fill="#f97316"/></g>`;
+const bdCols = [0, 1, 2, 3, 4, 5];
+A.bibliotheekdefault = {
+  caption: 'Het default label van de bibliotheek raakt alleen nieuwe en bewerkte bestanden. De oude bestanden bleven ongelabeld, tot de auto-labeling policy er als aparte ronde doorheen loopt.',
+  css: `
+.bdf .nw{animation:bdnw 14s infinite}.bdf .nb{animation:bdnb 14s infinite}
+.bdf .sw{animation:bdsw 14s linear infinite}
+${bdCols.map(c => `.bdf .e${c}{animation:bde${c} 14s infinite}
+@keyframes bde${c}{0%,${(40 + (c + 0.5) * 6.5).toFixed(1)}%{opacity:0}${(42 + (c + 0.5) * 6.5).toFixed(1)}%,94%{opacity:1}98%,100%{opacity:0}}`).join('\n')}
+.bdf .s1{animation:bds1 14s infinite}.bdf .s2{animation:bds2 14s infinite}
+@keyframes bdnw{0%,6%{opacity:0;transform:translateY(-30px)}12%,94%{opacity:1;transform:translateY(0)}98%,100%{opacity:0}}
+@keyframes bdnb{0%,16%{opacity:0}20%,94%{opacity:1}98%,100%{opacity:0}}
+@keyframes bdsw{0%,38%{transform:translateX(0);opacity:0}40%{opacity:1}82%{transform:translateX(430px);opacity:1}84%,100%{transform:translateX(430px);opacity:0}}
+@keyframes bds1{0%,34%{opacity:1}37%,97%{opacity:0}100%{opacity:1}}
+@keyframes bds2{0%,35%{opacity:0}38%,95%{opacity:1}98%,100%{opacity:0}}`,
+  svg: `<svg class="bdf" viewBox="0 0 800 400" role="img" aria-label="Een documentbibliotheek met default label Vertrouwelijk. Nieuwe bestanden krijgen het label direct, de bestaande bestanden pas als de auto-labeling policy erdoorheen loopt">
+<rect x="40" y="56" width="480" height="300" rx="10" fill="#f8fafc" stroke="#e2e8f0"/>
+<text x="60" y="84" font-size="15">Documentbibliotheek HR</text>
+<text x="500" y="84" text-anchor="end" font-size="12" class="mu">default label</text>
+<rect x="430" y="92" width="74" height="18" rx="9" fill="#f97316"/><text x="467" y="105" text-anchor="middle" font-size="10" font-weight="600" style="fill:#ffffff">Vertrouwelijk</text>
+<text x="60" y="126" font-size="12" class="mu">bestaande bestanden</text>
+${[160, 228].map(y => bdCols.map(c => bdTile(95 + c * 70, y, '', 'e' + c)).join('')).join('')}
+<line x1="60" y1="270" x2="500" y2="270" stroke="#e2e8f0" stroke-width="2"/>
+<text x="60" y="292" font-size="12" class="mu">nieuw en bewerkt</text>
+${[0, 1, 2].map(c => bdTile(95 + c * 70, 322, 'nw', 'nb')).join('')}
+<rect class="sw" x="60" y="132" width="6" height="128" rx="3" fill="#1e40af"/>
+<g class="s1"><text x="560" y="170" font-size="17" fill="#ea580c" font-weight="600">Default label</text><text x="560" y="196" font-size="14">nieuwe en bewerkte</text><text x="560" y="216" font-size="14">bestanden krijgen het label</text><text x="560" y="250" font-size="14" class="mu">de oude bestanden</text><text x="560" y="270" font-size="14" class="mu">blijven ongelabeld</text></g>
+<g class="s2"><text x="560" y="170" font-size="17" fill="#1e40af" font-weight="600">Auto-labeling policy</text><text x="560" y="196" font-size="14">past hetzelfde label toe</text><text x="560" y="216" font-size="14">op bestaande bestanden</text><text x="560" y="250" font-size="14" class="mu">zonder naar de inhoud</text><text x="560" y="270" font-size="14" class="mu">te kijken</text></g>
+</svg>`
+};
+
+/* 44 · Welke bestaande labels blijven staan */
+const lvTag = (x, y, c, t, cls) => `<g class="${cls || ''}"><rect x="${x}" y="${y}" width="150" height="24" rx="12" fill="${c}"/><text x="${x + 75}" y="${y + 16}" text-anchor="middle" font-size="12" font-weight="600" style="fill:#ffffff">${t}</text></g>`;
+const LV = [
+  [100, 'Notulen.docx', 'geen label', null, 'krijgt het label', '#1e40af', 'swap'],
+  [175, 'Rooster.xlsx', 'automatisch', ['#1e3a8a', 'Algemeen'], 'lager en automatisch: vervangen', '#1e40af', 'swap'],
+  [250, 'Memo.docx', 'handmatig', ['#1e3a8a', 'Algemeen'], 'handmatig: blijft staan', '#64748b', 'keep'],
+  [325, 'Fusie.docx', 'automatisch', ['#dc2626', 'Strikt vertrouwelijk'], 'hoger: blijft staan', '#64748b', 'keep'],
+];
+A.labelvoorrang = {
+  caption: 'De policy legt het label van de bibliotheek over de bestaande bestanden, met de gewone voorrangsregels. Een ongelabeld bestand en een lager automatisch label krijgen het nieuwe label. Een handmatig label en een hoger label blijven staan.',
+  css: `
+.lvr .scan{animation:lvsc 12s linear infinite}
+${LV.map((r, i) => { const t = 14 + i * 16; return `.lvr .o${i}{animation:lvo${i} 12s infinite}.lvr .n${i}{animation:lvn${i} 12s infinite}.lvr .r${i}{animation:lvr${i} 12s infinite}
+@keyframes lvo${i}{0%,${t}%{opacity:1}${t + 3}%,95%{opacity:${r[6] === 'swap' ? 0 : 1}}100%{opacity:1}}
+@keyframes lvn${i}{0%,${t}%{opacity:0}${t + 3}%,95%{opacity:1}99%,100%{opacity:0}}
+@keyframes lvr${i}{0%,${t + 1}%{opacity:0}${t + 4}%,95%{opacity:1}99%,100%{opacity:0}}`; }).join('\n')}
+@keyframes lvsc{0%{transform:translateY(0);opacity:0}4%{opacity:1}76%{transform:translateY(300px);opacity:1}80%,100%{transform:translateY(300px);opacity:0}}`,
+  svg: `<svg class="lvr" viewBox="0 0 800 400" role="img" aria-label="Vier bestaande bestanden in een bibliotheek met default label Vertrouwelijk. Een ongelabeld bestand en een bestand met een lager automatisch label krijgen Vertrouwelijk, een handmatig label en een hoger label blijven staan">
+<text x="40" y="44" font-size="15">Bibliotheek met default label</text>
+<rect x="262" y="30" width="96" height="20" rx="10" fill="#f97316"/><text x="310" y="44" text-anchor="middle" font-size="11" font-weight="600" style="fill:#ffffff">Vertrouwelijk</text>
+${LV.map(([y, name, how, old, res, rc], i) => `<rect x="40" y="${y - 28}" width="460" height="56" rx="8" fill="#f8fafc" stroke="#e2e8f0"/>
+<text x="60" y="${y - 3}" font-size="14">${name}</text><text x="60" y="${y + 17}" font-size="12" class="mu">${how}</text>
+${old ? lvTag(320, y - 12, old[0], old[1], 'o' + i) : `<g class="o${i}"><rect x="320" y="${y - 12}" width="150" height="24" rx="12" fill="none" stroke="#cbd5e1" stroke-dasharray="4 4"/><text x="395" y="${y + 4}" text-anchor="middle" font-size="12" class="mu">geen label</text></g>`}
+${LV[i][6] === 'swap' ? lvTag(320, y - 12, '#f97316', 'Vertrouwelijk', 'n' + i) : ''}
+<text class="r${i}" x="520" y="${y + 5}" font-size="14" fill="${rc}" font-weight="600">${res}</text>`).join('\n')}
+<g class="scan"><rect x="36" y="60" width="468" height="4" rx="2" fill="#f97316"/></g>
+</svg>`
+};
+
+/* 44 · Eén policy, tien sites per batch */
+const sbRow = (r) => { let s = ''; for (let c = 0; c < 10; c++) { s += `<rect x="${360 + c * 38}" y="${118 + r * 80}" width="30" height="30" rx="5" fill="#e2e8f0"/>`; } return s; };
+const sbFill = (r) => { let s = ''; for (let c = 0; c < 10; c++) { s += `<rect x="${360 + c * 38}" y="${118 + r * 80}" width="30" height="30" rx="5" fill="#1e40af"/>`; } return `<g class="f${r}">${s}</g>`; };
+A.sitebatches = {
+  caption: 'Op het moment van schrijven mag er één policy van dit type in de tenant staan, met maximaal tien sites. Meer sites betekent werken in batches: tien sites labelen, het resultaat bekijken en dan de selectie vervangen door de volgende tien.',
+  css: `
+.stb .rd{transform-box:fill-box;transform-origin:center;animation:sbrd 16s infinite}
+${[0, 1, 2].map(r => { const a = 14 + r * 28; return `.stb .fr${r}{animation:sbfr${r} 16s infinite}.stb .f${r}{animation:sbf${r} 16s linear infinite}.stb .b${r}{animation:sbb${r} 16s infinite}
+@keyframes sbfr${r}{0%,${a - 2}%{opacity:0}${a}%,${a + 24}%{opacity:1}${a + 26}%,100%{opacity:0}}
+@keyframes sbf${r}{0%,${a + 2}%{clip-path:inset(0 100% 0 0)}${a + 20}%,95%{clip-path:inset(0 0 0 0)}99%,100%{clip-path:inset(0 100% 0 0)}}
+@keyframes sbb${r}{0%,${a - 2}%{opacity:0}${a}%,${a + 25}%{opacity:1}${a + 27}%,100%{opacity:0}}`; }).join('\n')}
+@keyframes sbrd{0%,4%{opacity:0;transform:scale(.2)}9%,95%{opacity:1;transform:scale(1)}99%,100%{opacity:0}}`,
+  svg: `<svg class="stb" viewBox="0 0 800 400" role="img" aria-label="Een auto-labeling policy met de optie default label van de bibliotheek. Dertig sites worden in drie batches van tien gelabeld">
+<rect x="40" y="60" width="270" height="280" rx="10" fill="#ffffff" stroke="#cbd5e1" stroke-width="2"/>
+<rect x="40" y="60" width="270" height="44" rx="10" fill="#f8fafc"/><text x="60" y="88" font-size="14" font-weight="600">Nieuwe auto-labeling policy</text>
+<text x="60" y="134" font-size="12" class="mu">Hoe bepaalt de policy het label?</text>
+<circle cx="70" cy="162" r="8" fill="none" stroke="#94a3b8" stroke-width="2"/><text x="88" y="167" font-size="13">op basis van inhoud</text>
+<circle cx="70" cy="194" r="8" fill="none" stroke="#1e40af" stroke-width="2"/><circle class="rd" cx="70" cy="194" r="4" fill="#1e40af"/><text x="88" y="199" font-size="13">default label van de</text><text x="88" y="215" font-size="13">bibliotheek</text>
+<text x="60" y="256" font-size="12" class="mu">Locaties</text>
+<text x="60" y="278" font-size="13">SharePoint-sites</text><text x="290" y="278" text-anchor="end" font-size="13" fill="#1e40af" font-weight="600">max. 10</text>
+<text x="60" y="300" font-size="13" class="mu">OneDrive</text><text x="290" y="300" text-anchor="end" font-size="13" class="mu">niet beschikbaar</text>
+<text x="60" y="322" font-size="13" class="mu">admin units</text><text x="290" y="322" text-anchor="end" font-size="13" class="mu">niet beschikbaar</text>
+${[0, 1, 2].map(r => `<text x="360" y="${108 + r * 80}" font-size="12" class="mu">sites ${r * 10 + 1} tot en met ${r * 10 + 10}</text>${sbRow(r)}<rect class="fr${r}" x="350" y="${110 + r * 80}" width="390" height="46" rx="8" fill="none" stroke="#f97316" stroke-width="2.5"/>${sbFill(r)}`).join('\n')}
+${[0, 1, 2].map(r => `<text class="b${r}" x="740" y="${108 + r * 80}" text-anchor="end" font-size="12" fill="#ea580c" font-weight="600">batch ${r + 1} van 3 in de policy</text>`).join('')}
+<text x="545" y="372" text-anchor="middle" font-size="13" class="mu">na elke batch: resultaat bekijken, selectie vervangen</text>
+</svg>`
+};
+
+/* 45 · Agent 365: wat in de basis zit en wat de licentie toevoegt */
+const a3Tile = (x, y, w, t, cls, c, bg) => `<g class="${cls}"><rect x="${x}" y="${y}" width="${w}" height="40" rx="8" fill="${bg}" stroke="${c}" stroke-width="2"/><text x="${x + w / 2}" y="${y + 25}" text-anchor="middle" font-size="${w < 150 ? 12 : 13}" fill="${c}" font-weight="600">${t}</text></g>`;
+const A3B = ['Agent ID', 'Registry', 'Tools registry', 'Blokkeren', 'Audit en eDiscovery'];
+const A3P = ['Conditional Access', 'Access packages', 'Policy templates', 'DLP en labels', 'Insider Risk', 'Defender-detectie'];
+A.agent365lagen = {
+  caption: 'De basis van Agent 365 zit in je Microsoft-abonnement: zien welke agents er zijn en ze met de hand blokkeren of een eigenaar geven. Wat automatisch afdwingt, zoals Conditional Access, DLP en detectie in Defender, zit in de laag die de licentie vraagt.',
+  css: `
+${A3B.map((_, i) => `.a3l .b${i}{animation:a3b${i} 14s infinite}
+@keyframes a3b${i}{0%,${2 + i * 3}%{opacity:0;transform:translateY(12px)}${6 + i * 3}%,95%{opacity:1;transform:translateY(0)}99%,100%{opacity:0}}`).join('\n')}
+${A3P.map((_, i) => `.a3l .p${i}{animation:a3p${i} 14s infinite}
+@keyframes a3p${i}{0%,${40 + i * 4}%{opacity:0;transform:translateY(-14px)}${45 + i * 4}%,95%{opacity:1;transform:translateY(0)}99%,100%{opacity:0}}`).join('\n')}
+.a3l .tb{animation:a3tb 14s infinite}.a3l .tp{animation:a3tp 14s infinite}.a3l .fl{animation:a3fl 14s infinite}
+@keyframes a3tb{0%,1%{opacity:0}4%,95%{opacity:1}99%,100%{opacity:0}}
+@keyframes a3tp{0%,36%{opacity:0}40%,95%{opacity:1}99%,100%{opacity:0}}
+@keyframes a3fl{0%,36%{opacity:0}40%,95%{opacity:1}99%,100%{opacity:0}}`,
+  svg: `<svg class="a3l" viewBox="0 0 800 400" role="img" aria-label="Twee lagen van Agent 365. De basislaag met Agent ID, registry, tools registry, blokkeren en audit zit bij het abonnement. De bovenste laag met Conditional Access, access packages, policy templates, DLP, Insider Risk en Defender-detectie vraagt de licentie">
+<g class="fl"><rect x="40" y="70" width="720" height="150" rx="12" fill="#fff7ed" stroke="#f97316" stroke-width="2" stroke-dasharray="6 5"/></g>
+<g class="tp"><text x="60" y="98" font-size="15" fill="#ea580c" font-weight="600">Afdwingen</text><text x="740" y="98" text-anchor="end" font-size="13" fill="#ea580c">vraagt de Agent 365-licentie of E7</text></g>
+${A3P.map((t, i) => a3Tile(60 + (i % 3) * 230, 112 + Math.floor(i / 3) * 52, 216, t, 'p' + i, '#ea580c', '#ffffff')).join('')}
+<rect x="40" y="240" width="720" height="128" rx="12" fill="#eff6ff" stroke="#1e40af" stroke-width="2"/>
+<g class="tb"><text x="60" y="268" font-size="15" fill="#1e40af" font-weight="600">Zien en met de hand ingrijpen</text><text x="740" y="268" text-anchor="end" font-size="13" fill="#1e40af">zit bij je Microsoft-abonnement</text></g>
+${A3B.map((t, i) => a3Tile(58 + i * 137, 296, 131, t, 'b' + i, '#1e40af', '#ffffff')).join('')}
+</svg>`
+};
+
+/* 45 · De registry: alle bronnen op één lijst, en wat je met een rij doet */
+const a3Src = (y, t, cls) => `<g class="${cls}"><rect x="40" y="${y - 20}" width="190" height="40" rx="8" fill="#f8fafc" stroke="#cbd5e1" stroke-width="2"/><text x="135" y="${y + 5}" text-anchor="middle" font-size="13">${t}</text></g>`;
+const A3S = [[90, 'Copilot Studio'], [150, 'Foundry'], [210, 'partneragent'], [270, 'ander cloudplatform'], [330, 'Windows-endpoint']];
+const a3Row = (y, name, cls) => `<g class="${cls}"><rect x="420" y="${y - 18}" width="340" height="36" rx="6" fill="#ffffff" stroke="#e2e8f0" stroke-width="2"/><text x="436" y="${y + 5}" font-size="13">${name}</text></g>`;
+A.agentregistry = {
+  caption: 'De registry zet agents uit verschillende bronnen op één lijst, ook agents van andere platforms en agents die Defender op endpoints vindt. Per rij zie je eigenaar en risico, en kun je een nieuwe eigenaar toewijzen of de agent blokkeren.',
+  css: `
+${A3S.map((_, i) => `.a3r .s${i}{animation:a3s${i} 14s infinite}.a3r .d${i}{animation:a3d${i} 14s linear infinite}.a3r .r${i}{animation:a3r${i} 14s infinite}
+@keyframes a3s${i}{0%,${1 + i * 5}%{opacity:0}${4 + i * 5}%,95%{opacity:1}99%,100%{opacity:0}}
+@keyframes a3d${i}{0%,${4 + i * 5}%{transform:translate(230px,${A3S[i][0]}px);opacity:0}${5 + i * 5}%{opacity:1}${12 + i * 5}%{transform:translate(420px,${88 + i * 52}px);opacity:1}${13 + i * 5}%,100%{transform:translate(420px,${88 + i * 52}px);opacity:0}}
+@keyframes a3r${i}{0%,${11 + i * 5}%{opacity:0}${13 + i * 5}%,95%{opacity:1}99%,100%{opacity:0}}`).join('\n')}
+.a3r .ow{animation:a3ow 14s infinite}.a3r .ow2{animation:a3ow2 14s infinite}.a3r .bl{animation:a3bl 14s infinite}.a3r .bk{animation:a3bk 14s infinite}
+.a3r .rw4{animation:a3rw4 14s infinite}
+@keyframes a3ow{0%,44%{opacity:0}47%,64%{opacity:1}67%,100%{opacity:0}}
+@keyframes a3ow2{0%,64%{opacity:0}67%,95%{opacity:1}99%,100%{opacity:0}}
+@keyframes a3bl{0%,52%{opacity:0}55%,72%{opacity:1}75%,100%{opacity:0}}
+@keyframes a3bk{0%,72%{opacity:0}75%,95%{opacity:1}99%,100%{opacity:0}}
+@keyframes a3rw4{0%,72%{opacity:1}75%,95%{opacity:.45}100%{opacity:1}}`,
+  svg: `<svg class="a3r" viewBox="0 0 800 400" role="img" aria-label="Agents uit Copilot Studio, Foundry, een partner, een ander cloudplatform en een Windows-endpoint komen samen in de registry. Een agent zonder eigenaar krijgt een nieuwe eigenaar, een risicovolle agent wordt geblokkeerd">
+<text x="135" y="50" text-anchor="middle" font-size="14" class="mu">bronnen</text>
+<text x="590" y="50" text-anchor="middle" font-size="14" class="mu">agent registry in het Microsoft 365 admin center</text>
+${A3S.map(([y, t], i) => a3Src(y, t, 's' + i)).join('')}
+<text x="135" y="372" text-anchor="middle" font-size="11" class="mu">gevonden door Defender</text>
+${['Offerte-assistent', 'Contractcheck', 'Planner van partner', 'Agent op andere cloud', 'Lokale agent op laptop'].map((n, i) => a3Row(88 + i * 52, n, 'r' + i + (i === 4 ? ' rw4' : ''))).join('')}
+${A3S.map((_, i) => `<circle class="d${i}" r="7" fill="#1e40af"/>`).join('')}
+<g class="ow"><rect x="640" y="128" width="110" height="22" rx="11" fill="#f97316"/><text x="695" y="143" text-anchor="middle" font-size="11" font-weight="600" style="fill:#ffffff">geen eigenaar</text></g>
+<g class="ow2"><rect x="640" y="128" width="110" height="22" rx="11" fill="#1e40af"/><text x="695" y="143" text-anchor="middle" font-size="11" font-weight="600" style="fill:#ffffff">nieuwe eigenaar</text></g>
+<g class="bl"><rect x="640" y="284" width="110" height="22" rx="11" fill="#dc2626"/><text x="695" y="299" text-anchor="middle" font-size="11" font-weight="600" style="fill:#ffffff">risico</text></g>
+<g class="bk"><rect x="640" y="284" width="110" height="22" rx="11" fill="#0f172a"/><text x="695" y="299" text-anchor="middle" font-size="11" font-weight="600" style="fill:#ffffff">geblokkeerd</text></g>
+</svg>`
+};
+
+/* 45 · Conditional Access op alle gebruikers dekt de user accounts van agents niet */
+const a3Person = (x, y) => `<g transform="translate(${x} ${y})"><circle cx="0" cy="-9" r="8" fill="#94a3b8"/><path d="M-13 14 q13 -20 26 0z" fill="#94a3b8"/></g>`;
+const a3Agent = (x, y, cls) => `<g class="${cls}" transform="translate(${x} ${y})"><polygon points="0,-17 15,-8 15,8 0,17 -15,8 -15,-8" fill="#fff7ed" stroke="#f97316" stroke-width="2.5"/><circle cx="-5" cy="-1" r="2.2" fill="#f97316"/><circle cx="5" cy="-1" r="2.2" fill="#f97316"/></g>`;
+A.agentscope = {
+  caption: 'Een Conditional Access-policy op alle gebruikers geldt niet voor de user accounts van agents. Die neem je apart op, met de optie voor agent users. Op het moment van schrijven is die optie preview.',
+  css: `
+.a3s .ring{animation:a3ring 12s infinite}.a3s .g1{animation:a3g1 12s infinite}.a3s .ring2{animation:a3ring2 12s infinite}
+.a3s .ag{animation:a3ag 12s infinite}.a3s .q1{animation:a3q1 12s infinite}.a3s .q2{animation:a3q2 12s infinite}
+@keyframes a3ring{0%,4%{opacity:0;transform:scale(.8)}12%,95%{opacity:1;transform:scale(1)}99%,100%{opacity:0}}
+@keyframes a3g1{0%,24%{opacity:0}30%,95%{opacity:1}99%,100%{opacity:0}}
+@keyframes a3ring2{0%,56%{opacity:0}64%,95%{opacity:1}99%,100%{opacity:0}}
+@keyframes a3ag{0%,16%{opacity:0}22%,95%{opacity:1}99%,100%{opacity:0}}
+@keyframes a3q1{0%,10%{opacity:0}14%,52%{opacity:1}56%,100%{opacity:0}}
+@keyframes a3q2{0%,56%{opacity:0}60%,95%{opacity:1}99%,100%{opacity:0}}`,
+  svg: `<svg class="a3s" viewBox="0 0 800 400" role="img" aria-label="Een Conditional Access-policy op alle gebruikers omvat de mensen, maar de user accounts van agents vallen erbuiten tot je ze apart opneemt">
+<style>.a3s .ring,.a3s .ring2{transform-box:fill-box;transform-origin:center}</style>
+<g class="ring"><ellipse cx="300" cy="210" rx="210" ry="130" fill="#eff6ff" stroke="#1e40af" stroke-width="3"/><text x="300" y="104" text-anchor="middle" font-size="14" fill="#1e40af" font-weight="600">Policy: All users</text></g>
+${[[200, 170], [260, 170], [320, 170], [380, 170], [230, 230], [290, 230], [350, 230], [410, 230], [260, 290], [320, 290]].map(([x, y]) => a3Person(x, y)).join('')}
+${[[620, 160], [680, 210], [620, 260]].map(([x, y], i) => a3Agent(x, y, 'ag')).join('')}
+<text class="ag" x="650" y="320" text-anchor="middle" font-size="12" fill="#ea580c" font-weight="600">user accounts van agents</text>
+<g class="g1"><text x="650" y="108" text-anchor="middle" font-size="13" fill="#dc2626" font-weight="600">vallen erbuiten</text></g>
+<g class="ring2"><ellipse cx="650" cy="210" rx="92" ry="86" fill="none" stroke="#f97316" stroke-width="3" stroke-dasharray="7 5"/><text x="650" y="350" text-anchor="middle" font-size="13" fill="#ea580c" font-weight="600">Policy: All agent users (preview)</text></g>
+<text class="q1" x="400" y="384" text-anchor="middle" font-size="15" fill="#dc2626" font-weight="600">De policy voor alle gebruikers raakt alleen de mensen</text>
+<text class="q2" x="400" y="384" text-anchor="middle" font-size="15" fill="#ea580c" font-weight="600">Agent users neem je in een aparte policy op</text>
+</svg>`
+};
+
+/* 46 · Maker-provided credentials tegenover end-user credentials */
+const mcUser = (x, y, n) => `<g transform="translate(${x} ${y})"><circle cx="0" cy="-12" r="10" fill="#94a3b8"/><path d="M-16 16 q16 -24 32 0z" fill="#94a3b8"/><text x="0" y="36" text-anchor="middle" font-size="13">${n}</text></g>`;
+A.makercreds = {
+  caption: 'Met maker-provided credentials gebruikt de agent bij elke gebruiker de rechten van de maker, ook bij een gebruiker die zelf geen toegang heeft. Met end-user credentials meldt elke gebruiker zich met zijn eigen account aan en krijgt hij alleen wat hij zelf mag zien.',
+  css: `
+.mcr .ph1{animation:mcp1 14s infinite}.mcr .ph2{animation:mcp2 14s infinite}
+.mcr .a1{animation:mca1 14s linear infinite}.mcr .a2{animation:mca2 14s linear infinite}
+.mcr .b1{animation:mcb1 14s linear infinite}.mcr .b2{animation:mcb2 14s linear infinite}
+.mcr .ok1{animation:mco1 14s infinite}.mcr .bad1{animation:mcx1 14s infinite}.mcr .ok2{animation:mco2 14s infinite}.mcr .no2{animation:mcn2 14s infinite}
+@keyframes mcp1{0%,46%{opacity:1}49%,98%{opacity:0}100%{opacity:1}}
+@keyframes mcp2{0%,48%{opacity:0}51%,95%{opacity:1}99%,100%{opacity:0}}
+@keyframes mca1{0%,4%{transform:translate(150px,140px);opacity:0}6%{opacity:1}20%{transform:translate(610px,200px);opacity:1}22%,100%{transform:translate(610px,200px);opacity:0}}
+@keyframes mca2{0%,14%{transform:translate(150px,270px);opacity:0}16%{opacity:1}30%{transform:translate(610px,200px);opacity:1}32%,100%{transform:translate(610px,200px);opacity:0}}
+@keyframes mcb1{0%,54%{transform:translate(150px,140px);opacity:0}56%{opacity:1}70%{transform:translate(610px,200px);opacity:1}72%,100%{transform:translate(610px,200px);opacity:0}}
+@keyframes mcb2{0%,64%{transform:translate(150px,270px);opacity:0}66%{opacity:1}76%,80%{transform:translate(470px,250px);opacity:1}84%,100%{transform:translate(470px,250px);opacity:0}}
+@keyframes mco1{0%,20%{opacity:0}22%,46%{opacity:1}49%,100%{opacity:0}}
+@keyframes mcx1{0%,30%{opacity:0}32%,46%{opacity:1}49%,100%{opacity:0}}
+@keyframes mco2{0%,70%{opacity:0}72%,95%{opacity:1}99%,100%{opacity:0}}
+@keyframes mcn2{0%,79%{opacity:0}81%,95%{opacity:1}99%,100%{opacity:0}}`,
+  svg: `<svg class="mcr" viewBox="0 0 800 400" role="img" aria-label="Twee gebruikers vragen een agent om HR-gegevens. Met maker-provided credentials krijgen ze allebei toegang via de rechten van de maker. Met end-user credentials krijgt alleen de gebruiker met eigen rechten toegang">
+<text class="ph1" x="400" y="42" text-anchor="middle" font-size="16" fill="#dc2626" font-weight="600">Maker-provided credentials: iedereen werkt met de rechten van de maker</text>
+<text class="ph2" x="400" y="42" text-anchor="middle" font-size="16" fill="#1e40af" font-weight="600">End-user credentials: iedereen werkt met zijn eigen rechten</text>
+${mcUser(100, 140, 'HR-adviseur')}${mcUser(100, 270, 'stagiair')}
+<rect x="300" y="160" width="140" height="80" rx="14" fill="#f8fafc" stroke="#1e40af" stroke-width="2"/><text x="370" y="196" text-anchor="middle" font-size="15">Agent</text><text x="370" y="218" text-anchor="middle" font-size="12" class="mu">Copilot Studio</text>
+<g class="ph1"><rect x="304" y="252" width="132" height="26" rx="13" fill="#dc2626"/><text x="370" y="270" text-anchor="middle" font-size="12" font-weight="600" style="fill:#ffffff">sleutel van maker</text></g>
+<rect x="610" y="150" width="150" height="100" rx="10" fill="#f8fafc" stroke="#cbd5e1" stroke-width="2"/><text x="685" y="192" text-anchor="middle" font-size="15">HR-systeem</text><text x="685" y="214" text-anchor="middle" font-size="12" class="mu">via connector</text>
+<path d="M150 140 L300 190 M150 270 L300 210 M440 200 H610" stroke="#e2e8f0" stroke-width="3" stroke-dasharray="6 6"/>
+<circle class="a1" r="8" fill="#dc2626"/><circle class="a2" r="8" fill="#dc2626"/><circle class="b1" r="8" fill="#1e40af"/><circle class="b2" r="8" fill="#1e40af"/>
+<g class="ok1"><text x="685" y="290" text-anchor="middle" font-size="13" fill="#dc2626" font-weight="600">HR-adviseur: toegang</text></g>
+<g class="bad1"><text x="685" y="312" text-anchor="middle" font-size="13" fill="#dc2626" font-weight="600">stagiair: ook toegang</text></g>
+<g class="ok2"><text x="685" y="290" text-anchor="middle" font-size="13" fill="#1e40af" font-weight="600">HR-adviseur: toegang</text></g>
+<g class="no2"><circle cx="490" cy="250" r="13" fill="#dc2626"/><path d="M484 244 l12 12 M496 244 l-12 12" stroke="#ffffff" stroke-width="3"/><text x="685" y="312" text-anchor="middle" font-size="13" fill="#64748b" font-weight="600">stagiair: geen eigen rechten</text></g>
+</svg>`
+};
+
+/* 46 · Drie keuzes van de maker: de scan waarschuwt, de admin zet vast */
+const dsRow = (y, t, i) => `<rect x="40" y="${y - 24}" width="240" height="48" rx="8" fill="#ffffff" stroke="#e2e8f0" stroke-width="2"/><text x="56" y="${y + 5}" font-size="13">${t}</text>
+<g class="w${i}"><rect x="320" y="${y - 16}" width="180" height="32" rx="16" fill="#fef3c7" stroke="#f59e0b" stroke-width="2"/><text x="410" y="${y + 5}" text-anchor="middle" font-size="12" fill="#b45309" font-weight="600">scan: waarschuwing</text></g>
+<g class="l${i}"><rect x="540" y="${y - 16}" width="220" height="32" rx="16" fill="#1e40af"/><rect x="556" y="${y - 3}" width="12" height="9" rx="2" fill="#ffffff"/><path d="M558.5 ${y - 3} v-4 a3.5 3.5 0 0 1 7 0 v4" fill="none" stroke="#ffffff" stroke-width="2"/><text x="660" y="${y + 5}" text-anchor="middle" font-size="12" font-weight="600" style="fill:#ffffff">vastgezet door de admin</text></g>`;
+const DS = ['No authentication', 'Maker-provided credentials', 'Delen met iedereen'];
+A.driekeuzes = {
+  caption: 'De security scan van Copilot Studio waarschuwt de maker bij drie riskante keuzes, maar het publiceren gaat gewoon door. Pas met de instellingen in het Power Platform admin center wordt een keuze echt geblokkeerd.',
+  css: `
+${DS.map((_, i) => `.dsk .w${i}{animation:dsw${i} 14s infinite}.dsk .l${i}{animation:dsl${i} 14s infinite}
+@keyframes dsw${i}{0%,${4 + i * 6}%{opacity:0}${8 + i * 6}%,95%{opacity:1}99%,100%{opacity:0}}
+@keyframes dsl${i}{0%,${54 + i * 8}%{opacity:0;transform:translateX(20px)}${59 + i * 8}%,95%{opacity:1;transform:translateX(0)}99%,100%{opacity:0}}`).join('\n')}
+.dsk .p1{animation:dsp1 14s infinite}.dsk .p2{animation:dsp2 14s infinite}
+@keyframes dsp1{0%,26%{opacity:0}30%,50%{opacity:1}53%,100%{opacity:0}}
+@keyframes dsp2{0%,78%{opacity:0}82%,95%{opacity:1}99%,100%{opacity:0}}`,
+  svg: `<svg class="dsk" viewBox="0 0 800 400" role="img" aria-label="Drie keuzes van een maker leveren een waarschuwing van de security scan op, maar het publiceren gaat door. Daarna zet de admin alle drie vast en is publiceren geblokkeerd">
+<text x="160" y="56" text-anchor="middle" font-size="14" class="mu">keuze van de maker</text><text x="410" y="56" text-anchor="middle" font-size="14" class="mu">Copilot Studio</text><text x="650" y="56" text-anchor="middle" font-size="14" class="mu">Power Platform admin center</text>
+${DS.map((t, i) => dsRow(110 + i * 72, t, i)).join('')}
+<g class="p1"><rect x="230" y="326" width="340" height="40" rx="20" fill="#fff7ed" stroke="#f97316" stroke-width="2"/><text x="400" y="351" text-anchor="middle" font-size="15" fill="#ea580c" font-weight="600">Publiceren: gaat door</text></g>
+<g class="p2"><rect x="230" y="326" width="340" height="40" rx="20" fill="#eff6ff" stroke="#1e40af" stroke-width="2"/><text x="400" y="351" text-anchor="middle" font-size="15" fill="#1e40af" font-weight="600">Publiceren: geblokkeerd tot het klopt</text></g>
+</svg>`
+};
+
+/* 46 · Sharing limits gelden alleen voor agents met authenticatie */
+const dgP = (x, y, c, cls) => `<g class="${cls || ''}" transform="translate(${x} ${y})"><circle cx="0" cy="-7" r="6" fill="${c}"/><path d="M-10 10 q10 -15 20 0z" fill="${c}"/></g>`;
+const dgGrid = (x0, n, cls, c) => { let s = ''; for (let i = 0; i < n; i++) s += dgP(x0 + (i % 6) * 34, 150 + Math.floor(i / 6) * 40, c, cls + ' g' + Math.floor(i / 6)); return s; };
+A.deelgrens = {
+  caption: 'Een sharing limit in een managed environment begrenst hoeveel mensen een agent mogen gebruiken. Volgens Microsoft gelden die limits alleen voor agents met authenticatie. Een agent zonder authenticatie is bereikbaar voor iedereen met de link.',
+  css: `
+.dgr .g0{animation:dgg0 12s infinite}.dgr .g1{animation:dgg1 12s infinite}.dgr .g2{animation:dgg2 12s infinite}.dgr .g3{animation:dgg3 12s infinite}.dgr .g4{animation:dgg4 12s infinite}
+@keyframes dgg0{0%,4%{opacity:0}8%,95%{opacity:1}99%,100%{opacity:0}}
+@keyframes dgg1{0%,12%{opacity:0}16%,95%{opacity:1}99%,100%{opacity:0}}
+@keyframes dgg2{0%,20%{opacity:0}24%,95%{opacity:1}99%,100%{opacity:0}}
+@keyframes dgg3{0%,28%{opacity:0}32%,95%{opacity:1}99%,100%{opacity:0}}
+@keyframes dgg4{0%,36%{opacity:0}40%,95%{opacity:1}99%,100%{opacity:0}}
+.dgr .stop{animation:dgst 12s infinite}.dgr .tx{animation:dgtx 12s infinite}
+@keyframes dgst{0%,24%{opacity:0}28%,95%{opacity:1}99%,100%{opacity:0}}
+@keyframes dgtx{0%,40%{opacity:0}44%,95%{opacity:1}99%,100%{opacity:0}}`,
+  svg: `<svg class="dgr" viewBox="0 0 800 400" role="img" aria-label="Een agent met authenticatie stopt bij de ingestelde limiet van gebruikers. Een agent zonder authenticatie heeft geen limiet en is voor iedereen met de link bereikbaar">
+<rect x="40" y="60" width="340" height="280" rx="12" fill="#eff6ff" stroke="#1e40af" stroke-width="2"/>
+<text x="60" y="92" font-size="15" fill="#1e40af" font-weight="600">Authenticate with Microsoft</text><text x="60" y="114" font-size="12" class="mu">sharing limit: 12 viewers</text>
+${dgGrid(80, 12, 'a', '#1e40af')}
+<g class="stop"><line x1="60" y1="238" x2="360" y2="238" stroke="#dc2626" stroke-width="3" stroke-dasharray="7 5"/><text x="210" y="266" text-anchor="middle" font-size="13" fill="#dc2626" font-weight="600">limiet bereikt, verder delen kan niet</text></g>
+<rect x="420" y="60" width="340" height="280" rx="12" fill="#fff7ed" stroke="#f97316" stroke-width="2"/>
+<text x="440" y="92" font-size="15" fill="#ea580c" font-weight="600">No authentication</text><text x="440" y="114" font-size="12" class="mu">sharing limit geldt niet</text>
+${dgGrid(460, 30, 'b', '#f97316')}
+<text class="tx" x="590" y="366" text-anchor="middle" font-size="13" fill="#ea580c" font-weight="600">iedereen met de link</text>
 </svg>`
 };
 

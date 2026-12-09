@@ -9,6 +9,7 @@ import { PostAnimation } from './animaties';
 import GratisCheck from './GratisCheck';
 import AdminGame from './game/AdminGame';
 import Home from './Home';
+import { inCategory, allCategories } from './categorie';
 
 // --- Routing ----------------------------------------------------------------
 // Maakt van een titel een URL-slug: "Custom SITs in Purview" -> "custom-sits-in-purview"
@@ -82,7 +83,7 @@ export default function Techwes() {
   };
 
   const filteredPosts = (selectedCategory
-    ? allBlogPosts.filter(post => post.category === selectedCategory && !post.featured)
+    ? allBlogPosts.filter(post => inCategory(post, selectedCategory) && !post.featured)
     : allBlogPosts.filter(post => !post.featured)
   ).sort(byPublishDateDesc);
 
@@ -156,7 +157,7 @@ export default function Techwes() {
               <div style={{ display: 'flex', gap: '0.75rem', fontSize: '13px', color: colors.textLight, marginBottom: '3rem', paddingBottom: '2rem', borderBottom: `1px solid ${colors.border}` }}>
                 <span>{selectedPost.date}</span>
                 <span>•</span>
-                <span style={{ color: colors.primary, fontWeight: '500' }}>{selectedPost.category}</span>
+                <span style={{ color: colors.primary, fontWeight: '500' }}>{allCategories(selectedPost).join(' · ')}</span>
                 <span>•</span>
                 <span>{selectedPost.readTime}</span>
               </div>

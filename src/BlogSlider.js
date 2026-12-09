@@ -1,6 +1,7 @@
 // Slider met alle gepubliceerde blogposts op de homepage: vegen op telefoon, pijltjes op desktop,
 // filteren per onderwerp. Geen externe libraries (CSP: script-src 'self').
 import React, { useEffect, useRef, useState } from 'react';
+import { inCategory } from './categorie';
 
 const FILTERS = ['Alle', 'Purview', 'AI', 'Entra', 'Defender'];
 
@@ -9,8 +10,8 @@ export default function BlogSlider({ colors, fonts, posts, navigate, postPath })
   const [pos, setPos] = useState({ first: 1, last: 1, atStart: true, atEnd: false });
   const track = useRef(null);
 
-  const list = filter === 'Alle' ? posts : posts.filter((p) => p.category === filter);
-  const counts = FILTERS.reduce((m, f) => ({ ...m, [f]: f === 'Alle' ? posts.length : posts.filter((p) => p.category === f).length }), {});
+  const list = filter === 'Alle' ? posts : posts.filter((p) => inCategory(p, filter));
+  const counts = FILTERS.reduce((m, f) => ({ ...m, [f]: f === 'Alle' ? posts.length : posts.filter((p) => inCategory(p, f)).length }), {});
 
   const measure = () => {
     const el = track.current;
