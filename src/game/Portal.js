@@ -88,8 +88,9 @@ function Field({ f, value, onChange, lang }) {
     <input id={id} style={field} value={value || ''} maxLength={80} placeholder={L(f.placeholder) || ''} onChange={(e) => onChange(e.target.value)} /></>);
 }
 
-export default function Portal({ task, lang, onSubmit }) {
+export default function Portal({ task, lang, onSubmit, title, sections }) {
   const t = T[lang];
+  const SEC = sections ? { ...SECTIONS, ...sections } : SECTIONS;
   const L = (o) => (o && typeof o === 'object' ? o[lang] : o);
   const [section, setSection] = useState('home');
   const [toast, setToast] = useState(null);
@@ -121,13 +122,13 @@ export default function Portal({ task, lang, onSubmit }) {
   return (
     <div style={{ border: `1px solid ${C.line}`, borderRadius: 10, overflow: 'hidden', background: C.panel }}>
       <style>{'@media (max-width:560px){.pt-grid{grid-template-columns:48px 1fr!important}.pt-grid .nav-label{display:none}.pt-grid .nav-btn{text-align:center!important;padding:8px 0!important}}'}</style>
-      <div style={{ background: C.side, borderBottom: `1px solid ${C.line}`, padding: '10px 14px', fontSize: 13, fontWeight: 600 }}>🛡️ {t.portal}</div>
+      <div style={{ background: C.side, borderBottom: `1px solid ${C.line}`, padding: '10px 14px', fontSize: 13, fontWeight: 600 }}>🛡️ {title ? L(title) : t.portal}</div>
       <div className="pt-grid" style={{ display: 'grid', gridTemplateColumns: '170px 1fr', minHeight: 300 }}>
         <div style={{ background: C.side, borderRight: `1px solid ${C.line}`, padding: '10px 6px', display: 'flex', flexDirection: 'column', gap: 2, minWidth: 0 }}>
           {nav.map((k) => (
-            <button key={k} type="button" className="nav-btn" title={SECTIONS[k][lang]} aria-label={SECTIONS[k][lang]} onClick={() => go(k)}
+            <button key={k} type="button" className="nav-btn" title={SEC[k][lang]} aria-label={SEC[k][lang]} onClick={() => go(k)}
               style={{ textAlign: 'left', background: section === k ? 'rgba(30,64,175,.10)' : 'transparent', color: section === k ? C.teal : C.mute, border: 'none', borderRadius: 6, padding: '8px', fontSize: 13, cursor: 'pointer', whiteSpace: 'nowrap', overflow: 'hidden' }}>
-              <span aria-hidden="true">{SECTIONS[k].icon}</span> <span className="nav-label">{SECTIONS[k][lang]}</span>
+              <span aria-hidden="true">{SEC[k].icon}</span> <span className="nav-label">{SEC[k][lang]}</span>
             </button>
           ))}
         </div>
@@ -137,7 +138,7 @@ export default function Portal({ task, lang, onSubmit }) {
             <div style={{ color: C.mute, fontSize: 14, padding: '18px 0' }}>👈 {t.pick}</div>
           ) : (
             <div>
-              <div style={{ fontSize: 16, fontWeight: 600, marginBottom: 4 }}>{SECTIONS[section][lang]} › {L(task.page)}</div>
+              <div style={{ fontSize: 16, fontWeight: 600, marginBottom: 4 }}>{SEC[section][lang]} › {L(task.page)}</div>
               {task.info && <div style={{ fontSize: 13, color: C.mute, marginBottom: 6 }}>{L(task.info)}</div>}
 
               {!(task.table && task.table.after) && renderTable()}

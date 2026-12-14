@@ -8,6 +8,7 @@ import { blogPosts } from './blogPosts';
 import { PostAnimation } from './animaties';
 import GratisCheck from './GratisCheck';
 import AdminGame from './game/AdminGame';
+import * as AGENT_OPS from './game/agent365';
 import Home from './Home';
 import { inCategory, allCategories } from './categorie';
 
@@ -420,7 +421,7 @@ export default function Techwes() {
         )}
 
         {currentPage === 'game' && (
-          <AdminGame fonts={fonts} navigate={navigate} />
+          <AdminGame key={detailSlug === 'agents' ? 'agents' : 'tenant'} fonts={fonts} navigate={navigate} {...(detailSlug === 'agents' ? { game: AGENT_OPS } : {})} />
         )}
 
         {currentPage === 'gratischeck' && (
