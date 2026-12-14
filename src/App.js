@@ -359,7 +359,7 @@ export default function Techwes() {
               <div style={{ display: 'flex', gap: '3rem', alignItems: 'flex-start', flexWrap: 'wrap', marginBottom: '4rem' }}>
                 <div style={{ flex: '1 1 320px', minWidth: '280px' }}>
                   <h1 style={{ fontFamily: fonts.serif, fontSize: '44px', fontWeight: '400', color: colors.text, marginBottom: '1.25rem', letterSpacing: '-0.01em', lineHeight: '1.15' }}>Over mij</h1>
-                  <p style={{ fontSize: '19px', color: colors.textLight, lineHeight: '1.7', marginBottom: '1rem' }}>Ik ben Wesley de Marie, security consultant in Nederland. Ik richt me op Microsoft Purview, Entra, Intune en Defender, en op de vraag die daaronder ligt: hoe je databeveiliging zo inricht dat een organisatie er ook mee kan werken.</p>
+                  <p style={{ fontSize: '19px', color: colors.textLight, lineHeight: '1.7', marginBottom: '1rem' }}>Ik ben Wesley de Marie, security consultant in Nederland. Ik richt me op Microsoft Purview, Entra, Intune en Defender, op de beveiliging van AI zoals Microsoft 365 Copilot, en op de vraag die daaronder ligt: hoe je databeveiliging zo inricht dat een organisatie er ook mee kan werken.</p>
                   <p style={{ fontSize: '19px', color: colors.textLight, lineHeight: '1.7' }}>Op deze site schrijf ik daarover voor vakgenoten, op basis van wat er in productie daadwerkelijk gebeurt.</p>
                 </div>
                 <div style={{ flex: '0 0 300px', maxWidth: '300px' }}>
@@ -367,50 +367,41 @@ export default function Techwes() {
                 </div>
               </div>
 
-              <div style={{ background: colors.primaryLight, padding: '2rem', borderRadius: '12px', marginBottom: '3rem', borderLeft: `4px solid ${colors.accent}` }}>
-                <h2 style={{ fontFamily: fonts.serif, fontSize: '28px', fontWeight: '400', color: colors.text, marginBottom: '1rem' }}>Wie ben ik</h2>
-                <p style={{ fontSize: '16px', color: colors.textLight, lineHeight: '1.8' }}>Met 12 jaar werkervaring heb ik mijn carrière opgebouwd in IT security en compliance. Ik ben ervan overtuigd dat goed beveiligde data de basis is van een veilige organisatie. Mijn specialiteit ligt in het configureren van Microsoft security solutions en het helpen van organisaties een betere data governance na te streven.</p>
-              </div>
-
               <div style={{ marginBottom: '3rem' }}>
-                <h2 style={{ fontFamily: fonts.serif, fontSize: '28px', fontWeight: '400', color: colors.text, marginBottom: '1.5rem' }}>Mijn carrière</h2>
-                
                 <div style={{ marginBottom: '2rem', paddingBottom: '2rem', borderBottom: `1px solid ${colors.border}` }}>
-                  <h3 style={{ fontFamily: fonts.serif, fontSize: '21px', fontWeight: '500', color: colors.text, marginBottom: '0.5rem' }}>Mijn passie voor IT begon al heel vroeg op school</h3>
-                  <p style={{ fontSize: '15px', color: colors.textLight, lineHeight: '1.7' }}>Mijn eerste IT baan was op de servicedesk/werkplekbeheerder. Daar heb ik geleerd hoe supporten werkt en hoe je users helpt met hun technische problemen.</p>
+                  <h2 style={{ fontFamily: fonts.serif, fontSize: '24px', fontWeight: '400', color: colors.text, marginBottom: '0.5rem' }}>Hoe het begon</h2>
+                  <p style={{ fontSize: '16px', color: colors.textLight, lineHeight: '1.7' }}>Vroeger was ik al aan het sleutelen aan netwerken, computers en software. Mijn eerste IT-baan was op de servicedesk als werkplekbeheerder. Daar heb ik geleerd hoe supporten werkt en hoe je gebruikers helpt met hun technische problemen.</p>
                 </div>
 
                 <div style={{ marginBottom: '2rem', paddingBottom: '2rem', borderBottom: `1px solid ${colors.border}` }}>
-                  <h3 style={{ fontFamily: fonts.serif, fontSize: '21px', fontWeight: '500', color: colors.text, marginBottom: '0.5rem' }}>Het wendpunt: security en compliance training</h3>
-                  <p style={{ fontSize: '15px', color: colors.textLight, lineHeight: '1.7' }}>Tijdens een Microsoft Fundamentals (MS900) training voelde ik iets klikken. Security en compliance spraken mij aan, dat was de connectie die ik zocht.</p>
+                  <h2 style={{ fontFamily: fonts.serif, fontSize: '24px', fontWeight: '400', color: colors.text, marginBottom: '0.5rem' }}>Het keerpunt</h2>
+                  <p style={{ fontSize: '16px', color: colors.textLight, lineHeight: '1.7' }}>Tijdens een Microsoft Fundamentals-training (MS-900) voelde ik iets klikken. Security en compliance spraken mij aan, dat was de connectie die ik zocht.</p>
                 </div>
 
                 <div style={{ marginBottom: '2rem', paddingBottom: '2rem', borderBottom: `1px solid ${colors.border}` }}>
-                  <h3 style={{ fontFamily: fonts.serif, fontSize: '21px', fontWeight: '500', color: colors.text, marginBottom: '0.5rem' }}>Mijn technische expertise</h3>
-                  <p style={{ fontSize: '15px', color: colors.textLight, lineHeight: '1.7', marginBottom: '1rem' }}>In de loop der jaren heb ik diepgaande kennis opgebouwd van diverse Microsoft security platforms:</p>
-                  <ul style={{ listStyle: 'none', padding: 0 }}>
-                    {['Microsoft Entra (Azure AD)', 'Intune - Device Management', 'Microsoft Defender XDR - Threat Protection', 'Microsoft Defender for Office 365 (MDO)', 'Microsoft Purview - Data Governance'].map(item => (
-                      <li key={item} style={{ fontSize: '15px', color: colors.textLight, marginBottom: '0.75rem', paddingLeft: '24px', position: 'relative' }}>
-                        <span style={{ position: 'absolute', left: 0, color: colors.accent, fontWeight: 'bold' }}>→</span>{item}
-                      </li>
-                    ))}
-                  </ul>
+                  <h2 style={{ fontFamily: fonts.serif, fontSize: '24px', fontWeight: '400', color: colors.text, marginBottom: '0.5rem' }}>Waarom Purview</h2>
+                  <p style={{ fontSize: '16px', color: colors.textLight, lineHeight: '1.7' }}>In 2021 ontdekte ik Microsoft Purview. AI kwam toen om de hoek kijken, en ik besefte dat databeveiliging belangrijker zou worden dan ooit. Purview was voor mij het instrument om organisaties daarbij te helpen.</p>
                 </div>
 
                 <div>
-                  <h3 style={{ fontFamily: fonts.serif, fontSize: '21px', fontWeight: '500', color: colors.text, marginBottom: '0.5rem' }}>Waarom Purview</h3>
-                  <p style={{ fontSize: '15px', color: colors.textLight, lineHeight: '1.7' }}>5 jaar geleden ontdekte ik Microsoft Purview. Op dat moment kwam AI om de hoek kijken, en ik besefte dat data beveiliging belangrijker zou worden dan ooit. Purview was voor mij het perfecte instrument om organisaties te helpen.</p>
+                  <h2 style={{ fontFamily: fonts.serif, fontSize: '24px', fontWeight: '400', color: colors.text, marginBottom: '0.5rem' }}>Wat ik nu doe</h2>
+                  <p style={{ fontSize: '16px', color: colors.textLight, lineHeight: '1.7' }}>Ik werk voor gemeenten en grote organisaties en adviseer daarnaast over NIS2 en de EU AI Act. Wat ik hier beschrijf, probeer ik eerst uit in mijn eigen Microsoft 365 E5-developertenant. Thuis draait daarnaast een Proxmox-server waarop ik test.</p>
                 </div>
               </div>
 
               <div style={{ background: colors.primaryLight, padding: '2rem', borderRadius: '12px', marginBottom: '3rem', borderLeft: `4px solid ${colors.accent}` }}>
-                <h2 style={{ fontFamily: fonts.serif, fontSize: '28px', fontWeight: '400', color: colors.text, marginBottom: '1rem' }}>Waarom Microsoft MVP</h2>
-                <p style={{ fontSize: '16px', color: colors.textLight, lineHeight: '1.8', marginBottom: '1rem' }}>Ik geloof dat de juiste security configuratie van cruciaal belang is. Te veel organisaties hebben security geconfigureerd, maar doen het niet goed.</p>
-                <p style={{ fontSize: '16px', color: colors.textLight, lineHeight: '1.8' }}>Mijn doel is om andere IT professionals de juiste weg te wijzen. Door MVP te worden, kan ik een groter platform krijgen om kennis te delen.</p>
+                <h2 style={{ fontFamily: fonts.serif, fontSize: '28px', fontWeight: '400', color: colors.text, marginBottom: '1rem' }}>Waarom ik schrijf</h2>
+                <p style={{ fontSize: '16px', color: colors.textLight, lineHeight: '1.8', marginBottom: '1rem' }}>Te veel organisaties hebben security geconfigureerd, maar doen het niet goed. Op deze site laat ik vakgenoten zien wat ik in de praktijk tegenkom en hoe ik het zelf zou inrichten.</p>
+                <p style={{ fontSize: '16px', color: colors.textLight, lineHeight: '1.8' }}>Naast de blogs heb ik <button type="button" onClick={() => navigate('/spel')} style={{ background: 'none', border: 'none', padding: 0, color: colors.accent, fontWeight: 600, cursor: 'pointer', fontSize: 'inherit', fontFamily: 'inherit' }}>Tenant Admin</button> gebouwd, een Purview-spel voor beheerders, en een <button type="button" onClick={() => navigate('/gratis-check')} style={{ background: 'none', border: 'none', padding: 0, color: colors.accent, fontWeight: 600, cursor: 'pointer', fontSize: 'inherit', fontFamily: 'inherit' }}>gratis check</button> van de beveiliging van je e-mail en website.</p>
+              </div>
+
+              <div style={{ marginBottom: '3rem' }}>
+                <h2 style={{ fontFamily: fonts.serif, fontSize: '28px', fontWeight: '400', color: colors.text, marginBottom: '1rem' }}>Buiten het werk</h2>
+                <p style={{ fontSize: '16px', color: colors.textLight, lineHeight: '1.8' }}>Ik heb een paar jaar in Rio de Janeiro gewoond en werk in het Nederlands, Engels en Portugees. Als ik niet in een tenant zit, ben ik graag onder water. Ik duik met een SSI-brevet.</p>
               </div>
 
               <div style={{ background: colors.primaryDark, padding: '2.5rem', borderRadius: '12px', color: colors.white }}>
-                <h2 style={{ fontFamily: fonts.serif, fontSize: '26px', fontWeight: '400', marginBottom: '0.75rem' }}>Laten we verbinden</h2>
+                <h2 style={{ fontFamily: fonts.serif, fontSize: '26px', fontWeight: '400', marginBottom: '0.75rem' }}>Even sparren?</h2>
                 <p style={{ fontSize: '15px', lineHeight: '1.7', marginBottom: '1.5rem', opacity: 0.95 }}>Wil je sparren over data governance, Purview of de securitykant van AI? Ik hoor het graag.</p>
                 <a href="https://www.linkedin.com/in/wesley-d-551a019b/" target="_blank" rel="noopener noreferrer" style={{ display: 'inline-block', padding: '12px 24px', background: colors.accent, color: colors.white, textDecoration: 'none', borderRadius: '6px', fontSize: '15px', fontWeight: '500' }}>Connect op LinkedIn</a>
               </div>

@@ -77,12 +77,12 @@ const G = 'groen', O = 'oranje', R = 'rood';
 
 function scoreSpf(records, hasMx) {
   const spf = records.filter((r) => /^v=spf1(\s|$)/i.test(r));
-  const t = 'SPF (wie mag mailen namens uw domein)';
+  const t = 'SPF (wie mag mailen namens je domein)';
   if (spf.length === 0) {
     return { id: 'spf', title: t, status: R,
-      summary: 'Er is geen SPF-record. Iedereen kan e-mail versturen die van uw domein lijkt te komen.',
-      fix: hasMx ? 'Laat uw e-mailprovider een SPF-record instellen, bijvoorbeeld "v=spf1 include:spf.protection.outlook.com -all" voor Microsoft 365.'
-        : 'Verstuurt u geen e-mail vanaf dit domein? Zet dan "v=spf1 -all", zodat niemand het kan misbruiken.' };
+      summary: 'Er is geen SPF-record. Iedereen kan e-mail versturen die van je domein lijkt te komen.',
+      fix: hasMx ? 'Laat je e-mailprovider een SPF-record instellen, bijvoorbeeld "v=spf1 include:spf.protection.outlook.com -all" voor Microsoft 365.'
+        : 'Verstuur je geen e-mail vanaf dit domein? Zet dan "v=spf1 -all", zodat niemand het kan misbruiken.' };
   }
   if (spf.length > 1) {
     return { id: 'spf', title: t, status: R,
@@ -92,7 +92,7 @@ function scoreSpf(records, hasMx) {
   const rec = spf[0];
   const lookups = (rec.match(/\b(include:|a(:|\s|$)|mx(:|\s|$)|ptr|exists:|redirect=)/gi) || []).length;
   if (/\+all\b/i.test(rec)) {
-    return { id: 'spf', title: t, status: R, summary: 'Het SPF-record eindigt op "+all": iedereen mag mailen namens uw domein.', fix: 'Vervang "+all" door "-all" of "~all".' };
+    return { id: 'spf', title: t, status: R, summary: 'Het SPF-record eindigt op "+all": iedereen mag mailen namens je domein.', fix: 'Vervang "+all" door "-all" of "~all".' };
   }
   if (lookups > 10) {
     return { id: 'spf', title: t, status: O, summary: `Het SPF-record lijkt meer dan 10 DNS-verwijzingen te bevatten (${lookups}). Boven de 10 wordt het als ongeldig behandeld.`, fix: 'Vereenvoudig het record of gebruik minder includes.' };
@@ -107,7 +107,7 @@ function scoreDmarc(records) {
   const dm = records.filter((r) => /^v=DMARC1/i.test(r));
   if (dm.length === 0) {
     return { id: 'dmarc', title: t, status: R,
-      summary: 'Er is geen DMARC-beleid. Criminelen kunnen e-mail versturen die precies van u lijkt te komen, bijvoorbeeld valse facturen.',
+      summary: 'Er is geen DMARC-beleid. Criminelen kunnen e-mail versturen die precies van jou lijkt te komen, bijvoorbeeld valse facturen.',
       fix: 'Begin met "v=DMARC1; p=none; rua=mailto:dmarc@uwdomein.nl", kijk een paar weken mee, en ga dan naar "p=quarantine" of "p=reject".' };
   }
   const p = ((dm[0].match(/\bp=([a-z]+)/i) || [])[1] || '').toLowerCase();
@@ -115,25 +115,25 @@ function scoreDmarc(records) {
   if (p === 'reject' || p === 'quarantine') {
     return { id: 'dmarc', title: t, status: G,
       summary: `DMARC staat op "${p}": nagemaakte e-mail wordt ${p === 'reject' ? 'geweigerd' : 'in quarantaine gezet'}.`,
-      fix: rua ? null : 'Voeg een rapportadres toe (rua=), zodat u ziet wie namens u probeert te mailen.' };
+      fix: rua ? null : 'Voeg een rapportadres toe (rua=), zodat je ziet wie namens jou probeert te mailen.' };
   }
   return { id: 'dmarc', title: t, status: O,
-    summary: 'DMARC staat op "none": u kijkt alleen mee, nagemaakte e-mail wordt nog niet tegengehouden.',
+    summary: 'DMARC staat op "none": je kijkt alleen mee, nagemaakte e-mail wordt nog niet tegengehouden.',
     fix: 'Controleer de rapporten en zet het beleid daarna op "p=quarantine" of "p=reject".' };
 }
 
 function scoreDkim(found, hasMx) {
-  const t = 'DKIM (digitale handtekening op uw e-mail)';
+  const t = 'DKIM (digitale handtekening op je e-mail)';
   if (found.length > 0) return { id: 'dkim', title: t, status: G, summary: `DKIM gevonden (selector: ${found.join(', ')}).`, fix: null };
   return { id: 'dkim', title: t, status: hasMx ? O : G,
-    summary: hasMx ? 'Met de gangbare namen is geen DKIM-sleutel gevonden. Mogelijk gebruikt uw provider een andere naam, of ontbreekt DKIM.' : 'Dit domein ontvangt geen e-mail; DKIM is niet van toepassing.',
-    fix: hasMx ? 'Vraag uw e-mailprovider of DKIM-ondertekening aan staat.' : null };
+    summary: hasMx ? 'Met de gangbare namen is geen DKIM-sleutel gevonden. Mogelijk gebruikt je provider een andere naam, of ontbreekt DKIM.' : 'Dit domein ontvangt geen e-mail; DKIM is niet van toepassing.',
+    fix: hasMx ? 'Vraag je e-mailprovider of DKIM-ondertekening aan staat.' : null };
 }
 
 function scoreTls(tls) {
   const t = 'Beveiligde verbinding (https-certificaat)';
   if (!tls || tls.error) {
-    return { id: 'tls', title: t, status: R, summary: 'De website is niet bereikbaar via een beveiligde verbinding (https).', fix: 'Laat uw webbouwer of hoster een (gratis) certificaat instellen, bijvoorbeeld via Let\'s Encrypt.' };
+    return { id: 'tls', title: t, status: R, summary: 'De website is niet bereikbaar via een beveiligde verbinding (https).', fix: 'Laat je webbouwer of hoster een (gratis) certificaat instellen, bijvoorbeeld via Let\'s Encrypt.' };
   }
   if (!tls.valid) {
     return { id: 'tls', title: t, status: R, summary: `Het certificaat wordt niet vertrouwd (${tls.reason || 'ongeldig'}). Bezoekers krijgen een waarschuwing.`, fix: 'Vervang het certificaat door een geldig certificaat voor dit domein.' };
@@ -168,14 +168,14 @@ function scoreHeaders(headers) {
   if (missing.length === 0) return { id: 'headers', title: t, status: G, summary: 'Alle belangrijke beveiligingsinstellingen zijn aanwezig.', fix: null };
   return { id: 'headers', title: t, status: missing.length >= 3 ? R : O,
     summary: `${checks.length - missing.length} van ${checks.length} belangrijke instellingen aanwezig. Ontbreekt: ${missing.join(', ')}.`,
-    fix: 'Uw webbouwer kan deze instellingen (security headers) meestal in een paar minuten toevoegen.' };
+    fix: 'Je webbouwer kan deze instellingen (security headers) meestal in een paar minuten toevoegen.' };
 }
 
 function scoreCaa(caa) {
   const t = 'Wie mag certificaten uitgeven (CAA)';
   return caa.length > 0
-    ? { id: 'caa', title: t, status: G, summary: 'Er is vastgelegd welke partijen certificaten voor uw domein mogen uitgeven.', fix: null }
-    : { id: 'caa', title: t, status: O, summary: 'Niet vastgelegd welke partijen certificaten mogen uitgeven. Een kleine, maar nuttige verbetering.', fix: 'Voeg een CAA-record toe voor uw certificaatleverancier, bijvoorbeeld letsencrypt.org.' };
+    ? { id: 'caa', title: t, status: G, summary: 'Er is vastgelegd welke partijen certificaten voor je domein mogen uitgeven.', fix: null }
+    : { id: 'caa', title: t, status: O, summary: 'Niet vastgelegd welke partijen certificaten mogen uitgeven. Een kleine, maar nuttige verbetering.', fix: 'Voeg een CAA-record toe voor je certificaatleverancier, bijvoorbeeld letsencrypt.org.' };
 }
 
 function overall(checks) {
