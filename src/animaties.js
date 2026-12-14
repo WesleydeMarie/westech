@@ -812,6 +812,55 @@ ${dgGrid(460, 30, 'b', '#f97316')}
 </svg>`
 };
 
+/* 47 · E7 bovenop E5: wat erbij komt en wat er al was */
+const e7Blk = (x, y, w, h, t, sub, c, bg, cls) => `<g class="${cls}"><rect x="${x}" y="${y}" width="${w}" height="${h}" rx="10" fill="${bg}" stroke="${c}" stroke-width="2.5"/><text x="${x + w / 2}" y="${y + h / 2 - (sub ? 4 : -5)}" text-anchor="middle" font-size="15" fill="${c}" font-weight="600">${t}</text>${sub ? `<text x="${x + w / 2}" y="${y + h / 2 + 16}" text-anchor="middle" font-size="11" fill="${c}">${sub}</text>` : ''}</g>`;
+const E7S = ['Private Access', 'Internet Access', 'ID Governance', 'Verified ID Face Check', 'ID Protection'];
+A.e7stapel = {
+  caption: 'E7 is E5 met Microsoft Copilot, Agent 365 en de Entra Suite erbovenop. Een deel van de Entra Suite had je met E5 al: ID Protection zit in Entra ID P2. Wat echt nieuw is, licht op.',
+  css: `
+.e7s .k0{animation:e7k0 14s infinite}.e7s .k1{animation:e7k1 14s infinite}.e7s .k2{animation:e7k2 14s infinite}.e7s .k3{animation:e7k3 14s infinite}
+@keyframes e7k0{0%,2%{opacity:0}6%,95%{opacity:1}99%,100%{opacity:0}}
+@keyframes e7k1{0%,12%{opacity:0;transform:translateY(-30px)}18%,95%{opacity:1;transform:translateY(0)}99%,100%{opacity:0}}
+@keyframes e7k2{0%,22%{opacity:0;transform:translateY(-30px)}28%,95%{opacity:1;transform:translateY(0)}99%,100%{opacity:0}}
+@keyframes e7k3{0%,32%{opacity:0;transform:translateY(-30px)}38%,95%{opacity:1;transform:translateY(0)}99%,100%{opacity:0}}
+.e7s .ov{animation:e7ov 14s infinite}.e7s .nw{animation:e7nw 14s infinite}.e7s .q1{animation:e7q1 14s infinite}.e7s .q2{animation:e7q2 14s infinite}
+@keyframes e7ov{0%,52%{opacity:0}56%,95%{opacity:1}99%,100%{opacity:0}}
+@keyframes e7nw{0%,52%{stroke-width:2.5}56%,95%{stroke-width:4}99%,100%{stroke-width:2.5}}
+@keyframes e7q1{0%,4%{opacity:0}8%,50%{opacity:1}54%,100%{opacity:0}}
+@keyframes e7q2{0%,54%{opacity:0}58%,95%{opacity:1}99%,100%{opacity:0}}`,
+  svg: `<svg class="e7s" viewBox="0 0 800 400" role="img" aria-label="Microsoft 365 E5 als basis, met daarop Microsoft Copilot, Agent 365 en de Entra Suite. ID Protection in de Entra Suite zat al in E5">
+<text class="q1" x="400" y="38" text-anchor="middle" font-size="16" fill="#1e40af" font-weight="600">Microsoft 365 E7 = E5 + drie producten</text>
+<text class="q2" x="400" y="38" text-anchor="middle" font-size="16" fill="#ea580c" font-weight="600">Wat echt nieuw is ten opzichte van E5</text>
+${e7Blk(40, 300, 720, 70, 'Microsoft 365 E5', 'Entra ID P2 met ID Protection, Defender XDR, Purview, Security Copilot voor wie in aanmerking komt', '#1e40af', '#eff6ff', 'k0')}
+${e7Blk(40, 200, 226, 84, 'Microsoft Copilot', 'met SharePoint Advanced Management', '#ea580c', '#fff7ed', 'k1 nw')}
+${e7Blk(278, 200, 142, 84, 'Agent 365', 'premiumlaag voor agents', '#ea580c', '#fff7ed', 'k2 nw')}
+<g class="k3"><rect x="432" y="70" width="328" height="214" rx="10" fill="#fff7ed" stroke="#ea580c" stroke-width="2.5"/><text x="596" y="98" text-anchor="middle" font-size="15" fill="#ea580c" font-weight="600">Microsoft Entra Suite</text>
+${E7S.map((t, i) => `<g class="${i === 4 ? '' : 'nw'}"><rect x="452" y="${112 + i * 33}" width="288" height="26" rx="6" fill="#ffffff" stroke="#f97316" stroke-width="1.5"/><text x="466" y="${130 + i * 33}" font-size="13" fill="#9a3412">${t}</text></g>`).join('')}
+<g class="ov"><rect x="452" y="244" width="288" height="26" rx="6" fill="#dbeafe" stroke="#1e40af" stroke-width="2"/><text x="466" y="262" font-size="13" fill="#1e40af">ID Protection</text><text x="726" y="262" text-anchor="end" font-size="12" fill="#1e40af" font-weight="600">al in E5 via P2</text></g></g>
+</svg>`
+};
+
+/* 47 · Per gebruikersgroep tellen: losse add-ons of E7 */
+const E7Q = ['Krijgt deze groep Copilot?', 'Werkt deze groep met agents op gevoelige data?', 'Vervangt Entra Internet en Private Access iets?'];
+const e7Ans = (gi, qi, yes) => `<g class="a${gi}${qi}"><rect x="${470 + gi * 110}" y="${108 + qi * 70}" width="90" height="34" rx="17" fill="${yes ? '#1e40af' : '#e2e8f0'}"/><text x="${515 + gi * 110}" y="${130 + qi * 70}" text-anchor="middle" font-size="13" font-weight="600" ${yes ? 'style="fill:#ffffff"' : 'fill="#64748b"'}>${yes ? 'ja' : 'nee'}</text></g>`;
+const E7G = [['Bestuur en staf', [1, 1, 1], 'E7'], ['Kenniswerkers', [1, 0, 1], 'E7 of E5 + 2 add-ons'], ['Ondersteuning', [0, 0, 0], 'E5']];
+A.e7keuze = {
+  caption: 'Tel per gebruikersgroep in plaats van per tenant. Waar alle drie de onderdelen van toepassing zijn, ligt E7 voor de hand. Waar er een of twee spelen, vergelijk je E7 met losse add-ons op E5.',
+  css: `
+${E7G.map((g, gi) => g[1].map((_, qi) => { const t = 6 + gi * 22 + qi * 5; return `.e7k .a${gi}${qi}{animation:e7a${gi}${qi} 14s infinite}
+@keyframes e7a${gi}${qi}{0%,${t}%{opacity:0;transform:scale(.7)}${t + 3}%,95%{opacity:1;transform:scale(1)}99%,100%{opacity:0}}`; }).join('\n')).join('\n')}
+${E7G.map((_, gi) => { const t = 22 + gi * 22; return `.e7k .r${gi}{animation:e7r${gi} 14s infinite}
+@keyframes e7r${gi}{0%,${t}%{opacity:0}${t + 3}%,95%{opacity:1}99%,100%{opacity:0}}`; }).join('\n')}
+.e7k [class^="a"]{transform-box:fill-box;transform-origin:center}`,
+  svg: `<svg class="e7k" viewBox="0 0 800 400" role="img" aria-label="Drie vragen per gebruikersgroep. Bestuur en staf beantwoorden alle drie met ja en komen uit op E7. Kenniswerkers twee keer ja. Ondersteuning nul keer ja en blijft op E5">
+${E7Q.map((q, qi) => `<text x="40" y="${130 + qi * 70}" font-size="14">${q}</text><line x1="40" y1="${150 + qi * 70}" x2="770" y2="${150 + qi * 70}" stroke="#e2e8f0"/>`).join('')}
+${E7G.map(([n], gi) => `<text x="${515 + gi * 110}" y="80" text-anchor="middle" font-size="12" font-weight="600">${n}</text>`).join('')}
+${E7G.map(([, ans], gi) => ans.map((a, qi) => e7Ans(gi, qi, a)).join('')).join('')}
+${E7G.map(([, , r], gi) => `<g class="r${gi}"><rect x="${462 + gi * 110}" y="330" width="106" height="44" rx="10" fill="${r === 'E7' ? '#ea580c' : r === 'E5' ? '#1e40af' : '#ffffff'}" stroke="${r === 'E7' ? '#ea580c' : '#1e40af'}" stroke-width="2"/><text x="${515 + gi * 110}" y="${r.length > 3 ? 349 : 357}" text-anchor="middle" font-size="${r.length > 3 ? 11 : 15}" font-weight="600" ${r.length > 3 ? 'fill="#1e40af"' : 'style="fill:#ffffff"'}>${r.length > 3 ? 'E7, of E5 met' : r}</text>${r.length > 3 ? `<text x="${515 + gi * 110}" y="364" text-anchor="middle" font-size="11" font-weight="600" fill="#1e40af">twee add-ons</text>` : ''}</g>`).join('')}
+<text x="40" y="358" font-size="14" class="mu">uitkomst per groep</text>
+</svg>`
+};
+
 export function PostAnimation({ name }) {
   const a = A[name];
   if (!a) return null;
