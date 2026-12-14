@@ -5,6 +5,7 @@ import { isReleased, isVisible } from './game/AdminGame';
 import BlogSlider from './BlogSlider';
 import Carousel from './Carousel';
 import { inCategory } from './categorie';
+import { LEVELS as AGENT_LEVELS, UPCOMING as AGENT_UPCOMING } from './game/agent365';
 
 const PRESENTATIONS = [
   { href: '/presentaties/levensloop-van-een-document.html', title: 'De levensloop van een document', text: 'Sensitivity labels, encryptie en DLP, aan de hand van één document dat de organisatie verlaat.', tag: 'Purview · labels en DLP' },
@@ -84,6 +85,28 @@ export default function Home({ colors, fonts, navigate, posts, featured, postPat
             })}
           </Carousel>
           <div style={{ fontSize: 12, color: colors.textLight, marginTop: 4 }}>{open.length} van {LEVELS.filter(isVisible).length} levels speelbaar · geen account nodig, er wordt niets opgeslagen</div>
+        </div>
+      </div>
+
+      {/* Agent Ops (beta) */}
+      <div style={{ ...section, marginTop: '1.25rem', ...card, borderTop: `4px solid ${colors.primary}`, display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(280px, 1fr))', gap: '1.5rem', alignItems: 'center' }}>
+        <div>
+          <div style={{ ...eyebrow, color: colors.primary }}>Nieuw · beta · het AI-spel over Agent 365</div>
+          <h2 style={{ ...h2, marginBottom: '.75rem' }}>Agent Ops</h2>
+          <p style={{ color: colors.textLight, lineHeight: 1.7, margin: '0 0 1.25rem' }}>Bij Nordwind BV staat Agent 365 aan, en de registry staat vol agents waar niemand van wist. Ruim de registry op, zet Copilot Studio-agents vast en jaag met Defender op agents in het SOC. In het Nederlands en Engels.</p>
+          <button type="button" style={btnPrimary} onClick={() => navigate('/spel/agents')}>Speel de beta →</button>
+        </div>
+        <div style={{ display: 'grid', gap: 10 }}>
+          {[...AGENT_LEVELS, ...AGENT_UPCOMING].map((lv) => {
+            const ok = AGENT_LEVELS.includes(lv);
+            return (
+              <button key={lv.id} type="button" disabled={!ok} onClick={() => navigate('/spel/agents')}
+                style={{ textAlign: 'left', font: 'inherit', display: 'flex', justifyContent: 'space-between', alignItems: 'center', gap: 12, padding: '.75rem 1rem', borderRadius: 8, border: ok ? 'none' : `1px dashed ${colors.border}`, background: ok ? colors.primaryLight : colors.background, color: ok ? colors.primaryDark : colors.textLight, cursor: ok ? 'pointer' : 'default' }}>
+                <span style={{ fontSize: 15, fontWeight: 600 }}>{ok ? '▶' : '🔒'} Level {lv.id} · {lv.name.nl}</span>
+                <span style={{ fontSize: 13, whiteSpace: 'nowrap' }}>{ok ? 'Nu speelbaar' : 'Binnenkort'}</span>
+              </button>
+            );
+          })}
         </div>
       </div>
 

@@ -73,7 +73,7 @@ const DEFAULT_GAME = {
     path: '/spel/agents',
     tag: { nl: 'Nieuw · beta', en: 'New · beta' },
     title: { nl: 'Agent Ops, het AI-spel over Agent 365', en: 'Agent Ops, the AI game about Agent 365' },
-    text: { nl: 'De registry opruimen, Copilot Studio-agents vastzetten en Conditional Access voor agents.', en: 'Clean up the registry, lock down Copilot Studio agents and Conditional Access for agents.' },
+    text: { nl: 'De registry opruimen, Copilot Studio-agents vastzetten en met Defender agents in het SOC volgen.', en: 'Clean up the registry, lock down Copilot Studio agents and follow agents in the SOC with Defender.' },
   },
 };
 

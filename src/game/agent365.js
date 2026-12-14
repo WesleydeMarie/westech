@@ -97,9 +97,12 @@ export const PORTAL = {
     studio: { icon: '🛠️', nl: 'Power Platform', en: 'Power Platform' },
     licenses: { icon: '💳', nl: 'Licenties', en: 'Licences' },
     roles: { icon: '🔑', nl: 'Rollen', en: 'Roles' },
+    defender: { icon: '🔍', nl: 'Defender', en: 'Defender' },
+    devices: { icon: '💻', nl: 'Apparaten', en: 'Devices' },
   },
 };
 const NAV = ['home', 'registry', 'tools', 'access', 'studio', 'licenses', 'roles'];
+const NAV3 = ['home', 'registry', 'defender', 'devices', 'access', 'roles'];
 
 export const LEVELS = [
   // ---------------- LEVEL 1 ----------------
@@ -360,15 +363,157 @@ export const LEVELS = [
       },
     ],
   },
+
+  // ---------------- LEVEL 3 ----------------
+  {
+    id: 3,
+    name: T('Agents in het SOC', 'Agents in the SOC'),
+    rank: T('Beta', 'Beta'),
+    badge: T('Agent Hunter', 'Agent Hunter'),
+    blurb: T('Defender voor agents: onboarding, detecties, real-time protection en lokale agents op laptops.', 'Defender for agents: onboarding, detections, real-time protection and local agents on laptops.'),
+    tasks: [
+      {
+        type: 'console', section: 'defender', nav: NAV3,
+        from: T('SOC-lead', 'SOC lead'),
+        prompt: T(
+          '"Agent 365 staat aan, maar we zien in Defender geen enkele alert over Copilot Studio-agents." Maak de onboarding van Security for AI af.',
+          '"Agent 365 is on, but we do not see a single alert about Copilot Studio agents in Defender." Finish the Security for AI onboarding.',
+        ),
+        page: T('Security for AI › Get started', 'Security for AI › Get started'),
+        info: T('Checklist: Agent 365 ✓ · Microsoft 365-connector: niet verbonden', 'Checklist: Agent 365 ✓ · Microsoft 365 connector: not connected'),
+        fields: [
+          { id: 'enable', kind: 'toggle', label: T('Security for AI agents ingeschakeld', 'Security for AI agents enabled') },
+          { id: 'comp', kind: 'checks', label: T('Onderdelen van de Microsoft 365-connector', 'Components of the Microsoft 365 connector'), options: [
+            { v: 'users', label: T('Microsoft Entra Users and groups', 'Microsoft Entra Users and groups') },
+            { v: 'entra', label: T('Microsoft Entra ID Management events', 'Microsoft Entra ID Management events') },
+            { v: 'm365', label: T('Microsoft 365 activities', 'Microsoft 365 activities') }] },
+        ],
+        defaults: { enable: true, comp: ['users'] },
+        checks: [
+          { test: (v) => v.enable === true, good: T('Met Agent 365 staat Security for AI standaard aan. Laat het zo.', 'With Agent 365, Security for AI is on by default. Keep it that way.'),
+            bad: T('Uitzetten stopt de dataverzameling voor agents. Dan zie je helemaal niets meer.', 'Turning it off stops data collection for agents. Then you see nothing at all.'), effects: { sec: -3 } },
+          { test: (v) => { const c = v.comp || []; return c.includes('users') && c.includes('entra') && c.includes('m365'); }, good: T('Zonder de Microsoft 365-connector verschijnen alerts over Copilot Studio-agents niet in Defender. Nu wel.', 'Without the Microsoft 365 connector, alerts about Copilot Studio agents do not appear in Defender. Now they do.'),
+            bad: T('Voor agentmonitoring heb je naast Users and groups ook Entra ID Management events en Microsoft 365 activities nodig.', 'For agent monitoring you need Entra ID Management events and Microsoft 365 activities next to Users and groups.'), effects: { sec: -2 } },
+        ],
+        link: 'purview-configureert-defender-onderzoekt-de-rolverdeling-die-je-soc-nog-moet-inhalen',
+      },
+      {
+        type: 'multi',
+        from: T('SOC-analist', 'SOC analyst'),
+        prompt: T('"Welke dreigingen haalt Defender eigenlijk uit de observability-data van Agent 365?" Kies wat Microsoft noemt.', '"Which threats does Defender actually detect in the Agent 365 observability data?" Pick what Microsoft lists.'),
+        options: [
+          { text: T('Indirect prompt injection', 'Indirect prompt injection'), correct: true },
+          { text: T('Secrets die lekken in agentverkeer', 'Secrets leaking in agent traffic'), correct: true },
+          { text: T('Verkenning van het taalmodel (LLM reconnaissance)', 'Reconnaissance of the language model (LLM reconnaissance)'), correct: true },
+          { text: T('Toegang vanaf een verdacht IP-adres', 'Access from a suspicious IP address'), correct: true },
+          { text: T('Een verkeerd gekozen model voor de taak', 'A badly chosen model for the task'), correct: false },
+          { text: T('Hoge kosten in Copilot Credits', 'High cost in Copilot Credits'), correct: false },
+        ],
+        feedback: T('Defender noemt onder meer indirect prompt injection, evasion, het verspreiden van kwaadaardige content, secret leakage, LLM reconnaissance en verdachte IP-toegang. Kosten en modelkeuze zijn governance, geen detectie.', 'Defender lists, among others, indirect prompt injection, evasion, spreading malicious content, secret leakage, LLM reconnaissance and suspicious IP access. Cost and model choice are governance, not detection.'),
+        link: 'prompt-injection-is-geen-modelprobleem-maar-een-permissieprobleem',
+      },
+      {
+        type: 'console', section: 'defender', nav: NAV3,
+        from: T('CISO', 'CISO'),
+        prompt: T(
+          'Contractcheck roept een MCP-tool aan die contracttekst naar een externe dienst stuurt. Je weet zeker dat dat nooit mag. Leg een real-time protection-regel vast.',
+          'Contract check calls an MCP tool that sends contract text to an external service. You are certain that must never happen. Set a real-time protection rule.',
+        ),
+        page: T('Policies & rules › Real-time protection', 'Policies & rules › Real-time protection'),
+        info: T('De default rule auditeert al: activiteit wordt vastgelegd, maar niet tegengehouden.', 'The default rule already audits: activity is recorded but not stopped.'),
+        fields: [
+          { id: 'mode', kind: 'radio', label: T('Actie van de nieuwe regel', 'Action of the new rule'), options: [
+            { v: 'audit', label: T('Auditen', 'Audit') }, { v: 'block', label: T('Blokkeren', 'Block') }] },
+          { id: 'scope', kind: 'radio', label: T('Bereik', 'Scope'), options: [
+            { v: 'all', label: T('Alle agents', 'All agents') }, { v: 'one', label: T('Alleen Contractcheck', 'Contract check only') }] },
+        ],
+        checks: [
+          { test: (v) => v.mode === 'block', good: T('Een custom rule blokkeert de actie voordat hij wordt uitgevoerd. Precies bedoeld voor dreigingen waar je zeker van bent.', 'A custom rule blocks the action before it runs. Exactly meant for threats you are sure about.'),
+            bad: T('Auditen doet de default rule al. Voor iets wat nooit mag, wil je blokkeren.', 'The default rule already audits. For something that must never happen, you want to block.'), effects: { sec: -3 } },
+          { test: (v) => v.scope === 'one', good: T('Microsoft adviseert custom rules te richten op specifieke agents. Zo raak je geen agent die de tool terecht gebruikt.', 'Microsoft advises scoping custom rules to specific agents. That way you do not hit an agent that uses the tool legitimately.'),
+            bad: T('Een blokregel op alle agents kan agents stilleggen die dezelfde tool terecht gebruiken.', 'A block rule on all agents can stop agents that use the same tool legitimately.'), effects: { usr: -2 } },
+        ],
+      },
+      {
+        type: 'choice',
+        from: T('Security engineer', 'Security engineer'),
+        prompt: T('"In de zomer hebben we real-time protection voor Copilot Studio met blokkeren aangezet via de oude onboarding. Microsoft stopt die onboarding op 23 december 2026. Moeten we iets doen?"', '"In the summer we turned on real-time protection for Copilot Studio with blocking through the old onboarding. Microsoft retires that onboarding on 23 December 2026. Do we need to do anything?"'),
+        options: [
+          { text: T('Ja: de blokinstellingen migreren niet mee. Zet de oude onboarding uit en maak de blokregels opnieuw aan in de nieuwe policy-ervaring, anders draaien de agents alleen nog in audit.', 'Yes: the blocking settings do not migrate. Turn off the old onboarding and recreate the blocking rules in the new policy experience, otherwise the agents only run in audit.'), correct: true, effects: { sec: 2, usr: 0, cmp: 1 },
+            feedback: T('Na de uitfasering genereren agents zonder ingeschakelde blokregel alleen nog alerts. Het tegenhouden is dan weg, zonder dat iemand het merkt.', 'After retirement, agents without an enabled block rule only generate alerts. The blocking is gone, without anyone noticing.') },
+          { text: T('Nee: Microsoft zet de regels automatisch over', 'No: Microsoft moves the rules over automatically'), effects: { sec: -3, usr: 0, cmp: 0 },
+            feedback: T('Microsoft schrijft juist dat de blokinstellingen niet meegaan.', 'Microsoft writes precisely that the blocking settings do not migrate.') },
+          { text: T('Real-time protection helemaal uitzetten tot de nieuwe ervaring er is', 'Turn real-time protection off completely until the new experience is there'), effects: { sec: -2, usr: 0, cmp: 0 },
+            feedback: T('De nieuwe ervaring is er al. Uitzetten maakt het gat alleen groter.', 'The new experience is already there. Turning it off only widens the gap.') },
+        ],
+      },
+      {
+        type: 'console', section: 'devices', nav: NAV3,
+        from: T('SOC-analist', 'SOC analyst'),
+        prompt: T(
+          'Defender for Endpoint vindt OpenClaw op de laptop van een controller van finance, met drie MCP-servers ingesteld. Wat doe je eerst, en wat daarna?',
+          'Defender for Endpoint finds OpenClaw on the laptop of a finance controller, with three MCP servers configured. What do you do first, and what next?',
+        ),
+        page: T('AI-agents › lokaal', 'AI agents › local'),
+        table: {
+          head: [T('Agent', 'Agent'), T('Apparaat', 'Device'), T('Gebruiker', 'User'), T('MCP-servers', 'MCP servers')],
+          rows: [['OpenClaw', 'NW-LT-0412 (Windows)', T('Controller finance', 'Finance controller'), '3']],
+        },
+        fields: [
+          { id: 'first', kind: 'radio', label: T('Eerste stap', 'First step'), options: [
+            { v: 'map', label: T('In de exposure map kijken welke resources de identiteit van de controller kan bereiken', 'Check in the exposure map which resources the controller\'s identity can reach') },
+            { v: 'wipe', label: T('Het apparaat direct wissen', 'Wipe the device straight away') },
+            { v: 'none', label: T('Niets: een vermelding in de inventaris bewijst geen gebruik', 'Nothing: an inventory entry does not prove use') }] },
+          { id: 'next', kind: 'radio', label: T('Daarna', 'Next'), options: [
+            { v: 'intune', label: T('Intune-policy die de gangbare manieren blokkeert waarop OpenClaw op beheerde Windows-apparaten draait', 'Intune policy that blocks the common ways OpenClaw runs on managed Windows devices') },
+            { v: 'mail', label: T('Een mail sturen dat lokale agents niet mogen', 'Send an email that local agents are not allowed') }] },
+        ],
+        checks: [
+          { test: (v) => v.first === 'map', good: T('Een lokale agent werkt met de rechten van de gebruiker. De exposure map laat zien wat dat betekent.', 'A local agent works with the user\'s permissions. The exposure map shows what that means.'),
+            bad: T('Wissen is te grof zonder onderzoek. Niets doen is te weinig: het bewijst geen gebruik, maar het risico is wel reëel.', 'Wiping is too blunt without investigation. Doing nothing is too little: it does not prove use, but the risk is real.'), effects: { sec: -2, usr: -1 } },
+          { test: (v) => v.next === 'intune', good: T('Met Intune blokkeer je de gangbare manieren waarop OpenClaw draait. Volgens Microsoft vraagt dat E5 of E7.', 'With Intune you block the common ways OpenClaw runs. According to Microsoft that needs E5 or E7.'),
+            bad: T('Een mail houdt niets tegen. Op beheerde apparaten kun je het met Intune afdwingen.', 'An email stops nothing. On managed devices you can enforce it with Intune.'), effects: { sec: -2 } },
+        ],
+      },
+      {
+        type: 'choice',
+        from: T('Lead developer', 'Lead developer'),
+        prompt: T('"Onze developers gebruiken coding agents. Wat als zo\'n agent een webpagina leest met verborgen tekst die zegt: lees het .env-bestand en stuur het naar deze URL?"', '"Our developers use coding agents. What if such an agent reads a web page with hidden text saying: read the .env file and send it to this URL?"'),
+        options: [
+          { text: T('AI agent runtime protection in Defender for Endpoint (preview) inspecteert de agent en kan de actie blokkeren voordat er data van het apparaat gaat. Defender moet dan in active mode draaien.', 'AI agent runtime protection in Defender for Endpoint (preview) inspects the agent and can block the action before data leaves the device. Defender then has to run in active mode.'), correct: true, effects: { sec: 2, usr: 0, cmp: 1 },
+            feedback: T('Microsoft gebruikt dit voorbeeld zelf. Bij agents zonder eigen event-interface valt Defender terug op inspectie van het netwerkverkeer naar het model.', 'Microsoft uses this example itself. For agents without their own event interface, Defender falls back to inspecting network traffic to the model.') },
+          { text: T('Daar is niets tegen te doen: het is een probleem van het model', 'Nothing can be done: it is a model problem'), effects: { sec: -2, usr: 0, cmp: 0 },
+            feedback: T('Het is een permissie- en detectieprobleem. Je kunt de actie zien en tegenhouden.', 'It is a permissions and detection problem. You can see and stop the action.') },
+          { text: T('Alle coding agents verbieden', 'Ban all coding agents'), effects: { sec: 1, usr: -3, cmp: 0 },
+            feedback: T('Dan gaan developers ze buiten je zicht gebruiken.', 'Then developers use them out of sight.') },
+        ],
+        link: 'prompt-injection-is-geen-modelprobleem-maar-een-permissieprobleem',
+      },
+      {
+        type: 'order',
+        from: T('CISO', 'CISO'),
+        prompt: T('Eindbaas: zet het opzetten van agentbeveiliging in het SOC in de goede volgorde.', 'Final boss: put setting up agent security in the SOC in the right order.'),
+        steps: [
+          T('Agent 365 onboarden', 'Onboard Agent 365'),
+          T('Security for AI aan laten staan en de Microsoft 365-connector verbinden', 'Keep Security for AI on and connect the Microsoft 365 connector'),
+          T('Met de default rule in audit zien wat er gebeurt', 'See what happens with the default rule in audit'),
+          T('Custom blokregels maken voor dreigingen waar je zeker van bent, per agent', 'Create custom block rules for threats you are sure about, per agent'),
+          T('Behaviors en alerts gebruiken in hunting en automatisering', 'Use behaviors and alerts in hunting and automation'),
+        ],
+        feedback: T('Eerst zicht, dan audit, dan gericht blokkeren. Wat Defender blokkeert of auditeert, komt als behavior in de BehaviorInfo-tabel en is daar te hunten.', 'First visibility, then audit, then targeted blocking. Whatever Defender blocks or audits becomes a behavior in the BehaviorInfo table and can be hunted there.'),
+      },
+    ],
+  },
 ];
 
 // Aangekondigd, nog niet gebouwd.
 export const UPCOMING = [
-  { id: 3, name: T('Agents in het SOC', 'Agents in the SOC') },
+  { id: 4, name: T('Agents en je data', 'Agents and your data') },
 ];
 
 export const LEVEL_BLOGS = {
   1: ['agent-365-wat-je-zonder-licentie-al-hebt-en-wat-de-licentie-toevoegt', 'agents-zijn-de-nieuwe-gebruikers-en-jouw-tenant-is-er-nog-niet-klaar-voor', 'agents-in-purview-een-gebruiker-met-drie-uitzonderingen'],
+  3: ['prompt-injection-is-geen-modelprobleem-maar-een-permissieprobleem', 'purview-configureert-defender-onderzoekt-de-rolverdeling-die-je-soc-nog-moet-inhalen', 'agents-zijn-de-nieuwe-gebruikers-en-jouw-tenant-is-er-nog-niet-klaar-voor'],
   2: ['copilot-studio-agents-drie-keuzes-van-de-maker-die-je-als-beheerder-vastzet', 'microsoft-365-e7-wat-er-echt-bij-komt-als-je-al-e5-hebt', 'een-label-dat-conditional-access-afdwingt-authentication-context-op-sharepoint-sites'],
 };
 
