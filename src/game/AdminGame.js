@@ -2,7 +2,7 @@
 // Geen externe scripts of netwerkverkeer: alles draait in de browser.
 // Voortgang (vrijgespeelde levels, taal) staat alleen lokaal in de browser.
 import React, { useEffect, useMemo, useState } from 'react';
-import { LEVELS, UI, UPCOMING, TASK_LINKS, LEVEL_BLOGS } from './content';
+import * as TENANT_ADMIN from './content';
 import Carousel from '../Carousel';
 import { blogPosts } from '../blogPosts';
 import Portal, { evaluateGeneric } from './Portal';
@@ -13,17 +13,10 @@ const C = {
   bg: '#ffffff', panel: '#f8fafc', line: '#cbd5e1', text: '#0f172a', mute: '#64748b',
   teal: '#1e40af', accent: '#f97316', orange: '#ea580c', red: '#dc2626', green: '#059669', side: '#f1f5f9', tint: '#dbeafe',
 };
-const STORE = 'techwes-tenant-admin-v1';
 const PASS = 0.7;
 const START = 60;
 const STEP = 8;
 
-function load() {
-  try { return JSON.parse(window.localStorage.getItem(STORE)) || {}; } catch (e) { return {}; }
-}
-function save(data) {
-  try { window.localStorage.setItem(STORE, JSON.stringify(data)); } catch (e) { /* privé-venster: negeren */ }
-}
 // Wekelijkse vrijgave: op techwes.nl komt een level vrij op zijn releasedatum.
 // In previews en lokaal (andere hostnaam) zijn alle levels zichtbaar, zodat je vooruit kunt testen.
 const LIVE = typeof window !== 'undefined' && /(^|\.)techwes\.nl$/.test(window.location.hostname);
@@ -72,7 +65,23 @@ function Btn({ children, onClick, kind = 'primary', disabled, style }) {
   return <button type="button" onClick={onClick} disabled={disabled} style={{ ...base, ...kinds[kind], opacity: disabled ? 0.5 : 1, ...style }}>{children}</button>;
 }
 
-export default function AdminGame({ fonts, navigate }) {
+// Standaard Tenant Admin. Een ander spel geeft een eigen game-object mee met dezelfde vorm
+// (zie src/game/agent365.js): eigen levels, teksten, voortgang en portal.
+const DEFAULT_GAME = {
+  ...TENANT_ADMIN, STORE: 'techwes-tenant-admin-v1', PATH: '/spel',
+  OTHER: {
+    path: '/spel/agents',
+    tag: { nl: 'Nieuw · beta', en: 'New · beta' },
+    title: { nl: 'Agent Ops, het AI-spel over Agent 365', en: 'Agent Ops, the AI game about Agent 365' },
+    text: { nl: 'De registry opruimen, Copilot Studio-agents vastzetten en met Defender agents in het SOC volgen.', en: 'Clean up the registry, lock down Copilot Studio agents and follow agents in the SOC with Defender.' },
+  },
+};
+
+export default function AdminGame({ fonts, navigate, game = DEFAULT_GAME }) {
+  const { LEVELS, UI, UPCOMING = [], TASK_LINKS = {}, LEVEL_BLOGS = {}, STORE, PATH, PORTAL = {}, OTHER, MENU_START } = game;
+  const load = () => { try { return JSON.parse(window.localStorage.getItem(STORE)) || {}; } catch (e) { return {}; } };
+  const save = (data) => { try { window.localStorage.setItem(STORE, JSON.stringify(data)); } catch (e) { /* privé-venster: negeren */ } };
+  // eslint-disable-next-line react-hooks/exhaustive-deps
   const stored = useMemo(load, []);
   const [lang, setLang] = useState(stored.lang || 'nl');
   const [unlocked, setUnlocked] = useState(stored.unlocked || 1);
@@ -92,6 +101,7 @@ export default function AdminGame({ fonts, navigate }) {
   const level = LEVELS[levelIdx];
   const task = level && level.tasks[taskIdx];
 
+  // eslint-disable-next-line react-hooks/exhaustive-deps
   useEffect(() => { save({ lang, unlocked, best }); }, [lang, unlocked, best]);
   useEffect(() => { document.title = `${t.title} | Techwes`; }, [t.title]);
 
@@ -181,12 +191,12 @@ export default function AdminGame({ fonts, navigate }) {
       <div style={{ paddingTop: '2.5rem', paddingBottom: '3rem', maxWidth: 820, margin: '0 auto' }}>
         <div style={frame}>
           <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', gap: 12, flexWrap: 'wrap', marginBottom: 8 }}>
-            <span style={{ fontSize: 13, fontWeight: 600, letterSpacing: '.08em', textTransform: 'uppercase', color: C.teal }}>🛡️ {t.subtitle}</span>
+            <span style={{ fontSize: 13, fontWeight: 600, letterSpacing: '.08em', textTransform: 'uppercase', color: C.teal }}>{t.icon || '🛡️'} {t.subtitle}{t.beta && <span style={{ marginLeft: 8, fontSize: 11, color: '#ffffff', background: C.accent, borderRadius: 999, padding: '2px 8px', letterSpacing: '.06em' }}>BETA</span>}</span>
             <Btn kind="ghost" onClick={() => setLang(lang === 'nl' ? 'en' : 'nl')} style={{ padding: '6px 12px', fontSize: 13 }}>{t.lang}</Btn>
           </div>
           <h1 style={{ ...heading, fontSize: 'clamp(32px, 6vw, 44px)', marginBottom: 12 }}>{t.title}</h1>
           <p style={{ color: C.mute, lineHeight: 1.6, marginTop: 0, marginBottom: 24 }}>{t.intro}</p>
-          <Carousel id="lv" label="Levels" perView={2} start={Math.max(0, LEVELS.filter(isReleased).length - 1)}
+          <Carousel id="lv" label="Levels" perView={2} start={MENU_START ?? Math.max(0, LEVELS.filter(isReleased).length - 1)}
             palette={{ primary: C.teal, border: C.line, white: C.bg, mute: C.mute }}
             ofText={lang === 'nl' ? 'van' : 'of'} prevText={lang === 'nl' ? 'Vorige levels' : 'Previous levels'} nextText={lang === 'nl' ? 'Volgende levels' : 'Next levels'}>
             {LEVELS.map((lv, i) => {
@@ -210,11 +220,18 @@ export default function AdminGame({ fonts, navigate }) {
               <div key={u.id} style={{ border: `1px dashed ${C.line}`, borderRadius: 10, padding: 16, color: C.mute, display: 'flex', flexDirection: 'column', gap: 8 }}>
                 <span style={{ fontSize: 13 }}>🔒 Level {u.id}</span>
                 <span style={{ fontWeight: 600, fontSize: 17 }}>{L(u.name)}</span>
-                <span style={{ fontSize: 14 }}>🗓️ {t.releaseOn} {fmtDate(u.release, lang)}</span>
+                <span style={{ fontSize: 14 }}>🗓️ {u.release ? `${t.releaseOn} ${fmtDate(u.release, lang)}` : (lang === 'nl' ? 'Binnenkort' : 'Coming soon')}</span>
               </div>
             ))}
           </Carousel>
           <p style={{ fontSize: 13, color: C.mute, marginTop: 20, marginBottom: 0 }}>{t.weekly}</p>
+          {OTHER && (
+            <button type="button" onClick={() => navigate(OTHER.path)} style={{ marginTop: 16, width: '100%', textAlign: 'left', background: C.tint, border: `1px solid ${C.line}`, borderRadius: 10, padding: 14, cursor: 'pointer', font: 'inherit', color: C.text, display: 'flex', flexDirection: 'column', gap: 4 }}>
+              <span style={{ fontSize: 12, fontWeight: 600, color: C.orange, textTransform: 'uppercase', letterSpacing: '.06em' }}>{L(OTHER.tag)}</span>
+              <span style={{ fontWeight: 600, fontSize: 16 }}>{L(OTHER.title)} →</span>
+              <span style={{ fontSize: 14, color: C.mute }}>{L(OTHER.text)}</span>
+            </button>
+          )}
           {!LIVE && <p style={{ fontSize: 12, color: C.orange, marginTop: 8, marginBottom: 0 }}>{t.previewNote}</p>}
         </div>
         <p style={{ fontSize: 12, color: '#64748b', marginTop: 12 }}>{t.disclaimer}</p>
@@ -226,7 +243,7 @@ export default function AdminGame({ fonts, navigate }) {
   if (view === 'result') {
     const pct = Math.round((points / level.tasks.length) * 100);
     const ok = pct >= PASS * 100;
-    const shareUrl = `https://www.linkedin.com/sharing/share-offsite/?url=${encodeURIComponent('https://techwes.nl/spel')}`;
+    const shareUrl = `https://www.linkedin.com/sharing/share-offsite/?url=${encodeURIComponent('https://techwes.nl' + PATH)}`;
     return (
       <div style={{ paddingTop: '2.5rem', paddingBottom: '3rem', maxWidth: 820, margin: '0 auto' }}>
         <div style={frame}>
@@ -297,7 +314,7 @@ export default function AdminGame({ fonts, navigate }) {
 
         <div style={{ display: 'grid', gap: 10, marginTop: 16 }}>
           {task.type === 'console' && !answer && (
-            <Portal key={`${levelIdx}-${taskIdx}`} task={task} lang={lang} onSubmit={submitConsole} />
+            <Portal key={`${levelIdx}-${taskIdx}`} task={task} lang={lang} onSubmit={submitConsole} title={PORTAL.title} sections={PORTAL.sections} />
           )}
 
           {task.type === 'portal' && !answer && (
