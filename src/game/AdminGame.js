@@ -95,6 +95,7 @@ export default function AdminGame({ fonts, navigate, game = DEFAULT_GAME }) {
   const [multi, setMulti] = useState([]);
   const [order, setOrder] = useState([]);
   const [policy, setPolicy] = useState(null); // portal-stand, gaat mee naar de volgende portal-opdracht
+  const [showHint, setShowHint] = useState(false);
 
   const t = UI[lang];
   const L = (o) => (o && typeof o === 'object' ? o[lang] : o);
@@ -115,14 +116,14 @@ export default function AdminGame({ fonts, navigate, game = DEFAULT_GAME }) {
     return [];
   }, [task]);
   useEffect(() => {
-    setMulti([]); setOrder([]); setAnswer(null);
+    setMulti([]); setOrder([]); setAnswer(null); setShowHint(false);
   }, [levelIdx, taskIdx, task]);
 
   const startLevel = (i) => {
     setLevelIdx(i); setTaskIdx(0); setPoints(0); setPolicy(null);
     setAnswer(null); setMulti([]); setOrder([]);
     setMeters({ sec: START, usr: START, cmp: START });
-    setView('play');
+    setView(LEVELS[i].briefing ? 'brief' : 'play');
     window.scrollTo(0, 0);
   };
 
@@ -239,6 +240,34 @@ export default function AdminGame({ fonts, navigate, game = DEFAULT_GAME }) {
     );
   }
 
+  // ---------- BRIEFING ----------
+  // Optioneel per level: de begrippen die je nodig hebt, vóór de eerste opdracht.
+  if (view === 'brief') {
+    const b = level.briefing;
+    return (
+      <div style={{ paddingTop: '2.5rem', paddingBottom: '3rem', maxWidth: 820, margin: '0 auto' }}>
+        <div style={frame}>
+          <div style={{ display: 'flex', justifyContent: 'space-between', gap: 12, flexWrap: 'wrap', fontSize: 13, color: C.mute, marginBottom: 12 }}>
+            <button type="button" onClick={() => setView('menu')} style={{ background: 'none', border: 'none', color: C.mute, cursor: 'pointer', padding: 0, fontSize: 13 }}>← {t.levels}</button>
+            <span>Level {level.id} · {L(level.rank)}</span>
+          </div>
+          <div style={{ fontSize: 13, fontWeight: 600, letterSpacing: '.08em', textTransform: 'uppercase', color: C.orange, marginBottom: 6 }}>📋 {t.briefing || 'Briefing'}</div>
+          <h1 style={{ ...heading, fontSize: 'clamp(28px, 5vw, 38px)', marginBottom: 10 }}>{L(level.name)}</h1>
+          {b.intro && <p style={{ color: C.mute, lineHeight: 1.6, marginTop: 0 }}>{L(b.intro)}</p>}
+          <div style={{ display: 'grid', gap: 10, margin: '18px 0 22px' }}>
+            {b.points.map((pt, i) => (
+              <div key={i} style={{ background: C.panel, border: `1px solid ${C.line}`, borderLeft: `4px solid ${C.teal}`, borderRadius: 8, padding: '12px 14px' }}>
+                <div style={{ fontWeight: 600, marginBottom: 4 }}>{L(pt.term)}</div>
+                <div style={{ fontSize: 15, lineHeight: 1.55, color: C.text }}>{L(pt.text)}</div>
+              </div>
+            ))}
+          </div>
+          <Btn onClick={() => { setView('play'); window.scrollTo(0, 0); }}>{t.startLevel || t.start} →</Btn>
+        </div>
+      </div>
+    );
+  }
+
   // ---------- RESULTAAT ----------
   if (view === 'result') {
     const pct = Math.round((points / level.tasks.length) * 100);
@@ -307,6 +336,15 @@ export default function AdminGame({ fonts, navigate, game = DEFAULT_GAME }) {
         <div style={{ background: C.panel, border: `1px solid ${C.line}`, borderRadius: 12, padding: 18 }}>
           <div style={{ fontSize: 13, color: C.teal, marginBottom: 8 }}>🎫 {t.from}: {L(task.from)}</div>
           <p style={{ fontSize: 17, lineHeight: 1.55, margin: 0 }}>{L(task.prompt)}</p>
+          {task.hint && !answer && (
+            <div style={{ marginTop: 12 }}>
+              {showHint ? (
+                <div role="note" style={{ fontSize: 14, lineHeight: 1.5, color: C.text, background: '#fff7ed', border: `1px solid ${C.accent}`, borderRadius: 8, padding: '8px 12px' }}>💡 {L(task.hint)}</div>
+              ) : (
+                <button type="button" onClick={() => setShowHint(true)} style={{ background: 'none', border: `1px solid ${C.line}`, borderRadius: 999, padding: '4px 12px', fontSize: 13, color: C.orange, cursor: 'pointer' }}>💡 {t.hint || 'Tip'}</button>
+              )}
+            </div>
+          )}
           {task.code && (
             <pre style={{ background: C.side, border: `1px solid ${C.line}`, borderRadius: 8, padding: 12, marginTop: 14, marginBottom: 0, overflowX: 'auto', fontSize: 13, lineHeight: 1.5, color: C.text }}><code>{task.code}</code></pre>
           )}

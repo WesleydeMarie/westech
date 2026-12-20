@@ -38,6 +38,9 @@ export const UI = {
     share: 'Deel op LinkedIn',
     shareText: (b) => `Ik heb het level "${b}" gehaald in Agent Ops, het AI-spel over Agent 365 van Techwes.`,
     minutes: '± 5 minuten',
+    briefing: 'Briefing',
+    startLevel: 'Start het level',
+    hint: 'Tip',
     releaseOn: 'Beschikbaar vanaf',
     blogs: 'Lees verder op de blog',
     weekly: 'Beta: Agent 365 ontwikkelt snel. Onderdelen die op het moment van schrijven preview zijn, staan zo in het spel.',
@@ -78,6 +81,9 @@ export const UI = {
     share: 'Share on LinkedIn',
     shareText: (b) => `I passed "${b}" in Agent Ops, the AI game about Agent 365 by Techwes.`,
     minutes: '± 5 minutes',
+    briefing: 'Briefing',
+    startLevel: 'Start the level',
+    hint: 'Hint',
     releaseOn: 'Available from',
     blogs: 'Read more on the blog (Dutch)',
     weekly: 'Beta: Agent 365 is moving fast. Parts that are in preview at the time of writing are marked as such in the game.',
@@ -99,19 +105,30 @@ export const PORTAL = {
     roles: { icon: '🔑', nl: 'Rollen', en: 'Roles' },
     defender: { icon: '🔍', nl: 'Defender', en: 'Defender' },
     devices: { icon: '💻', nl: 'Apparaten', en: 'Devices' },
+    dspm: { icon: '🤖', nl: 'DSPM', en: 'DSPM' },
   },
 };
 const NAV = ['home', 'registry', 'tools', 'access', 'studio', 'licenses', 'roles'];
 const NAV3 = ['home', 'registry', 'defender', 'devices', 'access', 'roles'];
+const NAV4 = ['home', 'registry', 'dspm', 'insider', 'dlp', 'labels', 'retention'];
 
 export const LEVELS = [
   // ---------------- LEVEL 1 ----------------
   {
     id: 1,
     name: T('Zien wat er draait', 'See what is running'),
-    rank: T('Beta', 'Beta'),
+    rank: T('Beginner', 'Beginner'),
     badge: T('Registry Keeper', 'Registry Keeper'),
     blurb: T('De registry doorlopen, eigenaren toewijzen, blokkeren en de tools beperken. Alles zonder Agent 365-licentie.', 'Walk the registry, assign owners, block and limit the tools. All without an Agent 365 licence.'),
+    briefing: {
+      intro: T('Je hebt geen ervaring met Agent 365 nodig. Deze vier begrippen zijn genoeg voor dit level.', 'You need no experience with Agent 365. These four concepts are enough for this level.'),
+      points: [
+        { term: T('De registry', 'The registry'), text: T('Eén lijst met alle agents in de organisatie: van Microsoft, van partners, zelfgebouwd in Copilot Studio, en agents die Defender op laptops vindt.', 'One list of all agents in the organisation: from Microsoft, from partners, self-built in Copilot Studio, and agents Defender finds on laptops.') },
+        { term: T('Eigenaar', 'Owner'), text: T('Elke agent hoort een mens te hebben die verantwoordelijk is. Vertrekt de maker, dan moet iemand anders de agent overnemen.', 'Every agent should have a person who is accountable. If the maker leaves, someone else has to take the agent over.') },
+        { term: T('Unmanaged', 'Unmanaged'), text: T('Een agent die buiten Agent 365 is gemaakt of beheerd. Niemand heeft hem goedgekeurd en hij valt nog niet onder je beleid.', 'An agent created or managed outside Agent 365. Nobody approved it and it is not yet covered by your policies.') },
+        { term: T('Basis tegenover licentie', 'Core versus licence'), text: T('Zien en met de hand ingrijpen, zoals blokkeren of een eigenaar toewijzen, zit in je gewone Microsoft-abonnement. Automatisch afdwingen vraagt de Agent 365-licentie.', 'Seeing and intervening by hand, such as blocking or assigning an owner, is in your regular Microsoft subscription. Enforcing automatically needs the Agent 365 licence.') },
+      ],
+    },
     tasks: [
       {
         type: 'console', section: 'registry', nav: NAV,
@@ -122,6 +139,7 @@ export const LEVELS = [
         ),
         page: T('Alle agents', 'All agents'),
         info: T('Totaal: 4 · Zonder eigenaar: 1 · Unmanaged: 1', 'Total: 4 · Without owner: 1 · Unmanaged: 1'),
+        hint: T('Kijk naar de kolom Signaal. De ene agent doet nuttig werk maar mist een verantwoordelijke, de andere kent niemand en heeft een hoog risico.', 'Look at the Signal column. One agent does useful work but lacks someone accountable, the other is unknown and high risk.'),
         table: {
           head: [T('Agent', 'Agent'), T('Bron', 'Source'), T('Eigenaar', 'Owner'), T('Signaal', 'Signal')],
           rows: [
@@ -151,15 +169,15 @@ export const LEVELS = [
       },
       {
         type: 'choice',
-        from: T('Helpdesk', 'Helpdesk'),
-        prompt: T('"De Offerte-assistent staat twee keer in de registry: één keer als Shared by creator en één keer als Published by your org. Moeten we er één verwijderen?"', '"The Quote assistant appears twice in the registry: once as Shared by creator and once as Published by your org. Should we delete one?"'),
+        from: T('Teamleider Legal', 'Legal team lead'),
+        prompt: T('"Contractcheck werkt toch prima? Waarom moet ik er ineens eigenaar van worden?"', '"Contract check works fine, doesn\'t it? Why do I suddenly have to become its owner?"'),
         options: [
-          { text: T('Nee: dat is bedoeld. Het zijn twee lifecyclerecords van dezelfde agent, en de ene verwijderen haalt de andere niet weg.', 'No: that is by design. They are two lifecycle records of the same agent, and removing one does not remove the other.'), correct: true, effects: { sec: 0, usr: 1, cmp: 1 },
-            feedback: T('Microsoft beschrijft dit zelf: dezelfde Copilot Studio-agent kan met verschillende publisher types in de lijst staan.', 'Microsoft describes this itself: the same Copilot Studio agent can appear with different publisher types.') },
-          { text: T('Ja: het is een fout in de inventaris', 'Yes: it is an inventory error'), effects: { sec: 0, usr: -1, cmp: 0 },
-            feedback: T('Het is geen fout. Tel je dubbel, dan klopt je overzicht niet.', 'It is not an error. If you count twice, your overview is wrong.') },
-          { text: T('Ja: verwijder de versie van de maker, dan blijft alleen de gepubliceerde over', 'Yes: delete the maker\'s version so only the published one remains'), effects: { sec: 0, usr: -1, cmp: 0 },
-            feedback: T('Het zijn aparte records. Weghalen raakt het testkanaal van de maker zonder dat het iets oplost.', 'They are separate records. Removing it hits the maker\'s test channel without solving anything.') },
+          { text: T('Zonder eigenaar beslist niemand over de rechten van de agent, kijkt niemand of hij nog nodig is en weet niemand wie je belt als er iets misgaat.', 'Without an owner nobody decides on the agent\'s permissions, nobody checks whether it is still needed and nobody knows who to call when something goes wrong.'), correct: true, effects: { sec: 1, usr: 0, cmp: 1 },
+            feedback: T('Een agent zonder eigenaar draait over een jaar nog steeds, met rechten die niemand meer kan verklaren.', 'An agent without an owner is still running a year later, with permissions nobody can explain anymore.') },
+          { text: T('Omdat een agent zonder eigenaar na dertig dagen vanzelf stopt', 'Because an agent without an owner stops by itself after thirty days'), effects: { sec: 0, usr: -1, cmp: 0 },
+            feedback: T('Hij stopt niet vanzelf. Dat is juist het risico: hij blijft draaien.', 'It does not stop by itself. That is exactly the risk: it keeps running.') },
+          { text: T('Alleen voor de licentiekosten', 'Only for the licence costs'), effects: { sec: 0, usr: 0, cmp: -1 },
+            feedback: T('Het gaat om verantwoordelijkheid, niet om de rekening.', 'It is about accountability, not the bill.') },
         ],
       },
       {
@@ -170,9 +188,12 @@ export const LEVELS = [
           'The auditor wants to see all agents and their identities every quarter, but must not change anything. Give her the right role.',
         ),
         page: T('Rol toewijzen: auditor', 'Assign role: auditor'),
+        hint: T('Kies de rol met de minste rechten waarmee de auditor nog alles kan zien.', 'Pick the role with the fewest rights that still lets the auditor see everything.'),
         fields: [
           { id: 'role', kind: 'radio', label: T('Rol', 'Role'), options: [
-            { v: 'reader', label: 'AI Reader' }, { v: 'admin', label: 'Agent ID Administrator' }, { v: 'ga', label: 'Global Administrator' }] },
+            { v: 'reader', label: T('AI Reader: alle agents zien, niets wijzigen', 'AI Reader: see all agents, change nothing') },
+            { v: 'admin', label: T('Agent ID Administrator: identiteiten van agents beheren', 'Agent ID Administrator: manage agent identities') },
+            { v: 'ga', label: T('Global Administrator: alles in de tenant', 'Global Administrator: everything in the tenant') }] },
         ],
         checks: [
           { test: (v) => v.role === 'reader', good: T('AI Reader: alles zien in Agent 365 en Entra Agent ID, zonder iets te kunnen wijzigen.', 'AI Reader: see everything in Agent 365 and Entra Agent ID, without being able to change anything.'),
@@ -187,6 +208,7 @@ export const LEVELS = [
           'The tools registry lists the plugins, connectors and MCP servers that Copilot and Microsoft\'s agents may use. Allow only what you know.',
         ),
         page: T('Toegestane tools, tenantbreed', 'Allowed tools, tenant-wide'),
+        hint: T('Twee tools zijn beoordeeld, twee niet. Wat niemand heeft beoordeeld, laat je nog niet toe.', 'Two tools were reviewed, two were not. What nobody reviewed, you do not allow yet.'),
         fields: [
           { id: 'tools', kind: 'checks', label: T('Toestaan', 'Allow'), options: [
             { v: 'sp', label: T('SharePoint-connector (Microsoft)', 'SharePoint connector (Microsoft)') },
@@ -205,6 +227,7 @@ export const LEVELS = [
         type: 'multi',
         from: T('Financieel directeur', 'CFO'),
         prompt: T('"Voordat we licenties kopen: wat kunnen we nu al met ons gewone Microsoft-abonnement?"', '"Before we buy licences: what can we already do with our regular Microsoft subscription?"'),
+        hint: T('Denk aan de briefing: zien en met de hand ingrijpen zit in de basis, automatisch afdwingen niet. Het zijn er vier.', 'Think of the briefing: seeing and intervening by hand are in the core, enforcing automatically is not. There are four.'),
         options: [
           { text: T('De registry met alle agents', 'The registry with all agents'), correct: true },
           { text: T('Een agent blokkeren of een nieuwe eigenaar geven', 'Block an agent or give it a new owner'), correct: true },
@@ -237,9 +260,18 @@ export const LEVELS = [
   {
     id: 2,
     name: T('Afdwingen', 'Enforce'),
-    rank: T('Beta', 'Beta'),
+    rank: T('Gevorderd', 'Intermediate'),
     badge: T('Agent Enforcer', 'Agent Enforcer'),
     blurb: T('Conditional Access voor agent users, de drie keuzes van makers in Copilot Studio en de licentie per gebruikersgroep.', 'Conditional Access for agent users, the three maker choices in Copilot Studio and the licence per user group.'),
+    briefing: {
+      intro: T('In dit level ga je van zien naar afdwingen. Deze begrippen komen terug.', 'In this level you move from seeing to enforcing. These concepts come back.'),
+      points: [
+        { term: T('Agent user', 'Agent user'), text: T('Een agent kan een eigen gebruikersaccount hebben, met een mailbox. Zo\'n account telt niet mee in een Conditional Access-policy op "All users".', 'An agent can have its own user account, with a mailbox. Such an account does not count in a Conditional Access policy on "All users".') },
+        { term: T('Report-only', 'Report-only'), text: T('Een Conditional Access-policy die alleen laat zien wat hij zou doen, zonder iets tegen te houden.', 'A Conditional Access policy that only shows what it would do, without stopping anything.') },
+        { term: T('Maker-provided credentials', 'Maker-provided credentials'), text: T('Een tool in een Copilot Studio-agent logt in met het account van de maker. Elke gebruiker werkt dan met de rechten van de maker.', 'A tool in a Copilot Studio agent signs in with the maker\'s account. Every user then works with the maker\'s permissions.') },
+        { term: T('Sharing limits', 'Sharing limits'), text: T('Grenzen aan hoe breed een maker een agent mag delen. Ze gelden alleen voor agents die een aanmelding vragen.', 'Limits on how widely a maker may share an agent. They only apply to agents that require sign-in.') },
+      ],
+    },
     tasks: [
       {
         type: 'console', section: 'access', nav: NAV,
@@ -250,6 +282,7 @@ export const LEVELS = [
         ),
         page: T('Policy: baseline voor agents', 'Policy: baseline for agents'),
         info: T('De bestaande baseline "Iedereen" is gericht op All users.', 'The existing baseline "Everyone" targets All users.'),
+        hint: T('Lees in de briefing wat "All users" wel en niet dekt.', 'Read in the briefing what "All users" does and does not cover.'),
         fields: [
           { id: 'target', kind: 'radio', label: T('Doel van de nieuwe policy', 'Target of the new policy'), options: [
             { v: 'none', label: T('Niets nodig: de baseline op All users dekt de agents al', 'Nothing needed: the baseline on All users already covers the agents') },
@@ -265,6 +298,20 @@ export const LEVELS = [
             bad: T('Direct aan kan een agent stilleggen die een proces draagt. Kijk eerst in report-only.', 'Turning it on straight away can stop an agent that runs a process. Look in report-only first.'), effects: { usr: -2 } },
         ],
         link: 'agent-365-wat-je-zonder-licentie-al-hebt-en-wat-de-licentie-toevoegt',
+      },
+      {
+        type: 'choice',
+        from: T('Helpdesk', 'Helpdesk'),
+        prompt: T('"De Offerte-assistent staat twee keer in de registry: één keer als Shared by creator en één keer als Published by your org. Moeten we er één verwijderen?"', '"The Quote assistant appears twice in the registry: once as Shared by creator and once as Published by your org. Should we delete one?"'),
+        hint: T('Een agent kan meer dan één leven hebben: één om te testen en één die voor iedereen is gepubliceerd.', 'An agent can have more than one life: one for testing and one published for everyone.'),
+        options: [
+          { text: T('Nee: dat is bedoeld. Het zijn twee lifecyclerecords van dezelfde agent, en de ene verwijderen haalt de andere niet weg.', 'No: that is by design. They are two lifecycle records of the same agent, and removing one does not remove the other.'), correct: true, effects: { sec: 0, usr: 1, cmp: 1 },
+            feedback: T('Microsoft beschrijft dit zelf: dezelfde Copilot Studio-agent kan met verschillende publisher types in de lijst staan.', 'Microsoft describes this itself: the same Copilot Studio agent can appear with different publisher types.') },
+          { text: T('Ja: het is een fout in de inventaris', 'Yes: it is an inventory error'), effects: { sec: 0, usr: -1, cmp: 0 },
+            feedback: T('Het is geen fout. Tel je dubbel, dan klopt je overzicht niet.', 'It is not an error. If you count twice, your overview is wrong.') },
+          { text: T('Ja: verwijder de versie van de maker, dan blijft alleen de gepubliceerde over', 'Yes: delete the maker\'s version so only the published one remains'), effects: { sec: 0, usr: -1, cmp: 0 },
+            feedback: T('Het zijn aparte records. Weghalen raakt het testkanaal van de maker zonder dat het iets oplost.', 'They are separate records. Removing it hits the maker\'s test channel without solving anything.') },
+        ],
       },
       {
         type: 'console', section: 'studio', nav: NAV,
@@ -368,9 +415,18 @@ export const LEVELS = [
   {
     id: 3,
     name: T('Agents in het SOC', 'Agents in the SOC'),
-    rank: T('Beta', 'Beta'),
+    rank: T('Expert', 'Expert'),
     badge: T('Agent Hunter', 'Agent Hunter'),
     blurb: T('Defender voor agents: onboarding, detecties, real-time protection en lokale agents op laptops.', 'Defender for agents: onboarding, detections, real-time protection and local agents on laptops.'),
+    briefing: {
+      intro: T('Nu ben je het SOC. Deze begrippen heb je nodig.', 'Now you are the SOC. You need these concepts.'),
+      points: [
+        { term: T('Security for AI', 'Security for AI'), text: T('Het onderdeel van Defender dat agents ontdekt, beoordeelt en bewaakt. Het haalt zijn data uit Agent 365 en uit de Microsoft 365-connector.', 'The part of Defender that discovers, assesses and monitors agents. It gets its data from Agent 365 and from the Microsoft 365 connector.') },
+        { term: T('Real-time protection', 'Real-time protection'), text: T('Defender beoordeelt een tool-aanroep van een agent voordat die wordt uitgevoerd. De standaardregel auditeert, een eigen regel kan blokkeren.', 'Defender assesses an agent\'s tool call before it runs. The default rule audits, a custom rule can block.') },
+        { term: T('Lokale agent', 'Local agent'), text: T('Een AI-agent die op een laptop draait, zoals een coding agent. Hij werkt met de rechten van de gebruiker die hem start.', 'An AI agent running on a laptop, such as a coding agent. It works with the permissions of the user who starts it.') },
+        { term: T('Prompt injection', 'Prompt injection'), text: T('Verborgen instructies in data die een agent leest, zoals een mail of webpagina, waardoor de agent iets doet wat niemand vroeg.', 'Hidden instructions in data an agent reads, such as an email or web page, that make the agent do something nobody asked for.') },
+      ],
+    },
     tasks: [
       {
         type: 'console', section: 'defender', nav: NAV3,
@@ -381,6 +437,7 @@ export const LEVELS = [
         ),
         page: T('Security for AI › Get started', 'Security for AI › Get started'),
         info: T('Checklist: Agent 365 ✓ · Microsoft 365-connector: niet verbonden', 'Checklist: Agent 365 ✓ · Microsoft 365 connector: not connected'),
+        hint: T('De checklist zegt al wat er ontbreekt. Voor agents heb je alle drie de onderdelen van de connector nodig.', 'The checklist already says what is missing. For agents you need all three components of the connector.'),
         fields: [
           { id: 'enable', kind: 'toggle', label: T('Security for AI agents ingeschakeld', 'Security for AI agents enabled') },
           { id: 'comp', kind: 'checks', label: T('Onderdelen van de Microsoft 365-connector', 'Components of the Microsoft 365 connector'), options: [
@@ -421,6 +478,7 @@ export const LEVELS = [
         ),
         page: T('Policies & rules › Real-time protection', 'Policies & rules › Real-time protection'),
         info: T('De default rule auditeert al: activiteit wordt vastgelegd, maar niet tegengehouden.', 'The default rule already audits: activity is recorded but not stopped.'),
+        hint: T('Iets wat nooit mag, wil je tegenhouden. En je wilt geen andere agents raken die dezelfde tool terecht gebruiken.', 'Something that must never happen, you want to stop. And you do not want to hit other agents that use the same tool legitimately.'),
         fields: [
           { id: 'mode', kind: 'radio', label: T('Actie van de nieuwe regel', 'Action of the new rule'), options: [
             { v: 'audit', label: T('Auditen', 'Audit') }, { v: 'block', label: T('Blokkeren', 'Block') }] },
@@ -504,15 +562,168 @@ export const LEVELS = [
       },
     ],
   },
+
+  // ---------------- LEVEL 4 ----------------
+  {
+    id: 4,
+    name: T('Agents en je data', 'Agents and your data'),
+    rank: T('Expert+', 'Expert+'),
+    badge: T('Data Guardian', 'Data Guardian'),
+    blurb: T('Purview voor agents: AI observability, Insider Risk, DLP, versleutelde labels en wat een agent zelf schrijft.', 'Purview for agents: AI observability, Insider Risk, DLP, encrypted labels and what an agent writes itself.'),
+    briefing: {
+      intro: T('Purview behandelt een agent als gebruiker, met drie uitzonderingen. Deze begrippen heb je nodig.', 'Purview treats an agent as a user, with three exceptions. You need these concepts.'),
+      points: [
+        { term: T('Agent instance', 'Agent instance'), text: T('Een draaiende agent met een eigen identiteit in Entra. Die neem je in Purview-policies op zoals een gebruiker, los of via een beveiligingsgroep.', 'A running agent with its own identity in Entra. You include it in Purview policies like a user, on its own or through a security group.') },
+        { term: T('AI observability', 'AI observability'), text: T('Het overzicht in de huidige DSPM met agents, hun risiconiveau uit Insider Risk en hun meest risicovolle activiteiten. De classic DSPM for AI ondersteunt Agent 365 niet.', 'The overview in the current DSPM with agents, their risk level from Insider Risk and their riskiest activities. The classic DSPM for AI does not support Agent 365.') },
+        { term: T('VIEW en EXTRACT', 'VIEW and EXTRACT'), text: T('Usage rights in een versleuteld label. Een agent kan een versleuteld bestand alleen gebruiken als de encryptie hem die rechten expliciet geeft.', 'Usage rights in an encrypted label. An agent can only use an encrypted file if the encryption grants it those rights explicitly.') },
+        { term: T('Licentie', 'Licence'), text: T('Audit en eDiscovery van agents zitten in de basis. DLP, Insider Risk, labels en AI observability voor agents vragen de Agent 365-licentie of E7.', 'Audit and eDiscovery of agents are in the core. DLP, Insider Risk, labels and AI observability for agents need the Agent 365 licence or E7.') },
+      ],
+    },
+    tasks: [
+      {
+        type: 'console', section: 'dspm', nav: NAV4,
+        from: T('Privacy officer', 'Privacy officer'),
+        prompt: T(
+          '"Welke agent raakt onze gevoelige data het meest riskant?" Zoek het uit in DSPM en wijs de agent aan die je als eerste onderzoekt.',
+          '"Which agent touches our sensitive data in the riskiest way?" Find out in DSPM and point out the agent you investigate first.',
+        ),
+        page: T('AI observability', 'AI observability'),
+        info: T('Agents met activiteit in de afgelopen dertig dagen, gesorteerd op het hoogste risiconiveau uit Insider Risk Management.', 'Agents with activity in the last thirty days, sorted by the highest risk level from Insider Risk Management.'),
+        hint: T('Kijk naar het risiconiveau én naar het soort activiteit. Data die de organisatie verlaat, weegt zwaarder dan een te brede leesactie.', 'Look at the risk level and at the kind of activity. Data leaving the organisation weighs heavier than a reading action that is too broad.'),
+        table: {
+          head: [T('Agent', 'Agent'), T('Risiconiveau', 'Risk level'), T('Meest risicovolle activiteit', 'Riskiest activity'), T('Eigenaar', 'Owner')],
+          rows: [
+            [T('Mail-samenvatter', 'Mail summariser'), 'Elevated', T('Exfiltratie: bijlagen naar extern adres', 'Exfiltration: attachments to external address'), T('Klantenservice', 'Customer service')],
+            [T('Offerte-assistent', 'Quote assistant'), 'Moderate', T('Oversharing: leest de hele Sales-site', 'Oversharing: reads the whole Sales site'), 'Sales'],
+            [T('Contractcheck', 'Contract check'), 'Minor', T('Geen', 'None'), 'Legal'],
+          ],
+        },
+        fields: [
+          { id: 'agent', kind: 'radio', label: T('Eerst onderzoeken', 'Investigate first'), options: [
+            { v: 'mail', label: T('Mail-samenvatter', 'Mail summariser') }, { v: 'offerte', label: T('Offerte-assistent', 'Quote assistant') }, { v: 'contract', label: T('Contractcheck', 'Contract check') }] },
+        ],
+        checks: [
+          { test: (v) => v.agent === 'mail', good: T('Elevated en data die naar buiten gaat: die eerst. De te brede leesrechten van de Offerte-assistent pak je daarna aan.', 'Elevated and data going outside: that one first. You deal with the Quote assistant\'s overly broad read access next.'),
+            bad: T('De Mail-samenvatter heeft het hoogste risico en stuurt data naar buiten. Die gaat voor.', 'The Mail summariser has the highest risk and sends data outside. It comes first.'), effects: { sec: -2, cmp: -1 } },
+        ],
+        link: 'agents-in-purview-een-gebruiker-met-drie-uitzonderingen',
+      },
+      {
+        type: 'console', section: 'insider', nav: NAV4,
+        from: T('CISO', 'CISO'),
+        prompt: T(
+          'Je wilt risico bij agents zien zonder meteen workflows te breken. Zet een Insider Risk-policy neer die prompt injection en toegang tot beschermd materiaal opmerkt.',
+          'You want to see risk at agents without breaking workflows straight away. Set up an Insider Risk policy that notices prompt injection and access to protected material.',
+        ),
+        page: T('Nieuwe policy', 'New policy'),
+        hint: T('Er is een template die precies over AI-gebruik gaat. En je wilt de agents bewust kiezen, niet iedereen.', 'There is a template that is exactly about AI usage. And you want to pick the agents deliberately, not everyone.'),
+        fields: [
+          { id: 'tpl', kind: 'select', label: T('Template', 'Template'), options: [
+            { v: 'ai', label: 'Risky AI usage' }, { v: 'leaks', label: 'General data leaks' }, { v: 'theft', label: 'Data theft by departing users' }] },
+          { id: 'scope', kind: 'radio', label: T('Bereik', 'Scope'), options: [
+            { v: 'group', label: T('Beveiligingsgroep "Agents-Nordwind" met de agent instances', 'Security group "Agents-Nordwind" with the agent instances') },
+            { v: 'all', label: T('Alle gebruikers', 'All users') }] },
+        ],
+        checks: [
+          { test: (v) => v.tpl === 'ai', good: T('Risky AI usage detecteert onder meer prompt injection en toegang tot beschermd materiaal.', 'Risky AI usage detects, among other things, prompt injection and access to protected material.'),
+            bad: T('Die templates zijn voor mensen die data meenemen. Voor agents is Risky AI usage de template.', 'Those templates are for people taking data. For agents, Risky AI usage is the template.'), effects: { sec: -2 } },
+          { test: (v) => v.scope === 'group', good: T('Een aparte groep voor agent instances: zo weet je per policy precies wat hij met agents doet.', 'A separate group for agent instances: that way you know per policy exactly what it does to agents.'),
+            bad: T('Met een aparte groep scope je bewust. Alle gebruikers mengt mensen en agents in één policy.', 'With a separate group you scope deliberately. All users mixes people and agents in one policy.'), effects: { cmp: -1 } },
+        ],
+        link: 'agents-in-purview-een-gebruiker-met-drie-uitzonderingen',
+      },
+      {
+        type: 'choice',
+        from: T('Teamleider klantenservice', 'Customer service team lead'),
+        prompt: T('"Sinds dinsdag maakt de Mail-samenvatter geen samenvattingen meer van mails met bijlagen. Er is geen foutmelding." Jij zette dinsdag een DLP-block aan op de agents. Wat is er mis gegaan?', '"Since Tuesday the Mail summariser no longer summarises mails with attachments. There is no error." You turned on a DLP block for the agents on Tuesday. What went wrong?'),
+        hint: T('Een mens ziet een policy tip. Wat ziet een agent?', 'A person sees a policy tip. What does an agent see?'),
+        options: [
+          { text: T('Een agent merkt een DLP-block niet. Neem de eigenaar van de agent op in de alerting van de policy voordat je blokkeert.', 'An agent does not notice a DLP block. Include the agent\'s owner in the policy\'s alerting before you block.'), correct: true, effects: { sec: 1, usr: 2, cmp: 1 },
+            feedback: T('Microsoft zegt zelf dat de eigenaar zo\'n policy actief moet volgen. Anders ziet het securityteam een geslaagde block en zoekt de business naar een storing.', 'Microsoft says itself that the owner must actively monitor such a policy. Otherwise the security team sees a successful block and the business searches for an outage.') },
+          { text: T('De agent is kapot: opnieuw publiceren in Copilot Studio', 'The agent is broken: republish it in Copilot Studio'), effects: { sec: 0, usr: -1, cmp: 0 },
+            feedback: T('De agent werkt. Hij wordt geblokkeerd, alleen ziet niemand dat.', 'The agent works. It is being blocked, nobody sees it.') },
+          { text: T('DLP werkt niet voor agents, dus het moet iets anders zijn', 'DLP does not work for agents, so it must be something else'), effects: { sec: -1, usr: 0, cmp: 0 },
+            feedback: T('DLP werkt wel voor agents. Daarom houdt hij de bijlagen tegen.', 'DLP does work for agents. That is why it stops the attachments.') },
+        ],
+        link: 'agents-in-purview-een-gebruiker-met-drie-uitzonderingen',
+      },
+      {
+        type: 'console', section: 'labels', nav: NAV4,
+        from: T('Legal', 'Legal'),
+        prompt: T(
+          'Contractcheck moet het versleutelde contractarchief lezen, maar ziet alleen dat hij de documenten niet kan openen. Het label geeft rechten aan "Add all users and groups in your organization". Los het op zonder de rest van de organisatie te raken.',
+          'Contract check has to read the encrypted contract archive, but only sees that it cannot open the documents. The label grants rights to "Add all users and groups in your organization". Fix it without affecting the rest of the organisation.',
+        ),
+        page: T('Label voor het contractarchief', 'Label for the contract archive'),
+        hint: T('Een agent heeft meer nodig dan alleen kunnen openen: hij moet de inhoud ook kunnen gebruiken. En een gedeeld label wijzigen raakt elk document met dat label.', 'An agent needs more than opening: it must also be able to use the content. And changing a shared label affects every document with that label.'),
+        fields: [
+          { id: 'where', kind: 'radio', label: T('Waar pas je het aan?', 'Where do you change it?'), options: [
+            { v: 'own', label: T('Een apart label voor het contractarchief, met de agent instance erin', 'A separate label for the contract archive, with the agent instance in it') },
+            { v: 'shared', label: T('Het bestaande label dat alle vertrouwelijke documenten gebruiken', 'The existing label all confidential documents use') }] },
+          { id: 'rights', kind: 'checks', label: T('Usage rights voor de agent instance', 'Usage rights for the agent instance'), options: [
+            { v: 'view', label: 'VIEW' }, { v: 'extract', label: 'EXTRACT' }, { v: 'edit', label: 'EDIT' }, { v: 'owner', label: 'OWNER' }] },
+        ],
+        checks: [
+          { test: (v) => v.where === 'own', good: T('Een apart label: alleen het contractarchief verandert.', 'A separate label: only the contract archive changes.'),
+            bad: T('Het gedeelde label aanpassen verandert de toegang voor elk document met dat label.', 'Changing the shared label changes access for every document with that label.'), effects: { sec: -2, cmp: -1 } },
+          { test: (v) => { const r = v.rights || []; return r.includes('view') && r.includes('extract') && !r.includes('edit') && !r.includes('owner'); }, good: T('VIEW en EXTRACT, expliciet aan de agent instance: meer heeft hij niet nodig om te lezen en samen te vatten.', 'VIEW and EXTRACT, explicitly to the agent instance: it needs nothing more to read and summarise.'),
+            bad: T('Een agent heeft VIEW en EXTRACT nodig. EDIT en OWNER zijn meer dan lezen vraagt.', 'An agent needs VIEW and EXTRACT. EDIT and OWNER are more than reading requires.'), effects: { sec: -2 } },
+        ],
+        link: 'agents-in-purview-een-gebruiker-met-drie-uitzonderingen',
+      },
+      {
+        type: 'choice',
+        from: T('Compliance officer', 'Compliance officer'),
+        prompt: T('"Contractcheck vatte drie documenten met Strikt vertrouwelijk samen. De samenvatting op de Legal-site heeft geen label." Hoe kan dat, en wat doe je?', '"Contract check summarised three documents labelled Highly confidential. The summary on the Legal site has no label." How is that possible, and what do you do?'),
+        options: [
+          { text: T('Content die een agent maakt, erft het label van de bron niet. Richt auto-labeling in op de locaties waar agents schrijven.', 'Content an agent creates does not inherit the source label. Set up auto-labeling on the locations where agents write.'), correct: true, effects: { sec: 1, usr: 0, cmp: 2 },
+            feedback: T('Dat is de derde uitzondering op het gebruikersmodel. Wat de agent schrijft, moet je zelf labelen.', 'That is the third exception to the user model. What the agent writes, you have to label yourself.') },
+          { text: T('Een fout in Contractcheck: de maker moet het label in de agent instellen', 'A bug in Contract check: the maker has to set the label in the agent'), effects: { sec: 0, usr: -1, cmp: -1 },
+            feedback: T('Het is geen fout. Agent-output erft geen label, dat geldt voor elke agent.', 'It is not a bug. Agent output does not inherit a label, that applies to every agent.') },
+          { text: T('Niets: een samenvatting is minder gevoelig dan het origineel', 'Nothing: a summary is less sensitive than the original'), effects: { sec: -1, usr: 0, cmp: -2 },
+            feedback: T('Een samenvatting van drie vertrouwelijke contracten is vaak nog gevoeliger: alle kernpunten op één pagina.', 'A summary of three confidential contracts is often even more sensitive: all key points on one page.') },
+        ],
+        link: 'labelen-op-locatie-het-default-label-van-de-bibliotheek-bereikt-nu-ook-de-bestaande-bestanden',
+      },
+      {
+        type: 'multi',
+        from: T('Auditor', 'Auditor'),
+        prompt: T('"Wat staat er automatisch aan zodra je een agent instance in Agent 365 aanmaakt, en wat moet je zelf regelen?" Kies wat automatisch gebeurt.', '"What is switched on automatically as soon as you create an agent instance in Agent 365, and what do you arrange yourself?" Pick what happens automatically.'),
+        hint: T('Het zijn er drie, en het zijn de onderdelen die alleen kijken en vastleggen.', 'There are three, and they are the parts that only look and record.'),
+        options: [
+          { text: T('Audit van de agentactiviteit', 'Audit of agent activity'), correct: true },
+          { text: T('Detectie van gevoelige data via data classification', 'Detection of sensitive data through data classification'), correct: true },
+          { text: T('Opname in de Assessments for AI regulations in Compliance Manager', 'Inclusion in the Assessments for AI regulations in Compliance Manager'), correct: true },
+          { text: T('DLP-policies', 'DLP policies'), correct: false },
+          { text: T('Insider Risk-policies', 'Insider Risk policies'), correct: false },
+          { text: T('Retentie van prompts en antwoorden', 'Retention of prompts and responses'), correct: false },
+        ],
+        feedback: T('Audit, data classification en Compliance Manager staan direct aan. Voor DLP, Insider Risk en retentie neem je de agent instance zelf op, los of via een groep.', 'Audit, data classification and Compliance Manager are on straight away. For DLP, Insider Risk and retention you include the agent instance yourself, on its own or through a group.'),
+        link: 'agents-in-purview-een-gebruiker-met-drie-uitzonderingen',
+      },
+      {
+        type: 'order',
+        from: T('CISO', 'CISO'),
+        prompt: T('Eindbaas: in welke volgorde breng je de agents onder Purview?', 'Final boss: in which order do you bring the agents under Purview?'),
+        steps: [
+          T('Een aparte beveiligingsgroep maken voor de agent instances', 'Create a separate security group for the agent instances'),
+          T('Risky AI usage en AI observability aanzetten om risico te zien', 'Turn on Risky AI usage and AI observability to see risk'),
+          T('De eigenaar van elke agent in de DLP-alerting opnemen', 'Include each agent\'s owner in the DLP alerting'),
+          T('Pas dan DLP laten blokkeren', 'Only then let DLP block'),
+          T('Versleutelde labels nalopen en auto-labeling op de plekken waar agents schrijven', 'Review encrypted labels and set auto-labeling where agents write'),
+        ],
+        feedback: T('Eerst bewust scopen en zien, dan pas blokkeren met de eigenaar in de lus. De labels en de output van agents sluiten de rij.', 'First scope deliberately and see, then only block with the owner in the loop. The labels and the agents\' output close the list.'),
+      },
+    ],
+  },
 ];
 
 // Aangekondigd, nog niet gebouwd.
-export const UPCOMING = [
-  { id: 4, name: T('Agents en je data', 'Agents and your data') },
-];
+export const UPCOMING = [];
 
 export const LEVEL_BLOGS = {
   1: ['agent-365-wat-je-zonder-licentie-al-hebt-en-wat-de-licentie-toevoegt', 'agents-zijn-de-nieuwe-gebruikers-en-jouw-tenant-is-er-nog-niet-klaar-voor', 'agents-in-purview-een-gebruiker-met-drie-uitzonderingen'],
+  4: ['agents-in-purview-een-gebruiker-met-drie-uitzonderingen', 'labelen-op-locatie-het-default-label-van-de-bibliotheek-bereikt-nu-ook-de-bestaande-bestanden', 'agent-365-wat-je-zonder-licentie-al-hebt-en-wat-de-licentie-toevoegt'],
   3: ['prompt-injection-is-geen-modelprobleem-maar-een-permissieprobleem', 'purview-configureert-defender-onderzoekt-de-rolverdeling-die-je-soc-nog-moet-inhalen', 'agents-zijn-de-nieuwe-gebruikers-en-jouw-tenant-is-er-nog-niet-klaar-voor'],
   2: ['copilot-studio-agents-drie-keuzes-van-de-maker-die-je-als-beheerder-vastzet', 'microsoft-365-e7-wat-er-echt-bij-komt-als-je-al-e5-hebt', 'een-label-dat-conditional-access-afdwingt-authentication-context-op-sharepoint-sites'],
 };
