@@ -1,5 +1,5 @@
 // Homepage van techwes.nl: wie, wat er nieuw is, het spel, de presentaties en de onderwerpen.
-import React from 'react';
+import React, { useEffect, useRef } from 'react';
 import { LEVELS, UPCOMING } from './game/content';
 import { isReleased, isVisible } from './game/AdminGame';
 import BlogSlider from './BlogSlider';
@@ -34,6 +34,14 @@ export default function Home({ colors, fonts, navigate, posts, featured, postPat
   // Een uitgelichte post (featured: true) gaat voor; daarna de nieuwste.
   const latest = featured ? [featured, ...posts.filter((p) => p !== featured)] : posts;
   const open = LEVELS.filter(isReleased);
+  // De levellijst van Tenant Admin heeft een vaste hoogte en scrolt bij het laden naar het nieuwste speelbare level.
+  const levelList = useRef(null);
+  useEffect(() => {
+    const el = levelList.current;
+    const last = el && el.querySelector('[data-latest="true"]');
+    if (el && last) el.scrollTop = Math.max(0, last.offsetTop - el.offsetTop - el.clientHeight / 2 + last.offsetHeight / 2);
+  }, []);
+  const latestId = open.length ? open[open.length - 1].id : null;
   const fmt = (iso) => new Date(iso + 'T12:00:00').toLocaleDateString('nl-NL', { day: 'numeric', month: 'long' });
 
   return (
@@ -69,11 +77,12 @@ export default function Home({ colors, fonts, navigate, posts, featured, postPat
         </div>
         <div style={{ minWidth: 0 }}>
           {/* Zelfde lijst als bij Agent Ops: één regel per level, de nieuwste onderaan */}
-          <div style={{ display: 'grid', gap: 8 }}>
+          <div ref={levelList} className="ta-levels" tabIndex={0} role="region" aria-label="Levels van Tenant Admin"
+            style={{ display: 'grid', gap: 8, maxHeight: 292, overflowY: 'auto', overscrollBehavior: 'contain', paddingRight: 6, scrollbarWidth: 'thin' }}>
             {[...LEVELS, ...UPCOMING].filter(isVisible).map((lv) => {
               const ok = LEVELS.includes(lv) && isReleased(lv);
               return (
-                <button key={lv.id} type="button" disabled={!ok} onClick={() => navigate('/spel')}
+                <button key={lv.id} type="button" disabled={!ok} onClick={() => navigate('/spel')} data-latest={ok && lv.id === latestId ? 'true' : undefined}
                   style={{ textAlign: 'left', font: 'inherit', display: 'flex', justifyContent: 'space-between', alignItems: 'center', gap: 12, padding: '.6rem 1rem', borderRadius: 8, border: ok ? 'none' : `1px dashed ${colors.border}`, background: ok ? colors.primaryLight : colors.background, color: ok ? colors.primaryDark : colors.textLight, cursor: ok ? 'pointer' : 'default' }}>
                   <span style={{ fontSize: 15, fontWeight: 600 }}>{ok ? '▶' : '🔒'} Level {lv.id} · {lv.name.nl}</span>
                   <span style={{ fontSize: 13, whiteSpace: 'nowrap' }}>{ok ? 'Nu speelbaar' : lv.release ? `Vanaf ${fmt(lv.release)}` : 'Binnenkort'}</span>
@@ -81,7 +90,7 @@ export default function Home({ colors, fonts, navigate, posts, featured, postPat
               );
             })}
           </div>
-          <div style={{ fontSize: 12, color: colors.textLight, marginTop: 10 }}>{open.length} van {LEVELS.filter(isVisible).length} levels speelbaar · geen account nodig, er wordt niets opgeslagen</div>
+          <div style={{ fontSize: 12, color: colors.textLight, marginTop: 10 }}>{open.length} van {LEVELS.filter(isVisible).length} levels speelbaar · ↕ scroll voor alle levels · geen account nodig</div>
         </div>
       </div>
 
