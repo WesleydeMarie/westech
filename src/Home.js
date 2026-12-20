@@ -3,7 +3,6 @@ import React from 'react';
 import { LEVELS, UPCOMING } from './game/content';
 import { isReleased, isVisible } from './game/AdminGame';
 import BlogSlider from './BlogSlider';
-import Carousel from './Carousel';
 import { inCategory } from './categorie';
 import { LEVELS as AGENT_LEVELS, UPCOMING as AGENT_UPCOMING } from './game/agent365';
 
@@ -61,7 +60,7 @@ export default function Home({ colors, fonts, navigate, posts, featured, postPat
       </div>
 
       {/* Het spel */}
-      <div style={{ ...section, ...card, borderTop: `4px solid ${colors.accent}`, display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(280px, 1fr))', gap: '1.5rem', alignItems: 'center' }}>
+      <div style={{ ...section, ...card, borderTop: `4px solid ${colors.accent}`, display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(280px, 1fr))', gap: '1.5rem', alignItems: 'start' }}>
         <div>
           <div style={eyebrow}>Nieuw · het Purview-spel voor beheerders</div>
           <h2 style={{ ...h2, marginBottom: '.75rem' }}>Tenant Admin</h2>
@@ -69,22 +68,20 @@ export default function Home({ colors, fonts, navigate, posts, featured, postPat
           <button type="button" style={btnAccent} onClick={() => navigate('/spel')}>Speel nu →</button>
         </div>
         <div style={{ minWidth: 0 }}>
-          <Carousel id="hl" label="Levels van Tenant Admin" perView={2} gap={12} start={Math.max(0, open.length - 1)}
-            palette={{ primary: colors.primary, border: colors.border, white: colors.white, mute: colors.textLight }}
-            prevText="Vorige levels" nextText="Volgende levels">
+          {/* Zelfde lijst als bij Agent Ops: één regel per level, de nieuwste onderaan */}
+          <div style={{ display: 'grid', gap: 8 }}>
             {[...LEVELS, ...UPCOMING].filter(isVisible).map((lv) => {
               const ok = LEVELS.includes(lv) && isReleased(lv);
               return (
                 <button key={lv.id} type="button" disabled={!ok} onClick={() => navigate('/spel')}
-                  style={{ textAlign: 'left', font: 'inherit', display: 'flex', flexDirection: 'column', gap: 6, padding: '.9rem 1rem', borderRadius: 8, border: ok ? 'none' : `1px dashed ${colors.border}`, background: ok ? colors.primaryLight : colors.background, color: ok ? colors.primaryDark : colors.textLight, cursor: ok ? 'pointer' : 'default' }}>
-                  <span style={{ fontSize: 12, fontWeight: 600, letterSpacing: '.04em' }}>{ok ? '▶' : '🔒'} LEVEL {lv.id}{lv.rank ? ` · ${lv.rank.nl}` : ''}</span>
-                  <span style={{ fontSize: 15, fontWeight: 600, lineHeight: 1.35 }}>{lv.name.nl}</span>
-                  <span style={{ fontSize: 13, marginTop: 'auto' }}>{ok ? 'Nu speelbaar' : `Vanaf ${fmt(lv.release)}`}</span>
+                  style={{ textAlign: 'left', font: 'inherit', display: 'flex', justifyContent: 'space-between', alignItems: 'center', gap: 12, padding: '.6rem 1rem', borderRadius: 8, border: ok ? 'none' : `1px dashed ${colors.border}`, background: ok ? colors.primaryLight : colors.background, color: ok ? colors.primaryDark : colors.textLight, cursor: ok ? 'pointer' : 'default' }}>
+                  <span style={{ fontSize: 15, fontWeight: 600 }}>{ok ? '▶' : '🔒'} Level {lv.id} · {lv.name.nl}</span>
+                  <span style={{ fontSize: 13, whiteSpace: 'nowrap' }}>{ok ? 'Nu speelbaar' : lv.release ? `Vanaf ${fmt(lv.release)}` : 'Binnenkort'}</span>
                 </button>
               );
             })}
-          </Carousel>
-          <div style={{ fontSize: 12, color: colors.textLight, marginTop: 4 }}>{open.length} van {LEVELS.filter(isVisible).length} levels speelbaar · geen account nodig, er wordt niets opgeslagen</div>
+          </div>
+          <div style={{ fontSize: 12, color: colors.textLight, marginTop: 10 }}>{open.length} van {LEVELS.filter(isVisible).length} levels speelbaar · geen account nodig, er wordt niets opgeslagen</div>
         </div>
       </div>
 
