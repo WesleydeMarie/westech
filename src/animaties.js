@@ -861,6 +861,58 @@ ${E7G.map(([, , r], gi) => `<g class="r${gi}"><rect x="${462 + gi * 110}" y="330
 </svg>`
 };
 
+/* 48 · Migratiewizard: policies in drie bakken, met de reden erbij */
+const mbBin = (x, t, c, bg) => `<rect x="${x}" y="230" width="220" height="110" rx="10" fill="${bg}" stroke="${c}" stroke-width="2.5"/><text x="${x + 110}" y="262" text-anchor="middle" font-size="15" fill="${c}" font-weight="600">${t}</text>`;
+const mbChip = (cls, t) => `<g class="${cls}"><rect x="-105" y="-18" width="210" height="36" rx="8" fill="#ffffff" stroke="#94a3b8" stroke-width="2"/><text x="0" y="5" text-anchor="middle" font-size="12">${t}</text></g>`;
+const MB = [
+  ['Creditcard, extern gedeeld', 145, 'creditcard en extern delen: één op één'],
+  ['Alleen in map /Contracten', 400, 'map wordt site: alleen op siteniveau'],
+  ['Filter op File ID', 655, 'File ID heeft geen tegenhanger'],
+];
+A.migratiebakken = {
+  caption: 'De wizard verdeelt je file policies over drie tabbladen. Wat één op één over kan, gaat naar Can migrate. Een policy met een conditie die Purview alleen benadert, komt bij Partial migration. Een policy met een conditie zonder tegenhanger kan niet mee. Dit zijn voorbeelden op basis van Microsofts vergelijkingstabel.',
+  css: `
+${MB.map((_, i) => `.mbk .c${i}{animation:mbc${i} 14s ease-in-out infinite}.mbk .n${i}{animation:mbn${i} 14s infinite}
+@keyframes mbc${i}{0%,${4 + i * 22}%{transform:translate(400px,70px);opacity:0}${7 + i * 22}%{transform:translate(400px,70px);opacity:1}${14 + i * 22}%{transform:translate(400px,140px)}${20 + i * 22}%,95%{transform:translate(${MB[i][1]}px,296px);opacity:1}99%,100%{opacity:0}}
+@keyframes mbn${i}{0%,${20 + i * 22}%{opacity:0}${23 + i * 22}%,95%{opacity:1}99%,100%{opacity:0}}`).join('\n')}`,
+  svg: `<svg class="mbk" viewBox="0 0 800 400" role="img" aria-label="Drie voorbeeldpolicies vallen in de bakken Can migrate, Partial migration en Cannot migrate, elk met de reden">
+<text x="400" y="36" text-anchor="middle" font-size="14" class="mu">file policies uit Defender for Cloud Apps</text>
+${mbBin(35, 'Can migrate', '#1e40af', '#eff6ff')}${mbBin(290, 'Partial migration', '#ea580c', '#fff7ed')}${mbBin(545, 'Cannot migrate', '#dc2626', '#fef2f2')}
+${MB.map(([t], i) => mbChip('c' + i, t)).join('')}
+${MB.map(([, x, why], i) => `<text class="n${i}" x="${x}" y="372" text-anchor="middle" font-size="12" fill="${['#1e40af', '#ea580c', '#dc2626'][i]}" font-weight="600">${why}</text>`).join('')}
+</svg>`
+};
+
+/* 48 · De overstap: Purview eerst aan, Defender for Cloud Apps pas daarna uit */
+const ovRow = (y, label) => `<text x="40" y="${y + 5}" font-size="15" font-weight="600">${label}</text>`;
+const ovState = (x, y, cls, t, c, bg) => `<g class="${cls}"><rect x="${x}" y="${y - 18}" width="180" height="36" rx="18" fill="${bg}" stroke="${c}" stroke-width="2"/><text x="${x + 90}" y="${y + 5}" text-anchor="middle" font-size="13" fill="${c}" font-weight="600">${t}</text></g>`;
+const OVP = ['1 · migreren', '2 · testen', '3 · Purview aan', '4 · MDA uit', '5 · opruimen'];
+A.overstapvolgorde = {
+  caption: 'De tool maakt de Purview-policies in testmodus en laat de oude file policy staan. Purview en Defender for Cloud Apps mogen niet tegelijk dezelfde bescherming afdwingen. Zet Purview pas aan na het testen, zet de oude policy daarna uit en verwijder hem als laatste.',
+  css: `
+${OVP.map((_, i) => `.ovs .p${i}{animation:ovp${i} 15s infinite}
+@keyframes ovp${i}{0%,${i * 19}%{opacity:.35}${i * 19 + 2}%,${i * 19 + 17}%{opacity:1}${i * 19 + 19}%,100%{opacity:${i === 4 ? 1 : 0.35}}}`).join('\n')}
+.ovs .m0{animation:ovm0 15s infinite}.ovs .m1{animation:ovm1 15s infinite}.ovs .m2{animation:ovm2 15s infinite}
+.ovs .u0{animation:ovu0 15s infinite}.ovs .u1{animation:ovu1 15s infinite}.ovs .u2{animation:ovu2 15s infinite}
+@keyframes ovm0{0%,57%{opacity:1}59%,100%{opacity:0}}
+@keyframes ovm1{0%,57%{opacity:0}59%,76%{opacity:1}78%,100%{opacity:0}}
+@keyframes ovm2{0%,76%{opacity:0}78%,97%{opacity:1}99%,100%{opacity:0}}
+@keyframes ovu0{0%,1%{opacity:0}3%,38%{opacity:1}40%,100%{opacity:0}}
+@keyframes ovu1{0%,38%{opacity:0}40%,97%{opacity:1}99%,100%{opacity:0}}
+@keyframes ovu2{0%,100%{opacity:0}}
+.ovs .bad{animation:ovbad 15s infinite}
+@keyframes ovbad{0%,40%{opacity:0}42%,55%{opacity:1}57%,100%{opacity:0}}`,
+  svg: `<svg class="ovs" viewBox="0 0 800 400" role="img" aria-label="Vijf stappen: migreren, testen, Purview aan, Defender for Cloud Apps uit, opruimen. Beide policies mogen niet tegelijk afdwingen">
+${OVP.map((t, i) => `<g class="p${i}"><rect x="${40 + i * 148}" y="40" width="136" height="40" rx="20" fill="#eff6ff" stroke="#1e40af" stroke-width="2"/><text x="${108 + i * 148}" y="65" text-anchor="middle" font-size="13" fill="#1e40af" font-weight="600">${t}</text></g>`).join('')}
+${ovRow(160, 'Defender for Cloud Apps')}${ovRow(250, 'Purview DLP')}
+${ovState(320, 160, 'm0', 'file policy aan', '#1e40af', '#eff6ff')}${ovState(320, 160, 'm1', 'uitgeschakeld', '#64748b', '#f1f5f9')}${ovState(320, 160, 'm2', 'verwijderd', '#64748b', '#ffffff')}
+${ovState(320, 250, 'u0', 'Test with notifications', '#ea580c', '#fff7ed')}${ovState(320, 250, 'u1', 'aan', '#1e40af', '#eff6ff')}
+<g class="bad"><rect x="530" y="185" width="230" height="44" rx="10" fill="#fef2f2" stroke="#dc2626" stroke-width="2"/><text x="645" y="212" text-anchor="middle" font-size="13" fill="#dc2626" font-weight="600">even allebei aan: zo kort mogelijk</text></g>
+<text x="400" y="330" text-anchor="middle" font-size="14" class="mu">[Migrated] &lt;naam&gt; (1P DLP), per locatie één policy</text>
+<text x="400" y="360" text-anchor="middle" font-size="13" class="mu">SharePoint en OneDrive samen in één file policy worden twee Purview-policies</text>
+</svg>`
+};
+
 export function PostAnimation({ name }) {
   const a = A[name];
   if (!a) return null;
