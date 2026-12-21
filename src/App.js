@@ -367,7 +367,7 @@ export default function Techwes() {
 
               <div style={{ background: colors.primaryLight, border: `1px solid ${colors.border}`, borderRadius: '8px', padding: '1.5rem', borderLeft: `4px solid ${colors.accent}` }}>
                 <h3 style={{ fontSize: '14px', fontWeight: '600', color: colors.text, marginBottom: '1rem' }}>Over de Auteur</h3>
-                <p style={{ fontSize: '13px', color: colors.textLight, lineHeight: '1.6', marginBottom: '1rem' }}>Wesley de Marie is een security consultant met 12 jaar ervaring. Gepassioneerd over data governance en Microsoft Purview.</p>
+                <p style={{ fontSize: '13px', color: colors.textLight, lineHeight: '1.6', marginBottom: '1rem' }}>Wesley de Marie is een security consultant met 12 jaar ervaring. Gepassioneerd over data governance, Microsoft Purview en de beveiliging van AI.</p>
                 <a href="https://www.linkedin.com/in/wesley-d-551a019b/" target="_blank" rel="noopener noreferrer" style={{ display: 'inline-block', fontSize: '13px', color: colors.accent, textDecoration: 'none', fontWeight: '600', borderBottom: `1px solid ${colors.accent}` }}>Connect op LinkedIn →</a>
               </div>
             </div>
@@ -412,6 +412,12 @@ export default function Techwes() {
                   <p style={{ fontSize: '16px', color: colors.textLight, lineHeight: '1.7' }}>In 2021 ontdekte ik Microsoft Purview. AI kwam toen om de hoek kijken, en ik besefte dat databeveiliging belangrijker zou worden dan ooit. Purview was voor mij het instrument om organisaties daarbij te helpen.</p>
                 </div>
 
+                <div style={{ marginBottom: '2rem', paddingBottom: '2rem', borderBottom: `1px solid ${colors.border}` }}>
+                  <h2 style={{ fontFamily: fonts.serif, fontSize: '24px', fontWeight: '400', color: colors.text, marginBottom: '0.5rem' }}>Waarom AI</h2>
+                  <p style={{ fontSize: '16px', color: colors.textLight, lineHeight: '1.7', marginBottom: '1rem' }}>Purview bracht me bij AI, en inmiddels is AI voor mij een vakgebied op zich. Copilot werkt met alles waar een gebruiker bij kan, en agents gaan nog een stap verder: ze handelen zelfstandig, met eigen rechten, eigen tools en soms een eigen identiteit. De vraag verschuift daarmee van wie er bij data kan naar wat een agent ermee mag doen.</p>
+                  <p style={{ fontSize: '16px', color: colors.textLight, lineHeight: '1.7' }}>Ik schrijf over Microsoft 365 Copilot, Copilot Studio, Agent 365 en de licenties eromheen, en ik deel wat ik daarover leer met de community. Daarvoor heb ik ook <button type="button" onClick={() => navigate('/spel/agents')} style={{ background: 'none', border: 'none', padding: 0, color: colors.accent, fontWeight: 600, cursor: 'pointer', fontSize: 'inherit', fontFamily: 'inherit' }}>Agent Ops</button> gebouwd, een spel waarin je als beheerder agents in een tenant registreert, begrenst en bewaakt.</p>
+                </div>
+
                 <div>
                   <h2 style={{ fontFamily: fonts.serif, fontSize: '24px', fontWeight: '400', color: colors.text, marginBottom: '0.5rem' }}>Wat ik nu doe</h2>
                   <p style={{ fontSize: '16px', color: colors.textLight, lineHeight: '1.7' }}>Ik werk voor gemeenten en grote organisaties en adviseer daarnaast over NIS2 en de EU AI Act. Wat ik hier beschrijf, probeer ik eerst uit in mijn eigen Microsoft 365 E5-developertenant. Thuis draait daarnaast een Proxmox-server waarop ik test.</p>
@@ -426,7 +432,7 @@ export default function Techwes() {
 
               <div style={{ marginBottom: '3rem' }}>
                 <h2 style={{ fontFamily: fonts.serif, fontSize: '28px', fontWeight: '400', color: colors.text, marginBottom: '1rem' }}>Buiten het werk</h2>
-                <p style={{ fontSize: '16px', color: colors.textLight, lineHeight: '1.8' }}>Ik heb een paar jaar in Rio de Janeiro gewoond en werk in het Nederlands, Engels en Portugees. Als ik niet in een tenant zit, ben ik graag onder water. Ik duik met een SSI-brevet.</p>
+                <p style={{ fontSize: '16px', color: colors.textLight, lineHeight: '1.8' }}>Ik heb een paar jaar in Rio de Janeiro gewoond. Ik werk in het Nederlands en het Engels, en daarnaast spreek ik ook wat Portugees. Als ik niet in een tenant zit, ben ik graag onder water. Ik duik met een SSI-brevet. Verder sta ik graag in de sportschool. Daar maak ik mijn hoofd leeg na een dag achter het scherm.</p>
               </div>
 
               <div style={{ background: colors.primaryDark, padding: '2.5rem', borderRadius: '12px', color: colors.white }}>
