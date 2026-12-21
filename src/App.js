@@ -10,6 +10,7 @@ import GratisCheck from './GratisCheck';
 import AdminGame from './game/AdminGame';
 import * as AGENT_OPS from './game/agent365';
 import Home from './Home';
+import ZoomImage from './Lightbox';
 import { inCategory, allCategories } from './categorie';
 
 // --- Routing ----------------------------------------------------------------
@@ -216,12 +217,17 @@ export default function Techwes() {
                     const linkedImageMatch = line.match(/^\[!\[(.*?)\]\((.*?)\)\]\((\/[^)\s]*|https:\/\/[^)\s]*)\)$/);
                     if (linkedImageMatch) {
                       const external = linkedImageMatch[3].startsWith('https://');
+                      if (/\.(png|jpe?g|webp|gif|svg)$/i.test(linkedImageMatch[3])) {
+                        elements.push(<ZoomImage key={i} src={linkedImageMatch[2]} alt={linkedImageMatch[1]} zoomSrc={linkedImageMatch[3]} borderColor={colors.border} />);
+                        i++;
+                        continue;
+                      }
                       elements.push(<a key={i} href={linkedImageMatch[3]} {...(external ? { target: '_blank', rel: 'noopener noreferrer' } : {})} style={{ display: 'block', margin: '1.5rem 0' }}><img src={linkedImageMatch[2]} alt={linkedImageMatch[1]} style={{ display: 'block', maxWidth: '100%', borderRadius: '8px', border: `1px solid ${colors.border}`, boxShadow: '0 4px 12px rgba(0,0,0,0.08)', cursor: 'pointer' }} /></a>);
                     } else if (linkMatch) {
                       const external = linkMatch[2].startsWith('https://');
                       elements.push(<p key={i} style={{ marginBottom: '1rem' }}><a href={linkMatch[2]} {...(external ? { target: '_blank', rel: 'noopener noreferrer' } : {})} style={{ display: 'inline-block', padding: '12px 22px', background: colors.accent, color: colors.white, textDecoration: 'none', borderRadius: '6px', fontSize: '15px', fontWeight: '500' }}>{linkMatch[1]} →</a></p>);
                     } else if (imageMatch) {
-                      elements.push(<img key={i} src={imageMatch[2]} alt={imageMatch[1]} style={{ maxWidth: '100%', borderRadius: '8px', margin: '1.5rem 0', border: `1px solid ${colors.border}`, boxShadow: '0 4px 12px rgba(0,0,0,0.08)' }} />);
+                      elements.push(<ZoomImage key={i} src={imageMatch[2]} alt={imageMatch[1]} borderColor={colors.border} />);
                     } else if (line.startsWith('# ')) {
                       // titel wordt elders al getoond
                     } else if (line.startsWith('## ')) {
