@@ -73,6 +73,9 @@ function Overlay({ src, alt, fromRect, onClose }) {
   const close = useCallback(() => {
     if (closing.current) return;
     closing.current = true;
+    // Haal de extra geschiedenisstap weg die we bij het openen toevoegden,
+    // zodat de terugknop daarna gewoon naar de vorige pagina gaat.
+    if (window.history.state && window.history.state.zi) window.history.back();
     setZoom(null);
     setOpen(false);
     const stage = stageRef.current;
@@ -89,11 +92,25 @@ function Overlay({ src, alt, fromRect, onClose }) {
     a.onfinish = onClose;
   }, [fromRect, onClose]);
 
+  // Terugknop (ook op je telefoon), Esc en scrollen sluiten de lightbox,
+  // zodat je altijd direct terug bent in de blog.
+  const closeRef = useRef(close);
+  closeRef.current = close;
   useEffect(() => {
-    const onKey = (e) => { if (e.key === 'Escape') close(); };
+    if (!(window.history.state && window.history.state.zi)) {
+      window.history.pushState({ ...(window.history.state || {}), zi: true }, '');
+    }
+    const onPop = () => closeRef.current();
+    const onKey = (e) => { if (e.key === 'Escape') closeRef.current(); };
+    window.addEventListener('popstate', onPop);
     window.addEventListener('keydown', onKey);
-    return () => window.removeEventListener('keydown', onKey);
-  }, [close]);
+    return () => {
+      window.removeEventListener('popstate', onPop);
+      window.removeEventListener('keydown', onKey);
+    };
+  }, []);
+
+  const onWheel = () => { if (!zoom) close(); };
 
   const origin = (e) => {
     const r = imgRef.current.getBoundingClientRect();
@@ -109,7 +126,7 @@ function Overlay({ src, alt, fromRect, onClose }) {
     if (zoom) { setZoom(null); setPanning(false); return; }
     const img = imgRef.current;
     const natural = img.naturalWidth / img.clientWidth;
-    const scale = Math.min(3.5, Math.max(2, natural));
+    const scale = Math.min(6, Math.max(2, natural));
     setZoom({ scale, ...origin(e) });
     setTimeout(() => setPanning(true), 450);
   };
@@ -120,7 +137,7 @@ function Overlay({ src, alt, fromRect, onClose }) {
   };
 
   return (
-    <div className={`zi-overlay${open ? ' open' : ''}`} onClick={close} role="dialog" aria-modal="true" aria-label={alt}>
+    <div className={`zi-overlay${open ? ' open' : ''}`} onClick={close} onWheel={onWheel} role="dialog" aria-modal="true" aria-label={alt}>
       <button className="zi-close" onClick={(e) => { e.stopPropagation(); close(); }} aria-label="Sluiten">×</button>
       <div
         ref={stageRef}
@@ -141,7 +158,7 @@ function Overlay({ src, alt, fromRect, onClose }) {
       {alt && (
         <div className="zi-caption" onClick={(e) => e.stopPropagation()}>
           {alt.replace(/, klik voor de volledige screenshot$/, '')}
-          <span className="zi-hint">{zoom ? 'Beweeg om te verschuiven · klik om uit te zoomen' : 'Klik op de afbeelding om in te zoomen · Esc om te sluiten'}</span>
+          <span className="zi-hint">{zoom ? 'Beweeg om te verschuiven · klik om uit te zoomen · klik ernaast om terug te gaan' : 'Klik op de afbeelding om in te zoomen · klik ernaast of scroll om terug te gaan'}</span>
         </div>
       )}
     </div>

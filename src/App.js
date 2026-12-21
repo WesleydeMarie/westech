@@ -166,6 +166,27 @@ export default function Techwes() {
 
               <div style={{ fontSize: '18px', color: colors.text, lineHeight: '1.75' }}>
                 {(() => {
+                  // Links midden in een zin: [tekst](/blog/...) of [tekst](https://...).
+                  // Interne links navigeren binnen de site, zonder de pagina te herladen.
+                  const renderInline = (text, key) => {
+                    const parts = [];
+                    const re = /\[([^\]]+)\]\((\/[^)\s]*|https:\/\/[^)\s]*)\)/g;
+                    let last = 0, m;
+                    while ((m = re.exec(text)) !== null) {
+                      if (m.index > last) parts.push(text.slice(last, m.index));
+                      const href = m[2];
+                      const external = href.startsWith('https://');
+                      parts.push(
+                        <a key={`${key}-${m.index}`} href={href}
+                          {...(external ? { target: '_blank', rel: 'noopener noreferrer' } : { onClick: (e) => { e.preventDefault(); navigate(href); } })}
+                          style={{ color: colors.primary, textDecoration: 'underline', textDecorationThickness: '1px', textUnderlineOffset: '3px' }}>{m[1]}</a>
+                      );
+                      last = m.index + m[0].length;
+                    }
+                    if (last === 0) return text;
+                    if (last < text.length) parts.push(text.slice(last));
+                    return parts;
+                  };
                   const lines = selectedPost.content.split('\n');
                   const elements = [];
                   let i = 0;
@@ -239,7 +260,7 @@ export default function Techwes() {
                     } else if (line.trim() === '') {
                       elements.push(<div key={i} style={{ height: '0.5rem' }}></div>);
                     } else {
-                      elements.push(<p key={i} style={{ marginBottom: '1.5rem' }}>{line}</p>);
+                      elements.push(<p key={i} style={{ marginBottom: '1.5rem' }}>{renderInline(line, i)}</p>);
                     }
                     i++;
                   }
