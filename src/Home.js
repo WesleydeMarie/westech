@@ -51,7 +51,7 @@ export default function Home({ colors, fonts, navigate, posts, featured, postPat
         <div style={eyebrow}>Techwes · Microsoft security en compliance</div>
         <h1 style={{ fontFamily: fonts.serif, fontSize: 'clamp(38px, 7vw, 56px)', fontWeight: 400, color: colors.text, margin: '0 0 1.25rem', lineHeight: 1.1, letterSpacing: '-0.015em' }}>Data beschermen in Microsoft 365, uitgelegd vanuit de praktijk</h1>
         <p style={{ fontSize: 18, color: colors.textLight, marginBottom: '2rem', lineHeight: 1.7 }}>Praktijkgerichte analyses over Microsoft Purview, Defender en AI-security. Geschreven voor security- en complianceprofessionals die verder willen dan de documentatie.</p>
-        <div style={{ display: 'flex', gap: '0.75rem', flexWrap: 'wrap' }}>
+        <div className="tw-hero-btns" style={{ display: 'flex', gap: '0.75rem', flexWrap: 'wrap' }}>
           <button type="button" style={btnPrimary} onClick={() => navigate('/blog')}>Lees de blog</button>
           <button type="button" style={btnAccent} onClick={() => navigate('/spel')}>🎮 Speel Tenant Admin</button>
           <button type="button" style={btnGhost} onClick={() => navigate('/over-mij')}>Over mij</button>
@@ -68,7 +68,7 @@ export default function Home({ colors, fonts, navigate, posts, featured, postPat
       </div>
 
       {/* Het spel */}
-      <div style={{ ...section, ...card, borderTop: `4px solid ${colors.accent}`, display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(280px, 1fr))', gap: '1.5rem', alignItems: 'start' }}>
+      <div style={{ ...section, ...card, borderTop: `4px solid ${colors.accent}`, display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(min(280px, 100%), 1fr))', gap: '1.5rem', alignItems: 'start' }}>
         <div>
           <div style={eyebrow}>Nieuw · het Purview-spel voor beheerders</div>
           <h2 style={{ ...h2, marginBottom: '.75rem' }}>Tenant Admin</h2>
@@ -95,7 +95,7 @@ export default function Home({ colors, fonts, navigate, posts, featured, postPat
       </div>
 
       {/* Agent Ops (beta) */}
-      <div style={{ ...section, marginTop: '1.25rem', ...card, borderTop: `4px solid ${colors.primary}`, display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(280px, 1fr))', gap: '1.5rem', alignItems: 'center' }}>
+      <div style={{ ...section, marginTop: '1.25rem', ...card, borderTop: `4px solid ${colors.primary}`, display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(min(280px, 100%), 1fr))', gap: '1.5rem', alignItems: 'center' }}>
         <div>
           <div style={{ ...eyebrow, color: colors.primary }}>Nieuw · beta · het AI-spel over Agent 365</div>
           <h2 style={{ ...h2, marginBottom: '.75rem' }}>Agent Ops</h2>

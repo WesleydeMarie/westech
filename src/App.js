@@ -4,6 +4,7 @@ import '@fontsource/newsreader/500.css';
 import '@fontsource/inter/400.css';
 import '@fontsource/inter/500.css';
 import '@fontsource/inter/600.css';
+import './mobiel.css';
 import { blogPosts } from './blogPosts';
 import { PostAnimation } from './animaties';
 import GratisCheck from './GratisCheck';
@@ -145,18 +146,18 @@ export default function Techwes() {
   if (detailSlug && segments[0] === 'blog') {
     return (
       <div style={{ minHeight: '100vh', background: colors.background }}>
-        <nav style={{ borderBottom: `1px solid ${colors.border}`, padding: '1.5rem 2rem', position: 'sticky', top: 0, background: colors.primary, zIndex: 10 }}>
-          <div style={{ maxWidth: '1200px', margin: '0 auto', display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}>
+        <nav className="tw-nav" style={{ borderBottom: `1px solid ${colors.border}`, padding: '1.5rem 2rem', position: 'sticky', top: 0, background: colors.primary, zIndex: 10 }}>
+          <div className="tw-nav-row" style={{ maxWidth: '1200px', margin: '0 auto', display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}>
             <div style={{ fontFamily: fonts.serif, fontSize: '26px', fontWeight: '400', letterSpacing: '0.01em', color: colors.white, cursor: 'pointer' }} onClick={() => navigate('/')}>techwes</div>
             <button onClick={() => navigate('/blog')} style={{ background: colors.accent, color: colors.white, border: 'none', padding: '10px 16px', borderRadius: '6px', cursor: 'pointer', fontSize: '14px', fontWeight: '500' }}>← Terug naar Blog</button>
           </div>
         </nav>
 
-        <div style={{ maxWidth: '720px', margin: '0 auto', padding: '4.5rem 2rem 3rem' }}>
+        <div className="tw-article" style={{ maxWidth: '720px', margin: '0 auto', padding: '4.5rem 2rem 3rem' }}>
           {selectedPost && (
             <article>
               <h1 style={{ fontFamily: fonts.serif, fontSize: '44px', fontWeight: '400', color: colors.text, marginBottom: '1.25rem', lineHeight: '1.18', letterSpacing: '-0.01em' }}>{selectedPost.title}</h1>
-              <div style={{ display: 'flex', gap: '0.75rem', fontSize: '13px', color: colors.textLight, marginBottom: '3rem', paddingBottom: '2rem', borderBottom: `1px solid ${colors.border}` }}>
+              <div className="tw-meta" style={{ display: 'flex', gap: '0.75rem', fontSize: '13px', color: colors.textLight, marginBottom: '3rem', paddingBottom: '2rem', borderBottom: `1px solid ${colors.border}` }}>
                 <span>{selectedPost.date}</span>
                 <span>•</span>
                 <span style={{ color: colors.primary, fontWeight: '500' }}>{allCategories(selectedPost).join(' · ')}</span>
@@ -164,7 +165,7 @@ export default function Techwes() {
                 <span>{selectedPost.readTime}</span>
               </div>
 
-              <div style={{ fontSize: '18px', color: colors.text, lineHeight: '1.75' }}>
+              <div className="tw-body" style={{ fontSize: '18px', color: colors.text, lineHeight: '1.75' }}>
                 {(() => {
                   // Links midden in een zin: [tekst](/blog/...) of [tekst](https://...).
                   // Interne links navigeren binnen de site, zonder de pagina te herladen.
@@ -287,7 +288,7 @@ export default function Techwes() {
           )}
         </div>
 
-        <footer style={{ borderTop: `1px solid ${colors.border}`, padding: '2rem', marginTop: '3rem', color: colors.textLight, fontSize: '14px', textAlign: 'center', background: colors.background }}>
+        <footer className="tw-footer" style={{ borderTop: `1px solid ${colors.border}`, padding: '2rem', marginTop: '3rem', color: colors.textLight, fontSize: '14px', textAlign: 'center', background: colors.background }}>
           <p>© 2026 Techwes. Alle rechten voorbehouden. | <a href="https://www.linkedin.com/in/wesley-d-551a019b/" style={{ color: colors.primary, textDecoration: 'none' }}>LinkedIn</a></p>
         </footer>
       </div>
@@ -296,18 +297,18 @@ export default function Techwes() {
 
   return (
     <div style={{ minHeight: '100vh', background: colors.background }}>
-      <nav style={{ borderBottom: `1px solid ${colors.border}`, padding: '1.5rem 2rem', position: 'sticky', top: 0, background: colors.primary, zIndex: 10, boxShadow: '0 2px 8px rgba(30, 64, 175, 0.15)' }}>
-        <div style={{ maxWidth: '1200px', margin: '0 auto', display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}>
+      <nav className="tw-nav tw-nav-main" style={{ borderBottom: `1px solid ${colors.border}`, padding: '1.5rem 2rem', position: 'sticky', top: 0, background: colors.primary, zIndex: 10, boxShadow: '0 2px 8px rgba(30, 64, 175, 0.15)' }}>
+        <div className="tw-nav-row" style={{ maxWidth: '1200px', margin: '0 auto', display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}>
           <div style={{ fontFamily: fonts.serif, fontSize: '26px', fontWeight: '400', letterSpacing: '0.01em', color: colors.white, cursor: 'pointer' }} onClick={() => navigate('/')}>techwes</div>
-          <div style={{ display: 'flex', flexWrap: 'wrap', justifyContent: 'flex-end', gap: '0.25rem 1.5rem' }}>
+          <div className="tw-nav-links" style={{ display: 'flex', flexWrap: 'wrap', justifyContent: 'flex-end', gap: '0.25rem 1.5rem' }}>
             {navItems.map(item => (
-              <button key={item.page} onClick={() => navigate(item.path)} style={{ background: 'none', border: 'none', fontSize: '15px', cursor: 'pointer', color: currentPage === item.page ? colors.white : 'rgba(255,255,255,0.8)', fontWeight: currentPage === item.page ? '500' : '400', paddingBottom: '4px', borderBottom: currentPage === item.page ? `2px solid ${colors.accent}` : 'none' }}>{item.label}</button>
+              <button key={item.page} onClick={() => navigate(item.path)} style={{ background: 'none', border: 'none', fontSize: '15px', cursor: 'pointer', color: currentPage === item.page ? colors.white : 'rgba(255,255,255,0.8)', fontWeight: currentPage === item.page ? '500' : '400', paddingBottom: '4px', borderBottom: currentPage === item.page ? `2px solid ${colors.accent}` : '2px solid transparent' }}>{item.label}</button>
             ))}
           </div>
         </div>
       </nav>
 
-      <div style={{ maxWidth: '1200px', margin: '0 auto', padding: '0 2rem' }}>
+      <div className="tw-page" style={{ maxWidth: '1200px', margin: '0 auto', padding: '0 2rem' }}>
         
         {currentPage === 'home' && (
           <Home colors={colors} fonts={fonts} navigate={navigate} posts={[...allBlogPosts].sort(byPublishDateDesc)} featured={featuredPost} postPath={postPath}
@@ -315,7 +316,7 @@ export default function Techwes() {
         )}
 
         {currentPage === 'blog' && (
-          <div style={{ paddingTop: '3rem', paddingBottom: '3rem', display: 'grid', gridTemplateColumns: '1fr 320px', gap: '3rem', alignItems: 'start' }}>
+          <div className="tw-blog" style={{ paddingTop: '3rem', paddingBottom: '3rem', display: 'grid', gridTemplateColumns: '1fr 320px', gap: '3rem', alignItems: 'start' }}>
             <div>
               <h1 style={{ fontFamily: fonts.serif, fontSize: '40px', fontWeight: '400', color: colors.text, marginBottom: '0.5rem', letterSpacing: '-0.01em' }}>Blog</h1>
               <p style={{ fontSize: '16px', color: colors.textLight, marginBottom: '2rem' }}>Diepgaande analyses van Microsoft Purview, ai & Defender — vanuit de praktijk</p>
@@ -332,7 +333,7 @@ export default function Techwes() {
                   <article key={post.id} onMouseEnter={() => setHoveredPostId(post.id)} onMouseLeave={() => setHoveredPostId(null)} style={{ padding: '1.5rem', border: `1px solid ${colors.border}`, borderRadius: '8px', background: hoveredPostId === post.id ? colors.white : colors.background, boxShadow: hoveredPostId === post.id ? '0 8px 24px rgba(30, 64, 175, 0.1)' : 'none', transform: hoveredPostId === post.id ? 'translateY(-4px)' : 'translateY(0)', cursor: 'pointer', transition: 'all 0.3s ease' }}>
                     <div style={{ marginBottom: '1rem' }}>
                       <h2 style={{ fontFamily: fonts.serif, fontSize: '24px', fontWeight: '400', color: colors.text, marginBottom: '0.6rem', lineHeight: '1.3' }}>{post.title}</h2>
-                      <div style={{ display: 'flex', gap: '1rem', fontSize: '13px', color: colors.textLight, marginBottom: '0.75rem' }}>
+                      <div className="tw-meta" style={{ display: 'flex', gap: '1rem', fontSize: '13px', color: colors.textLight, marginBottom: '0.75rem' }}>
                         <span>{post.date}</span>
                         <span>•</span>
                         <span style={{ color: colors.primary, fontWeight: '500' }}>{post.category}</span>
@@ -385,7 +386,7 @@ export default function Techwes() {
         {currentPage === 'about' && (
           <div style={{ paddingTop: '3rem', paddingBottom: '3rem' }}>
             <div style={{ maxWidth: '800px', margin: '0 auto' }}>
-              <div style={{ display: 'flex', gap: '3rem', alignItems: 'flex-start', flexWrap: 'wrap', marginBottom: '4rem' }}>
+              <div className="tw-about-head" style={{ display: 'flex', gap: '3rem', alignItems: 'flex-start', flexWrap: 'wrap', marginBottom: '4rem' }}>
                 <div style={{ flex: '1 1 320px', minWidth: '280px' }}>
                   <h1 style={{ fontFamily: fonts.serif, fontSize: '44px', fontWeight: '400', color: colors.text, marginBottom: '1.25rem', letterSpacing: '-0.01em', lineHeight: '1.15' }}>Over mij</h1>
                   <p style={{ fontSize: '19px', color: colors.textLight, lineHeight: '1.7', marginBottom: '1rem' }}>Ik ben Wesley de Marie, security consultant in Nederland. Ik richt me op Microsoft Purview, Entra, Intune en Defender, op de beveiliging van AI zoals Microsoft 365 Copilot, en op de vraag die daaronder ligt: hoe je databeveiliging zo inricht dat een organisatie er ook mee kan werken.</p>
@@ -480,7 +481,7 @@ export default function Techwes() {
         )}
       </div>
 
-      <footer style={{ borderTop: `1px solid ${colors.border}`, padding: '2rem', marginTop: '3rem', color: colors.textLight, fontSize: '14px', textAlign: 'center', background: colors.background }}>
+      <footer className="tw-footer" style={{ borderTop: `1px solid ${colors.border}`, padding: '2rem', marginTop: '3rem', color: colors.textLight, fontSize: '14px', textAlign: 'center', background: colors.background }}>
         <p>© 2026 Techwes. Alle rechten voorbehouden. | <a href="https://www.linkedin.com/in/wesley-d-551a019b/" style={{ color: colors.accent, textDecoration: 'none', fontWeight: '500' }}>LinkedIn</a></p>
       </footer>
     </div>

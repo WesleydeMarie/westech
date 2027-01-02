@@ -1,0 +1,49 @@
+/* Opmaak voor de telefoon. Geldt alleen tot 700px breed; desktop blijft ongemoeid.
+   De !important is nodig omdat de basisopmaak inline in de componenten staat. */
+@media (max-width: 700px) {
+  body { margin: 0; }
+
+  /* Menu: logo boven, daaronder alle items op één rij */
+  .tw-nav { padding: 0.75rem 1rem !important; }
+  .tw-nav-main { padding-bottom: 0.25rem !important; }
+  .tw-nav-main .tw-nav-row { flex-direction: column; align-items: stretch !important; gap: 0.25rem; }
+  .tw-nav-links { flex-wrap: nowrap !important; justify-content: space-between !important; gap: 0 !important; }
+  .tw-nav-links button { padding: 8px 2px 6px !important; white-space: nowrap; }
+
+  /* Overal dezelfde linker- en rechterlijn */
+  .tw-page { padding-left: 1rem !important; padding-right: 1rem !important; }
+  .tw-page > div { padding-top: 2rem !important; }
+  .tw-footer { padding: 1.5rem 1rem !important; }
+  .tw-page h1, .tw-article h1 { font-size: 34px !important; line-height: 1.15 !important; }
+
+  /* Datum, categorie en leestijd */
+  .tw-meta { flex-wrap: wrap; gap: 0.25rem 0.5rem !important; }
+
+  /* Home */
+  .tw-hero-btns button { flex: 1 1 auto; padding-left: 14px !important; padding-right: 14px !important; }
+  .bs-track { margin-right: -1rem; padding-right: 1rem !important; scrollbar-width: none !important; }
+  .bs-track::-webkit-scrollbar { display: none; }
+  .bs-card { padding: 1.25rem !important; }
+
+  /* Blogoverzicht: zijbalk onder de artikelen */
+  .tw-blog { grid-template-columns: minmax(0, 1fr) !important; gap: 1rem !important; }
+  .tw-blog article { padding: 1.25rem !important; }
+  .tw-blog article h2 { margin-top: 0; }
+
+  /* Artikel */
+  .tw-article { padding: 2rem 1rem !important; }
+  .tw-article h1 { margin-top: 0; font-size: 32px !important; }
+  .tw-article .tw-meta { margin-bottom: 1.5rem !important; padding-bottom: 1.25rem !important; }
+  .tw-body { font-size: 17px !important; line-height: 1.7 !important; overflow-wrap: break-word; }
+  .tw-body > p { margin-top: 0; margin-bottom: 1rem !important; }
+  .tw-body > h2 { font-size: 25px !important; margin-top: 2rem !important; margin-bottom: 0.5rem !important; }
+  .tw-body th, .tw-body td { min-width: 110px; padding: 8px 10px !important; font-size: 15px; }
+
+  /* Over mij */
+  .tw-about-head { gap: 1.5rem !important; margin-bottom: 2.5rem !important; }
+  .tw-about-head > div { flex: 1 1 100% !important; min-width: 0 !important; max-width: none !important; }
+  .tw-about-head p { font-size: 17px !important; }
+
+  /* Onder 16px zoomt iOS in zodra je een veld aantikt */
+  .tw-page input, .tw-page textarea { font-size: 16px !important; }
+}
